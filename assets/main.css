@@ -1,14 +1,20 @@
 @import url("/fonts/fira-code-v27-latin.css");
 
 html {
-	margin: 0;
+	min-height: 100%;
+	display: flex;
+	flex-direction: vertical;
+	justify-content: center;
+
 	--primary-color: #e24b4e;
 	--secondary-color: #4e9e52;
+	--border-color: #E0E0E0;
 }
 
 body {
     font-family: "Fira Code";
-	height: 100%;
+	min-height: 100%;
+	width: 100%;
     max-width: 1000px;
     padding: 20px;
 	margin: 0;
@@ -21,27 +27,38 @@ body > hr {
 /* Header */
 
 header {
-	display: inline-block;
+	position: relative;
 	padding: 20px;
+	box-sizing: border-box;
 	border: 1px solid black;
 	border-radius: 4px;
-	margin-bottom: 10px;
+	margin-bottom: 30px;
+	width: 100%;
+}
+
+header .berry {
+	position: absolute;
+	right: 25px;
+	top: calc(50% - 75px / 2);
+	max-height: 75px;
 }
 
 header h1 {
+	width: auto;
     font-weight: 700;
     margin: 0;
 }
 
 header nav {
+	width: auto;
     margin-top: 10px;
 	display: flex;
 	flex-direction: row;
 	list-style: none;
+	gap: 10px;
 }
 
 header nav a {
-	margin-right: 10px;
 	color: inherit;
 	opacity: 75%;
     text-decoration: none;
@@ -53,6 +70,21 @@ header nav a.active {
 	opacity: 100%;
     font-weight: 700;
     text-decoration: underline;
+}
+
+/* Screen Size */
+
+@media screen and (min-width: 1000px) {
+	body {
+		border-left: 1px solid var(--border-color);
+		border-right: 1px solid var(--border-color);
+	}
+}
+
+@media screen and (max-width: 500px) {
+	header .berry {
+		display: none;
+	}
 }
 
 /* Theme */
@@ -89,4 +121,5 @@ hr {
 	margin: 30px 0;
 	max-width: 100%;
     opacity: 30%;
+	border-color: var(--border-color);
 }

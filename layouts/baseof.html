@@ -24,9 +24,7 @@
 
 	<body>
 		<header>
-			<h1>
-				<span style="color:var(--primary-color)">sprouts'</span> <span style="color:var(--secondary-color)">garden</span>
-			</h1>
+			<h1><span style="color:var(--primary-color)">sprouts'</span> <span style="color:var(--secondary-color)">garden</span></h1>
 			<nav>
 				{{- $page := . -}}
 				{{- range site.Menus.header -}}
@@ -37,6 +35,9 @@
 					{{- end }}
 				{{- end -}}
 			</nav>
+			{{ with resources.Get "berry-monochrome.svg" }}
+				<img class="berry" src="{{ .RelPermalink }}">
+			{{ end }}
 		</header>
 
 		<main>
