@@ -1,6 +1,12 @@
-@use "./options.scss" as options;
+@use "../options.scss" as options;
 
-a { color: options.$primary_color }
+a {
+	color: options.$primary_color;
+
+	&:hover {
+		font-weight: 500;
+	}
+}
 
 hr {
 	margin: 30px 0;
@@ -8,9 +14,6 @@ hr {
     opacity: 30%;
 	border-color: options.$border_color;
 }
-
-main > *:first-child { margin-top: 0 }
-main > *:last-child { margin-bottom: 0 }
 
 h1 { font-weight: 700 }
 h2 { font-weight: 600 }

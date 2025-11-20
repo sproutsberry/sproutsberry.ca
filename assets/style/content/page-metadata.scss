@@ -1,0 +1,22 @@
+.metadata {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+
+    .metadata-title {
+        font-size: 24px;
+        font-weight: 700;
+    }
+    
+    .metadata-description {
+        margin-top: 4px;
+        font-weight: 500;
+    }
+
+    .metadata-date {
+        margin-top: 6px;
+        font-size: 14px;
+        font-weight: 300;
+        opacity: 80%;
+    }
+}

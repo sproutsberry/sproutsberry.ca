@@ -1,8 +1,8 @@
 
 @use "./options.scss" as options;
 
-@use "./content.scss";
-@use "./sections.scss";
+@use "./content/markdown.scss";
+@use "./content/page-metadata.scss";
 
 @import url("/fonts/fira-code-v27-latin.css");
 
@@ -29,5 +29,82 @@ body {
 	@media screen and (min-width: options.$content_width) {
 		border-left: 1px solid options.$border_color;
 		border-right: 1px solid options.$border_color;
+	}
+}
+
+header {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	border-bottom: 1px solid options.$border_color;
+
+	.header-title {
+		width: auto;
+		font-size: 36px;
+		font-weight: 700;
+		margin: 0;
+
+        .primary {
+            color: options.$primary_color;
+        }
+
+        .secondary {
+            color: options.$secondary_color;
+        }
+	}
+
+	nav {
+		width: auto;
+		margin-top: 10px;
+		display: flex;
+		flex-direction: row;
+		list-style: none;
+		gap: 10px;
+
+		a {
+			color: inherit;
+			opacity: 75%;
+			text-decoration: none;
+			font-size: 16px;
+			font-weight: 500;
+
+			&:hover {
+				opacity: 100%;
+			}
+
+			&.active {
+				opacity: 100%;
+    			font-weight: 700;
+    			text-decoration: underline;
+			}
+		}
+	}
+
+	.header-berry {
+		position: absolute;
+		right: 30px;
+		top: calc(50% - 75px / 2);
+		max-height: 75px;
+
+		@media screen and (max-width: options.$compact_width) {
+			display: none;
+		}
+	}
+}
+
+main {
+	> *:first-child { margin-top: 0 }
+	> *:last-child { margin-bottom: 0 }
+}
+
+footer {
+	border-top: 1px solid options.$border_color;
+}
+
+header, main, footer {
+	padding: 30px;
+
+	@media screen and (max-width: options.$compact_width) {
+		padding: 20px;
 	}
 }
