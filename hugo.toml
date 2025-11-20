@@ -2,3 +2,6 @@ title = "sprouts' garden"
 baseURL = "https://sproutsberry.neocities.org"
 languageCode = "en-ca"
 disableKinds = [ "rss", "sitemap", "taxonomy" ]
+enableGitInfo = true
+enableRobotsTXT = true
+noBuildLock = true

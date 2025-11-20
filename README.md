@@ -2,12 +2,12 @@
 
 Develop
 ```
-hugo server --enableGitInfo --buildDrafts --disableFastRender -p 12345
+hugo server --buildDrafts --disableFastRender -p 12345
 ```
 
 Publish
 ```
-hugo build --enableGitInfo --minify && neocities push --prune public
+hugo build && neocities push --prune public
 ```
 
 ## License
