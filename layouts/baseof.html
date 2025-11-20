@@ -11,7 +11,7 @@
 	<body>
 		<header>
 			<span class="header-title"><span class="primary">sprouts'</span> <span class="secondary">garden</span></span>
-			<nav aria-label="">
+			<nav aria-label="header">
 				{{- $page := . -}}
 				{{- range site.Menus.header -}}
 					{{- if or ($page.IsMenuCurrent .Menu .) ($page.HasMenuCurrent .Menu .) -}}
@@ -22,7 +22,7 @@
 				{{- end -}}
 			</nav>
 			{{ with resources.Get "berry-monochrome.svg" }}
-				<img class="header-berry" src="{{ .RelPermalink }}">
+				<img class="header-berry" src="{{ .RelPermalink }}" aria-hidden="true">
 			{{ end }}
 		</header>
 

@@ -1,9 +1,9 @@
-<div class="metadata">
-	{{ with .Title }}<span class="metadata-title">{{ . }}</span>{{ end }}
-	{{ with .Description }}<span class="metadata-description">{{ . }}</span>{{ end }}
-	{{ with .Date }}
-		<span class="metadata-date">{{ . | dateFormat ":date_long" }}</span>
-	{{ else with .Lastmod }}
-		<span class="metadata-date">last modified {{ . | dateFormat ":date_long" }}</span>
-	{{ end }}
-</div>
+<section class="metadata">
+	{{ with .Title }}<h1 class="metadata-title">{{ . }}</h1>{{ end }}
+	{{ with .Description }}<p class="metadata-description">{{ . }}</p>{{ end }}
+	{{ with .Date -}}
+		<time class="metadata-date">{{ . | dateFormat ":date_long" }}</time>
+	{{- else with .Lastmod -}}
+		<time class="metadata-date">last modified {{ . | dateFormat ":date_long" }}</time>
+	{{- end }}
+</section>
