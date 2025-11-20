@@ -1,0 +1,92 @@
+@import url("/fonts/fira-code-v27-latin.css");
+
+html {
+	margin: 0;
+	--primary-color: #e24b4e;
+	--secondary-color: #4e9e52;
+}
+
+body {
+    font-family: "Fira Code";
+	height: 100%;
+    max-width: 1000px;
+    padding: 20px;
+	margin: 0;
+}
+
+body > hr {
+	opacity: 100%;
+}
+
+/* Header */
+
+header {
+	display: inline-block;
+	padding: 20px;
+	border: 1px solid black;
+	border-radius: 4px;
+	margin-bottom: 10px;
+}
+
+header h1 {
+    font-weight: 700;
+    margin: 0;
+}
+
+header nav {
+    margin-top: 10px;
+	display: flex;
+	flex-direction: row;
+	list-style: none;
+}
+
+header nav a {
+	margin-right: 10px;
+	color: inherit;
+	opacity: 75%;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+header nav a.active {
+	opacity: 100%;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Theme */
+
+@media (prefers-color-scheme: light) {
+	body {
+		background: white;
+		color: black;
+	}
+
+	hr {
+		border-color: black;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	body {
+		background: #141010;
+		color: white;
+	}
+
+	hr {
+		border-color: white;
+	}
+}
+
+/* Content */
+
+a {
+	color: var(--primary-color);
+}
+
+hr {
+	margin: 30px 0;
+	max-width: 100%;
+    opacity: 30%;
+}

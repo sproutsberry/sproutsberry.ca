@@ -1,0 +1,15 @@
+title = "sprouts' garden"
+baseURL = "https://sproutsberry.neocities.org"
+languageCode = "en-ca"
+disableKinds = [ "rss", "sitemap", "taxonomy" ]
+
+[menus]
+  [[menus.header]]
+    name = "home"
+    pageRef = "/"
+    weight = 10
+
+  [[menus.header]]
+    name = "awesome"
+    pageRef = "/awesome"
+    weight = 20

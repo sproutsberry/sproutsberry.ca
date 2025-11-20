@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>{{ .Title }} - {{ site.Title }}</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<meta name="title" content="{{ .Title }}" />
+		<meta name="description" content="{{ .Description }}" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="{{ .Site.Title }}" />
+		<meta property="og:url" content="{{ .Permalink }}" />
+		<meta property="og:title" content="{{ .Title }}" />
+		<meta property="og:description" content="{{ .Description }}" />
+
+		{{ with resources.Get "favicon.png" -}}
+			<link rel="icon" href="{{ .RelPermalink }}" />
+		{{- end }}
+
+		{{ with resources.Get "main.css" -}}
+			<link rel="stylesheet" href="{{ .RelPermalink }}">
+		{{- end }}
+	</head>
+
+	<body>
+		<header>
+			<h1>
+				<span style="color:var(--primary-color)">sprouts'</span> <span style="color:var(--secondary-color)">garden</span>
+			</h1>
+			<nav>
+				{{- $page := . -}}
+				{{- range site.Menus.header -}}
+					{{- if or ($page.IsMenuCurrent .Menu .) ($page.HasMenuCurrent .Menu .) -}}
+						<a href="{{ .PageRef }}" class="active" aria-current="page">{{ .Name }}</a>
+					{{- else -}}
+						<a href="{{ .PageRef }}">{{ .Name }}</a>
+					{{- end }}
+				{{- end -}}
+			</nav>
+		</header>
+
+		<main>
+			{{ template "main" . }}
+		</main>
+	</body>
+</html>
