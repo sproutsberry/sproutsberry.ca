@@ -10,14 +10,14 @@
 
 	<body>
 		<header>
-			<span class="header-title"><span class="primary">sprouts'</span> <span class="secondary">garden</span></span>
+			<h1 class="header-title"><span class="primary">sprouts'</span> <span class="secondary">garden</span></h1>
 			<nav aria-label="header">
 				{{- $page := . -}}
 				{{- range site.Menus.header -}}
 					{{- if or ($page.IsMenuCurrent .Menu .) ($page.HasMenuCurrent .Menu .) -}}
-						<a href="{{ .URL }}" class="active" aria-current="page">{{ .Name }}{{ .PageRef }}</a>
+						<a href="{{ .URL }}" class="active" aria-current="page">{{ .Name }}</a>
 					{{- else -}}
-						<a href="{{ .URL }}">{{ .Name }}{{ .PageRef }}</a>
+						<a href="{{ .URL }}">{{ .Name }}</a>
 					{{- end }}
 				{{- end -}}
 			</nav>
