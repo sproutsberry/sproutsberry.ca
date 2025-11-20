@@ -1,13 +1,13 @@
 # sprouts' garden
 
-Build
+Develop
 ```
 hugo server --disableFastRender -p 12345
 ```
 
 Publish
 ```
-hugo --minify && neocities push public
+hugo build --minify && neocities push --prune public
 ```
 
 ## License

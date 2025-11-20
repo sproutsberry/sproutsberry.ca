@@ -1,8 +1,6 @@
 @use "./options.scss" as options;
 
-a {
-	color: options.$primary_color;
-}
+a { color: options.$primary_color }
 
 hr {
 	margin: 30px 0;
@@ -11,13 +9,16 @@ hr {
 	border-color: options.$border_color;
 }
 
+main > *:first-child { margin-top: 0 }
+main > *:last-child { margin-bottom: 0 }
+
 h1 { font-weight: 700 }
 h2 { font-weight: 600 }
 h3 { font-weight: 500 }
 h4 { font-weight: 400 }
 
 ul {
-	@media screen and (max-width: 500px) {
-		padding-left: 20px;
+	@media screen and (max-width: options.$compact_width) {
+		padding-left: 24px;
 	}
 }

@@ -2,7 +2,7 @@
 @use "./options.scss" as options;
 
 @use "./content.scss";
-@use "./header.scss";
+@use "./sections.scss";
 
 @import url("/fonts/fira-code-v27-latin.css");
 
@@ -19,15 +19,14 @@ body {
     font-family: "Fira Code";
 	min-height: 100%;
 	width: 100%;
-    max-width: 1000px;
-    padding: 20px;
+    max-width: options.$content_width;
 	margin: 0;
 
 	> hr {
 		opacity: 100%;
 	}
 
-	@media screen and (min-width: 1000px) {
+	@media screen and (min-width: options.$content_width) {
 		border-left: 1px solid options.$border_color;
 		border-right: 1px solid options.$border_color;
 	}

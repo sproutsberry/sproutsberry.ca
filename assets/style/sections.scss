@@ -2,12 +2,9 @@
 
 header {
 	position: relative;
-	padding: 20px;
 	box-sizing: border-box;
-	border: 1px solid black;
-	border-radius: 4px;
-	margin-bottom: 30px;
 	width: 100%;
+	border-bottom: 1px solid options.$border_color;
 
 	h1 {
 		width: auto;
@@ -55,5 +52,17 @@ header {
 		@media screen and (max-width: 500px) {
 			display: none;
 		}
+	}
+}
+
+footer {
+	border-top: 1px solid options.$border_color;
+}
+
+header, main, footer {
+	padding: 30px;
+
+	@media screen and (max-width: options.$compact_width) {
+		padding: 20px;
 	}
 }
