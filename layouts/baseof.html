@@ -15,9 +15,9 @@
 				{{- $page := . -}}
 				{{- range site.Menus.header -}}
 					{{- if or ($page.IsMenuCurrent .Menu .) ($page.HasMenuCurrent .Menu .) -}}
-						<a href="{{ .PageRef }}" class="active" aria-current="page">{{ .Name }}</a>
+						<a href="{{ .URL }}" class="active" aria-current="page">{{ .Name }}{{ .PageRef }}</a>
 					{{- else -}}
-						<a href="{{ .PageRef }}">{{ .Name }}</a>
+						<a href="{{ .URL }}">{{ .Name }}{{ .PageRef }}</a>
 					{{- end }}
 				{{- end -}}
 			</nav>

@@ -2,7 +2,7 @@
 
 Develop
 ```
-hugo server --enableGitInfo --disableFastRender -p 12345
+hugo server --enableGitInfo --buildDrafts --disableFastRender -p 12345
 ```
 
 Publish

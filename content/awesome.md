@@ -1,6 +1,8 @@
 +++
 title = "awesome"
 description = "everything that has ever been useful to me, in one place"
+menus = "header"
+weight = 2
 +++
 
 ⭐ "I really love this and would go out of my way to recommend this to others"
