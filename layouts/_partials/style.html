@@ -1,0 +1,13 @@
+{{ with resources.Get "style/main.scss" -}}
+	{{- $options := dict
+		"enableSourceMap" hugo.IsDevelopment
+		"outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
+		"targetPath" "style.css"
+		"transpiler" "dartsass"
+		"vars" site.Params.styles
+	-}}
+	
+	{{- with . | toCSS $options -}}
+		<link rel="stylesheet" href="{{ .RelPermalink }}">
+	{{- end -}}
+{{- end }}

@@ -1,36 +1,16 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>
-			{{- if .IsHome -}}
-				{{ site.Title }}
-			{{- else -}}
-				{{ .Title }} - {{ site.Title }}
-			{{- end -}}
-		</title>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />	
 
-		<meta name="title" content="{{ .Title }}" />
-		<meta name="description" content="{{ .Description }}" />
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="{{ .Site.Title }}" />
-		<meta property="og:url" content="{{ .Permalink }}" />
-		<meta property="og:title" content="{{ .Title }}" />
-		<meta property="og:description" content="{{ .Description }}" />
-
-		{{ with resources.Get "favicon.png" -}}
-			<link rel="icon" href="{{ .RelPermalink }}" />
-		{{- end }}
-
-		{{ with resources.Get "main.css" -}}
-			<link rel="stylesheet" href="{{ .RelPermalink }}">
-		{{- end }}
+		{{ partial "meta" . }}
+		{{ partial "style" . }}
 	</head>
 
 	<body>
 		<header>
-			<h1><span style="color:var(--primary-color)">sprouts'</span> <span style="color:var(--secondary-color)">garden</span></h1>
+			<h1><span class="primary">sprouts'</span> <span class="secondary">garden</span></h1>
 			<nav>
 				{{- $page := . -}}
 				{{- range site.Menus.header -}}

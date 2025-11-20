@@ -1,0 +1,59 @@
+@use "./options.scss" as options;
+
+header {
+	position: relative;
+	padding: 20px;
+	box-sizing: border-box;
+	border: 1px solid black;
+	border-radius: 4px;
+	margin-bottom: 30px;
+	width: 100%;
+
+	h1 {
+		width: auto;
+		font-weight: 700;
+		margin: 0;
+
+        .primary {
+            color: options.$primary_color;
+        }
+
+        .secondary {
+            color: options.$secondary_color;
+        }
+	}
+
+	nav {
+		width: auto;
+		margin-top: 10px;
+		display: flex;
+		flex-direction: row;
+		list-style: none;
+		gap: 10px;
+
+		a {
+			color: inherit;
+			opacity: 75%;
+			text-decoration: none;
+			font-size: 16px;
+			font-weight: 500;
+
+			&.active {
+				opacity: 100%;
+    			font-weight: 700;
+    			text-decoration: underline;
+			}
+		}
+	}
+
+	.berry {
+		position: absolute;
+		right: 25px;
+		top: calc(50% - 75px / 2);
+		max-height: 75px;
+
+		@media screen and (max-width: 500px) {
+			display: none;
+		}
+	}
+}
