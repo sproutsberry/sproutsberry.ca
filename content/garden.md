@@ -1,8 +1,6 @@
 +++
-title = "awesome"
-description = "everything that has ever been useful to me, in one place"
-menus = "header"
-weight = 2
+title = "my internet garden"
+description = "a pretty exhaustive list of things on the internet I like (and would recommend to others!)"
 +++
 
 ⭐ "I really love this and would go out of my way to recommend this to others"
@@ -92,6 +90,53 @@ weight = 2
 ## Rhythm
 
 - [TWO-TORIAL](https://two-torial.xyz/) - Community written guides on getting arcade rhythm games running on non-arcade hardware
+- [Bottersnike's SEGA Documentation](https://sega.bsnk.me/) - Technical notes and documentation for SEGA arcade games and the RingEdge platform, extremely useful for troubleshooting
+- [Bottersnike's Amusement IC Tool](https://card.bsnk.me/) - Conversion between different card ID formats & NFC scanning for supported devices
+
+---
+
+# Recipes
+
+- [Thee Burger Dude](https://theeburgerdude.com/) - Vegan recipes for things that would typically contain animal products
+- [Adam Ragusea](https://www.youtube.com/@aragusea) - Recipes for home cooking that don't suck to cook at home. I started cooking because of this guy!
+
+---
+
+# YouTube
+
+TODO: Write descriptions
+
+## Tech
+
+- [Technology Connections](https://www.youtube.com/@TechnologyConnections)
+- [Cathode Ray Dude](https://www.youtube.com/@CathodeRayDude)
+- [Tech Tangents](https://www.youtube.com/@TechTangents)
+- [Tech Ingredients](https://www.youtube.com/@TechIngredients)
+
+## Education
+
+- [Acerola](https://www.youtube.com/@Acerola_t)
+- [Aurailus](https://www.youtube.com/@Aurailus)
+- [James Lambert](https://www.youtube.com/@james.lambert)
+- [nanofix](https://www.youtube.com/@nanofixca)
+- [Watch Wes Work](https://www.youtube.com/@WatchWesWork)
+- [The Honest Carpenter](https://www.youtube.com/@TheHonestCarpenter)
+
+## Maker
+
+- [BPS.space](https://www.youtube.com/@BPSspace) and [BPS.shorts](https://www.youtube.com/@bps.shorts)
+- [Someone Should Make That](https://www.youtube.com/@Someone_Should_Make_That)
+- [Marius Hornberger](https://www.youtube.com/@MariusHornberger)
+- [Chris Borge](https://www.youtube.com/@Borgedesigns)
+
+## Food
+
+- [Adam Ragusea](https://www.youtube.com/@aragusea) - Home cooking recipes & food-centric podcast (with a focus on politics)
+
+## Urbanism/Transit
+
+- [About Here](https://www.youtube.com/@AboutHere)
+- [notsmoothsteve](https://www.youtube.com/@notsmoothsteve)
 
 ---
 
@@ -108,5 +153,3 @@ weight = 2
 ## Icons
 
 - [Pictogrammers](https://pictogrammers.com/) - Material Design Icons (+ Light) [(Apache 2.0)](https://pictogrammers.com/docs/general/license/)
-
-## Fonts

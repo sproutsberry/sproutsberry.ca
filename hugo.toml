@@ -1,7 +1,25 @@
-title = "sprouts' garden"
+title = "sprouts' website"
 baseURL = "https://sproutsberry.neocities.org"
 languageCode = "en-ca"
 disableKinds = [ "rss", "sitemap", "taxonomy" ]
 enableGitInfo = true
 enableRobotsTXT = true
 noBuildLock = true
+
+[menus]
+	[[menus.header]]
+		name = "home"
+		pageRef = "/"
+		weight = 1
+	[[menus.header]]
+		name = "blog"
+		pageRef = "/blog"
+		weight = 2
+	[[menus.header]]
+		name = "projects"
+		pageRef = "/projects"
+		weight = 3
+	[[menus.header]]
+		name = "garden"
+		pageRef = "/garden"
+		weight = 4
