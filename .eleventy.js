@@ -1,6 +1,11 @@
 const sass = require("sass")
 const path = require("node:path")
 
+const fontPackages = [
+	"@fontsource/schoolbell",
+	"@fontsource/comic-neue",
+]
+
 module.exports = (eleventyConfig) => {
 	eleventyConfig.setInputDirectory("src")
 	eleventyConfig.setLayoutsDirectory("layout")
@@ -31,9 +36,9 @@ module.exports = (eleventyConfig) => {
 	eleventyConfig.addPassthroughCopy({ "src/assets": "assets" })
 
 	// Fonts
-	;[ "schoolbell", "comic-neue" ].forEach(font => {
-		const source = `node_modules/@fontsource/${font}/files`
-		const destination = "style/files" // fontsource CSS files are made to be bundled
+	fontPackages.forEach(font => {
+		const source = `node_modules/${font}/files`
+		const destination = "style/files" // fontsource CSS files link to ./files, so we need to make sure it's there
 
 		eleventyConfig.addPassthroughCopy({ [source]: destination })
 	});

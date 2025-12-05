@@ -1,6 +1,7 @@
 ---
 title: home
 shortTitle: home
+description: "welcome to my website!"
 layout: base.njk
 tags: header
 ---

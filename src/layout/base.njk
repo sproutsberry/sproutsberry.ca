@@ -4,25 +4,28 @@
 		<meta charset="utf-8">
 
 		<link rel="stylesheet" href="/style/main.css">
+		<link rel="icon" href="/assets/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-		<title>{% if page.url != '/' %}{{ title }} - {% endif %}{{ meta.siteName }}</title>
-		<meta name="title" content="{{ title }}" />
-		<meta name="description" content="{{ description }}" />
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="{{ meta.siteName }}" />
+		{% set metaSiteTitle = meta.siteName | escape %}
+		{% set metaTitle = title | escape %}
+		{% set metaDescription = description | escape %}
+		<title>{% if page.url != '/' %}{{ metaTitle }} - {% endif %}{{ metaSiteTitle }}</title>
+		<meta name="title" content="{{ metaTitle }}" />
+		<meta name="description" content="{{ metaDescription }}" />
+		<meta property="og:site_name" content="{{ metaSiteTitle }}" />
 		<meta property="og:url" content="{{ page.url }}" />
 		<meta property="og:title" content="{{ title }}" />
-		<meta property="og:description" content="{{ description }}" />
+		<meta property="og:description" content="{{ metaDescription }}" />
+		<meta property="og:type" content="website" />
 	</head>
 
 	<body>
 		<header>
 			<h1 class="header-title"><span class="primary">sprouts'</span> <span class="secondary">website!</span></h1>
 			<nav aria-label="header">
-				{% set currentUrl %}{{ page.url }}{% endset %}
-				{% for page in collections.header %}
-					<a href="{{ page.url }}" {% if currentUrl === page.url %} class="active" aria-current="page" {% endif %}>{{ page.data.shortTitle }}</a>
+				{% for headerPage in collections.header %}
+					<a href="{{ headerPage.url }}" {% if page.url === headerPage.url %} class="active" aria-current="page" {% endif %}>{{ headerPage.data.shortTitle }}</a>
 				{% endfor %}
 			</nav>
 			<img class="header-berry" src="/assets/berry.svg">
