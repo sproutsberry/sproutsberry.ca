@@ -1,5 +1,2 @@
-/public
-/resources
-/themes
-
 node_modules
+/_site

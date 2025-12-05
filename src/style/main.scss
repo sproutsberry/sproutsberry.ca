@@ -1,12 +1,11 @@
+@use "@fontsource/schoolbell";
+@use "@fontsource/comic-neue/latin";
+@use "@fontsource/comic-neue/latin-italic";
+
+@use "./header.scss";
+@use "./content.scss";
 
 @use "./options.scss" as options;
-
-@use "./content.scss";
-@use "./header.scss";
-
-@import "@fontsource/comic-neue/latin";
-@import "@fontsource/comic-neue/latin-italic";
-@import "@fontsource/schoolbell";
 
 html {
 	min-height: 100%;

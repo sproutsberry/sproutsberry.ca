@@ -1,7 +1,11 @@
-+++
-title = "my internet garden"
-description = "a pretty exhaustive list of things on the internet I like (and would recommend to others!)"
-+++
+---
+tags: header
+layout: article.njk
+title: my digital garden
+shortTitle: garden
+description: a pretty exhaustive list of things on the internet I like (and would recommend to others!)
+date: Last Modified
+---
 
 ⭐ "I really love this and would go out of my way to recommend this to others"
 

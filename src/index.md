@@ -1,6 +1,9 @@
-+++
-title = "home"
-+++
+---
+title: home
+shortTitle: home
+layout: base.njk
+tags: header
+---
 
 **🚧 this website is still under construction! expect stub pages and dead links 🚧**
 

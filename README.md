@@ -1,15 +1,5 @@
 # sprouts' website
 
-Develop
-```
-hugo server --buildDrafts --disableFastRender -p 12345
-```
-
-Publish
-```
-hugo build && neocities push --prune public
-```
-
 ## License
 
 Schoolbell is licensed under the Apache License.
