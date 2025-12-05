@@ -4,7 +4,8 @@
 @use "./content.scss";
 @use "./header.scss";
 
-@import url("/fonts/fira-code-v27-latin.css");
+@import url("/fonts/comic-neue-v9-latin.css");
+@import url("/fonts/schoolbell-v18-latin.css");
 
 html {
 	min-height: 100%;
@@ -16,7 +17,7 @@ html {
 body {
 	background: options.$background_color;
 	color: options.$content_color;
-    font-family: "Fira Code";
+    font-family: "Comic Neue";
 	min-height: 100%;
 	width: 100%;
     max-width: options.$content_width;

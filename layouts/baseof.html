@@ -21,9 +21,9 @@
 					{{- end }}
 				{{- end -}}
 			</nav>
-			{{ with resources.Get "berry-monochrome.svg" }}
-				<img class="header-berry" src="{{ .RelPermalink }}" aria-hidden="true">
-			{{ end }}
+			{{ with resources.Get "berry.svg" -}}
+				<img class="header-berry" src="{{ .RelPermalink }}">
+			{{- end }}
 		</header>
 
 		<main>

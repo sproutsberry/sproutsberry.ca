@@ -32,7 +32,8 @@ description = "a pretty exhaustive list of things on the internet I like (and wo
 
 ### Desktop
 
-- ⭐ [Universal Blue](https://universal-blue.org/) *(Fedora)* - Immutable (rpm-ostree) container-first immutable distros hosted on GHCR. I use [Bazzite](https://bazzite.gg/) on all my systems!
+- ⭐ [Universal Blue](https://universal-blue.org/) *(Fedora)* - Atomic (rpm-ostree) container-first immutable distros distributed through GHCR. I use [Bazzite](https://bazzite.gg/) on all my systems!
+- [CachyOS](https://cachyos.org/) *(Arch)* - Highly optimized distro made to extract every last bit of performance out of modern systems. Way more than just stock Arch with some software. Pretty great compatibility and stability too!
 
 ### Server
 
