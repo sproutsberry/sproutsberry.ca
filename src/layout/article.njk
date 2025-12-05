@@ -4,9 +4,12 @@ layout: base.njk
 <section class="metadata" aria-label="metadata">
 	<h1 class="metadata-title">{{ title }}</h1>
 	<p class="metadata-description">{{ description }}</p>
-	{% if date === "Last Modified" %}
-		<time class="metadata-date">updated {{ page.date }}</time>
-	{% endif %}
+	<time class="metadata-date">
+		{% if date === "Last Modified" or date === "git Last Modified" %}
+			last modified
+		{% endif %}
+		{{ page.date | prettyDate }}
+	</time>
 </section>
 
 {{ content | safe }}

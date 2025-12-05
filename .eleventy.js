@@ -1,5 +1,6 @@
 const sass = require("sass")
 const path = require("node:path")
+const moment = require("moment")
 
 const fontPackages = [
 	"@fontsource/schoolbell",
@@ -42,4 +43,9 @@ module.exports = (eleventyConfig) => {
 
 		eleventyConfig.addPassthroughCopy({ [source]: destination })
 	});
+
+	// Filters
+	eleventyConfig.addFilter("prettyDateTime", date => moment(date).format("MMMM Do, YYYY @ h:mm:ss A"))
+	eleventyConfig.addFilter("prettyDate", date => moment(date).format("MMMM Do, YYYY"))
+	eleventyConfig.addFilter("prettyTime", date => moment(date).format("h:mm:ss A"))
 }
