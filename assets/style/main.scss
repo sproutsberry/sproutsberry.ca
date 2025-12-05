@@ -4,8 +4,9 @@
 @use "./content.scss";
 @use "./header.scss";
 
-@import url("/fonts/comic-neue-v9-latin.css");
-@import url("/fonts/schoolbell-v18-latin.css");
+@import "@fontsource/comic-neue/latin";
+@import "@fontsource/comic-neue/latin-italic";
+@import "@fontsource/schoolbell";
 
 html {
 	min-height: 100%;

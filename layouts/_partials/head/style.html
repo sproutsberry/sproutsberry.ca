@@ -5,6 +5,7 @@
 		"targetPath" "style.css"
 		"transpiler" "dartsass"
 		"vars" site.Params.styles
+		"includePaths" (slice "node_modules")
 	-}}
 	
 	{{- with . | toCSS $options -}}
