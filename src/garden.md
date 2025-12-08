@@ -1,6 +1,6 @@
 ---
 tags: header
-layout: article.njk
+layout: article
 title: my digital garden
 shortTitle: garden
 description: a pretty exhaustive list of things on the internet I like (and would recommend to others!)

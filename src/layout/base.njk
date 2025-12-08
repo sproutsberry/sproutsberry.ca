@@ -14,10 +14,19 @@
 		<meta name="title" content="{{ metaTitle }}" />
 		<meta name="description" content="{{ metaDescription }}" />
 		<meta property="og:site_name" content="{{ metaSiteTitle }}" />
-		<meta property="og:url" content="{{ page.url }}" />
+		<meta property="og:url" content="{{ meta.siteURL }}{{ page.url }}" />
 		<meta property="og:title" content="{{ title }}" />
 		<meta property="og:description" content="{{ metaDescription }}" />
-		<meta property="og:type" content="website" />
+		{% if layout == "article" %}
+			<meta property="og:type" content="article" />
+			{% if date === "Last Modified" or date === "git Last Modified" %}
+				<meta property="article:modified_time" content="{{ page.date | isoDate }}" />
+			{% else %}
+				<meta property="article:published_time" content="{{ page.date | isoDate }}" />
+			{% endif %}
+		{% else %}
+			<meta property="og:type" content="website" />
+		{% endif %}
 	</head>
 
 	<body>

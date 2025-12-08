@@ -49,4 +49,5 @@ export default function(eleventyConfig) {
 	eleventyConfig.addFilter("prettyDateTime", date => moment(date).format("MMMM Do, YYYY @ h:mm:ss A"))
 	eleventyConfig.addFilter("prettyDate", date => moment(date).format("MMMM Do, YYYY"))
 	eleventyConfig.addFilter("prettyTime", date => moment(date).format("h:mm:ss A"))
+	eleventyConfig.addFilter("isoDate", date => date.toISOString())
 }
