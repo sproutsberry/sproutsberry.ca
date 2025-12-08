@@ -1,3 +1,1 @@
-module.exports = {
-    siteName: "sprouts' website!",
-}
+export const siteName = "sprouts website!"

@@ -1,4 +1,5 @@
 {
+  "type": "module",
   "scripts": {
     "dev": "eleventy --serve",
     "publish": "rm -r _site && eleventy && neocities push --prune _site"

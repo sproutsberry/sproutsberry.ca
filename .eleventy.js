@@ -1,13 +1,14 @@
-const sass = require("sass")
-const path = require("node:path")
-const moment = require("moment")
+import path from "node:path"
+import fs from "node:fs"
+import sass from "sass"
+import moment from "moment"
 
 const fontPackages = [
 	"@fontsource/schoolbell",
 	"@fontsource/comic-neue",
 ]
 
-module.exports = (eleventyConfig) => {
+export default function(eleventyConfig) {
 	eleventyConfig.setInputDirectory("src")
 	eleventyConfig.setLayoutsDirectory("layout")
 	eleventyConfig.setDataDirectory("data")
