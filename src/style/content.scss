@@ -54,6 +54,18 @@ main {
 			margin: 0;
 		}
 
+		.recipe-description {
+			font-size: 1.4rem;
+			margin: 0;
+		}
+
+		.recipe-metadata {
+			display: flex;
+			flex-direction: row;
+			gap: 1rem;
+			font-weight: bold;
+		}
+
 		section {
 			h2 {
 				margin: 0;
@@ -82,10 +94,6 @@ main {
 				display: block;
 				font-weight: normal;
 				opacity: 65%;
-			}
-
-			.timer:before {
-				content: "⏲ ";
 			}
 		}
 	}

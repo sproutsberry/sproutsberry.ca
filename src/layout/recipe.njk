@@ -1,6 +1,8 @@
 ---
 layout: base
 ---
+{% import "./utility.njk" as utility %}
+
 {%- macro renderFixedValue(value) -%}
 	{%- if value.type === "decimal" -%}
 		{{ value.value }}
@@ -50,6 +52,11 @@ layout: base
 
 <section class="recipe" aria-label="recipe">
 	<h1 class="recipe-title">{{ title }}</h1>
+	<p class="recipe-description">{{ description }}</p>
+	<div class="recipe-metadata">
+		{% if servings %}<span label="servings">{{ utility.icon("soup_kitchen") }} {{ servings }} servings</span>{% endif %}
+		{% if time %}<span label="time">{{ utility.icon("timer") }} {{ time }}</span>{% endif %}
+	</div>
 	{{ renderList("Ingredients", "ingredients", recipe.ingredients) }}
 	{{ renderList("Cookware", "cookware", recipe.cookware) }}
 	<section class="recipe-content">
@@ -72,7 +79,7 @@ layout: base
 								{%- elif item.type === "cookware" -%}
 									<span class="cookware">{{ renderItem(item.value, item.quantity or (item.value if item.value.quantity)) }}</span>
 								{%- elif item.type === "timer" -%}
-									<span class="timer">{{ renderTimer(item.value) }}</span>
+									<span class="timer">{{ utility.icon("timer") }} {{ renderTimer(item.value) }}</span>
 								{%- endif -%}
 							{%- endfor %}
 						{%- endif %}
