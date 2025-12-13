@@ -4,11 +4,6 @@ import * as sass from "sass"
 import moment from "moment"
 import { Recipe } from "@tmlmt/cooklang-parser"
 
-const fontPackages = [
-	"@fontsource/schoolbell",
-	"@fontsource/comic-neue",
-]
-
 function flagsAsAttributes(flags) {
 	return Object.fromEntries(flags.map(flag => [ flag, true ]))
 }
@@ -97,7 +92,11 @@ export default function(eleventyConfig) {
 	eleventyConfig.addPassthroughCopy({ "src/assets": "assets" })
 
 	// Fonts
-	fontPackages.forEach(font => {
+	;([
+		"@fontsource/schoolbell",
+		"@fontsource/comic-neue",
+		"@fontsource/material-symbols-rounded",
+	]).forEach(font => {
 		const source = `node_modules/${font}/files`
 		const destination = "style/files" // fontsource CSS files link to ./files, so we need to make sure it's there
 

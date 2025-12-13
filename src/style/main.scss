@@ -1,6 +1,7 @@
 @use "@fontsource/schoolbell";
 @use "@fontsource/comic-neue/latin";
 @use "@fontsource/comic-neue/latin-italic";
+@use "@fontsource/material-symbols-rounded";
 
 @use "./header.scss";
 @use "./content.scss";
@@ -27,6 +28,21 @@ body {
 		border-left: 1px solid options.$border_color;
 		border-right: 1px solid options.$border_color;
 	}
+}
+
+.icon {
+	font-family: "Material Symbols Rounded";
+	font-weight: normal;
+	font-style: normal;
+	display: inline-block;
+	line-height: 1;
+	text-transform: none;
+	letter-spacing: normal;
+	word-wrap: normal;
+	white-space: nowrap;
+	direction: ltr;
+	vertical-align: middle;
+	user-select: none;
 }
 
 header { border-bottom: 1px solid options.$border_color }
