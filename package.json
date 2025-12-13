@@ -8,6 +8,8 @@
     "@11ty/eleventy": "^3.1.2",
     "@fontsource/comic-neue": "^5.2.7",
     "@fontsource/schoolbell": "^5.2.7",
+    "@tmlmt/cooklang-parser": "^2.1.4",
+    "eleventy-sass": "^3.0.0-beta.0",
     "moment": "^2.30.1",
     "sass": "^1.94.2"
   }

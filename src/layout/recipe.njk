@@ -1,0 +1,84 @@
+---
+layout: base
+---
+{%- macro renderFixedValue(value) -%}
+	{%- if value.type === "decimal" -%}
+		{{ value.value }}
+	{%- elif value.type === "fraction" -%}
+		{{ value.num }}/{{ value.den }}
+	{%- elif value.type === "text" -%}
+		{{ value.value }}
+	{%- endif -%}
+{%- endmacro -%}
+{%- macro renderValue(value) -%}
+	{%- if value.type === "fixed" -%}
+		{{ renderFixedValue(value.value) }}
+	{%- elif value.type === "range" -%}
+		{{ renderFixedValue(value.min) }} to {{ renderFixedValue(value.max) }}
+	{%- endif -%}
+{%- endmacro -%}
+
+{%- macro renderQuantity(quantity) -%}
+	{{ renderValue(quantity.value or quantity.quantity) }} {%- if quantity.unit -%} {{ quantity.unit }} {%- endif %}
+{%- endmacro -%}
+
+{%- macro renderItem(item, quantity) -%}
+	{% if quantity -%} {{ renderQuantity(quantity) }} {% endif -%} {{ item.name | title }}
+{%- endmacro -%}
+{% macro renderTimer(timer) -%}
+	{{ renderValue(timer.duration) }} {{ timer.unit }}
+{%- endmacro -%}
+
+{%- macro renderList(name, type, list) -%}
+	<section class="recipe-list recipe-{{ type }}">
+		<h2>{{ name }}</h2>
+		<ul>
+			{%- for item in list -%}
+				{%- if not item.hidden %}
+					<li>
+						<input type="checkbox">
+						<span class="{% if item.optional -%} optional {%- endif %}">
+							{{ renderItem(item, item if item.quantity) }}
+							{%- if item.optional %} — optional {%- endif %}
+						</span>
+					</li>
+				{%- endif -%}
+			{% endfor %}
+		</ul>
+	</section>
+{%- endmacro -%}
+
+<section class="recipe" aria-label="recipe">
+	<h1 class="recipe-title">{{ title }}</h1>
+	{{ renderList("Ingredients", "ingredients", recipe.ingredients) }}
+	{{ renderList("Cookware", "cookware", recipe.cookware) }}
+	<section class="recipe-content">
+		<h2>Steps</h2>
+		{% for section in recipe.sections %}
+			{%- if section.name !== "" -%}
+				<h3>{{ section.name }}</h2>
+			{%- endif -%}
+			<ol>
+				{%- for part in section.content %}
+					<li class="{{ part.type }}">
+						{% if part.type === "note" -%}
+							{{ part.note | renderContent("md") | safe }}
+						{%- elif part.type === "step" -%}
+							{% for item in part.items -%}
+								{%- if item.type === "text" -%}
+									{{ item.value }}
+								{%- elif item.type === "ingredient" -%}
+									<span class="ingredient">{{ renderItem(item.value, item.quantity or (item.value if item.value.quantity)) }}</span>
+								{%- elif item.type === "cookware" -%}
+									<span class="cookware">{{ renderItem(item.value, item.quantity or (item.value if item.value.quantity)) }}</span>
+								{%- elif item.type === "timer" -%}
+									<span class="timer">{{ renderTimer(item.value) }}</span>
+								{%- endif -%}
+							{%- endfor %}
+						{%- endif %}
+					</li>
+				{%- endfor %}
+			</ol>
+		{% endfor %}
+	</section>
+</section>
