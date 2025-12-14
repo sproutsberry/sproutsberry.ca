@@ -1,4 +1,5 @@
 import path from "node:path"
+import fs from "node:fs"
 import { HtmlBasePlugin, RenderPlugin } from "@11ty/eleventy";
 import * as sass from "sass"
 import moment from "moment"
@@ -6,6 +7,52 @@ import { Recipe } from "@tmlmt/cooklang-parser"
 
 function flagsAsAttributes(flags) {
 	return Object.fromEntries(flags.map(flag => [ flag, true ]))
+}
+
+function parseCooklang(content) {
+	let { metadata, timers, ingredients, cookware, sections } = new Recipe(content)
+
+	ingredients = ingredients.map(item => ({ ...item, ...flagsAsAttributes(item.flags) }))
+	cookware = cookware.map(item => ({ ...item, ...flagsAsAttributes(item.flags) }))
+
+	for (const section of sections) {
+		for (const part of section.content) {
+			if (part.type === "step") {
+				part.items = part.items.map(item => {
+					const type = item.type
+
+					let value
+					switch (type) {
+						case "text":
+							value = item.value
+							break
+						case "ingredient":
+							value = ingredients[item.index]
+							break
+						case "cookware":
+							value = cookware[item.index]
+							break
+						case "timer":
+							value = timers[item.index]
+							break
+					}
+
+					let quantity
+					if (item.quantityPartIndex) quantity = value.quantityParts[item.quantityPartIndex]
+
+					return { type, value, quantity }
+				})
+			}
+		}
+	}
+	
+	return {
+		ingredients,
+		cookware,
+		timers,
+		sections,
+		...metadata,
+	}
 }
 
 export default function(eleventyConfig) {
@@ -38,54 +85,19 @@ export default function(eleventyConfig) {
 		}
 	})
 
-	// Data Files
-	eleventyConfig.setDataFileSuffixes(["", ".data"])
-	eleventyConfig.addDataExtension("cook", inputContent => {
-		let { metadata, timers, ingredients, cookware, sections } = new Recipe(inputContent)
-
-		ingredients = ingredients.map(item => ({ ...item, ...flagsAsAttributes(item.flags) }))
-		cookware = cookware.map(item => ({ ...item, ...flagsAsAttributes(item.flags) }))
-
-		for (const section of sections) {
-			for (const part of section.content) {
-				if (part.type === "step") {
-					part.items = part.items.map(item => {
-						const type = item.type
-
-						let value
-						switch (type) {
-							case "text":
-								value = item.value
-								break
-							case "ingredient":
-								value = ingredients[item.index]
-								break
-							case "cookware":
-								value = cookware[item.index]
-								break
-							case "timer":
-								value = timers[item.index]
-								break
-						}
-
-						let quantity
-						if (item.quantityPartIndex) quantity = value.quantityParts[item.quantityPartIndex]
-
-						return { type, value, quantity }
-					})
-				}
+	// Cooklang
+	eleventyConfig.addTemplateFormats("cook")
+	eleventyConfig.addExtension("cook", {
+		getData: async (inputPath) => {
+			const content = fs.readFileSync(inputPath, "utf-8")
+			return {
+				layout: "recipe",
+				...parseCooklang(content),
 			}
-		}
-		
-		return {
-			...metadata,
-			recipe: {
-				timers,
-				ingredients,
-				cookware,
-				sections,
-			},
-		}
+		},
+		compile: async (inputContent) => {
+			return async () => inputContent
+		},
 	})
 
 	// Assets

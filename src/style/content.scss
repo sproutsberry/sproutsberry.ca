@@ -50,6 +50,7 @@ main {
 
 		.recipe-title {
 			color: options.$primary_color;
+			font-size: 40px;
 			margin: 0;
 		}
 
@@ -62,8 +63,9 @@ main {
 			display: flex;
 			flex-direction: row;
 			gap: 16px;
+			font-size: 20px;
 			font-weight: bold;
-			margin: 4px 0;
+			margin: 2px 0;
 		}
 
 		section {
