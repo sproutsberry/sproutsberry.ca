@@ -1,0 +1,18 @@
+@use "../options.scss" as options;
+
+.icon {
+	font-family: options.$font_icon;
+	font-weight: normal;
+	font-style: normal;
+	display: inline-block;
+	line-height: 1;
+	text-transform: none;
+	letter-spacing: normal;
+	word-wrap: normal;
+	white-space: nowrap;
+	direction: ltr;
+	vertical-align: middle;
+	user-select: none;
+}
+
+.icon-24 { font-size: 24px }

@@ -3,55 +3,12 @@
 @use "@fontsource/comic-neue/latin-italic";
 @use "@fontsource/material-symbols-rounded";
 
-@use "./header.scss";
-@use "./content.scss";
+@use "./layout.scss";
+
+@use "./content/markdown.scss";
+@use "./content/icon.scss";
+
+@use "./component/metadata.scss";
+@use "./component/recipe.scss";
 
 @use "./options.scss" as options;
-
-html {
-	min-height: 100%;
-	display: flex;
-	flex-direction: vertical;
-	justify-content: center;
-}
-
-body {
-	background: options.$background_color;
-	color: options.$content_color;
-    font-family: "Comic Neue";
-	min-height: 100%;
-	width: 100%;
-    max-width: options.$content_width;
-	margin: 0;
-
-	@media screen and (min-width: options.$content_width) {
-		border-left: 1px solid options.$border_color;
-		border-right: 1px solid options.$border_color;
-	}
-}
-
-.icon {
-	font-family: "Material Symbols Rounded";
-	font-weight: normal;
-	font-style: normal;
-	display: inline-block;
-	line-height: 1;
-	text-transform: none;
-	letter-spacing: normal;
-	word-wrap: normal;
-	white-space: nowrap;
-	direction: ltr;
-	vertical-align: middle;
-	user-select: none;
-}
-
-header { border-bottom: 1px solid options.$border_color }
-footer { border-top: 1px solid options.$border_color }
-
-header, main, footer {
-	padding: 30px;
-
-	@media screen and (max-width: options.$compact_width) {
-		padding: 20px;
-	}
-}

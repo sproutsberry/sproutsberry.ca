@@ -1,0 +1,61 @@
+@use "../options.scss" as options;
+
+.recipe {
+	border: 2px dotted options.$primary_color;
+	border-radius: 24px;
+	padding: 24px;
+
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+
+	.recipe-title {
+		color: options.$primary_color;
+		font-size: 40px;
+		margin: 0;
+	}
+
+	.recipe-description {
+		font-size: 24px;
+		margin: 0;
+	}
+
+	.recipe-metadata {
+		display: flex;
+		flex-direction: row;
+		gap: 16px;
+		font-size: 20px;
+		font-weight: bold;
+		margin: 2px 0;
+	}
+
+	section {
+		> h2 {
+			margin: 0;
+		}
+	}
+
+	.recipe-list {
+		ul {
+			padding-left: 20px;
+			list-style-type: none;
+		}
+
+		.optional {
+			font-style: italic;
+			opacity: 65%;
+		}
+	}
+
+	.recipe-content {
+		.ingredient, .timer, .cookware {
+			font-weight: bold;
+		}
+
+		.note {
+			display: block;
+			font-weight: normal;
+			opacity: 65%;
+		}
+	}
+}
