@@ -1,6 +1,6 @@
 @use "../options.scss" as options;
 
-.markdown {
+main {
 	> *:first-child { margin-top: 0 }
 	> *:last-child { margin-bottom: 0 }
 }

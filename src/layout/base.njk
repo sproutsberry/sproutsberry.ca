@@ -29,27 +29,29 @@
 		{%- endif %}
 	</head>
 
-	<body>
-		<header>
-			<h1 class="header-title"><span class="primary">sprouts'</span> <span class="secondary">website!</span></h1>
-			<nav aria-label="header">
-				{% for headerPage in collections.header %}
-					<a
-						href="{{ headerPage.url }}"
-						{%- if page.url === headerPage.url %}
-							class="active"
-							aria-current="page"
-						{% endif %}
-					>
-						{{ headerPage.data.shortTitle }}
-					</a>
-				{% endfor %}
-			</nav>
-			<img class="header-berry" src="/assets/berry.svg">
-		</header>
+	<body class="background">
+		<div class="content">
+			<header>
+				<h1 class="header-title"><span class="primary">sprouts'</span> <span class="secondary">website!</span></h1>
+				<nav aria-label="header">
+					{% for headerPage in collections.header %}
+						<a
+							href="{{ headerPage.url }}"
+							{%- if page.url === headerPage.url %}
+								class="active"
+								aria-current="page"
+							{% endif %}
+						>
+							{{ headerPage.data.shortTitle }}
+						</a>
+					{% endfor %}
+				</nav>
+				<img class="header-berry" src="/assets/berry.svg">
+			</header>
 
-		<main>
-			{{ content | safe }}
-		</main>
+			<main>
+				{{ content | safe }}
+			</main>
+		</div>
 	</body>
 </html>

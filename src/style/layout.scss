@@ -1,16 +1,33 @@
 @use "./options.scss" as options;
+@use "sass:color" as color;
 
 header { border-bottom: 1px solid options.$border_color }
 footer { border-top: 1px solid options.$border_color }
 
-html {
-	min-height: 100%;
+html, body {
+	padding: 0;
+	margin: 0;
+	min-width: 100vw;
+	min-height: 100vh;
+}
+
+body {
 	display: flex;
 	flex-direction: vertical;
 	justify-content: center;
 }
 
-body {
+.background {
+	$size: 1px;
+	$spacing: 4;
+	$color: options.$border_color;
+	background-image: radial-gradient($color #{$size}, transparent #{$size}), radial-gradient($color #{$size}, transparent #{$size});
+	background-size: calc(#{$spacing} * 2 * #{$size}) calc(#{$spacing} * 2 * #{$size});
+    background-position: 0 0, calc(#{$spacing} * #{$size}) calc(#{$spacing} * #{$size});
+}
+
+.content {
+	background: options.$background_color;
 	color: options.$content_color;
     line-height: 1.3;
     font-size: 20px;
@@ -18,10 +35,8 @@ body {
 
 	width: 100%;
     max-width: options.$content_width;
-	min-height: 100%;
 	margin: 0;
     
-	background: options.$background_color;
 	@media screen and (min-width: options.$content_width) {
 		border-left: 1px solid options.$border_color;
 		border-right: 1px solid options.$border_color;
