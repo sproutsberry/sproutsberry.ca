@@ -6,24 +6,22 @@ main {
 }
 
 a {
-    color: options.$primary_color;
-    font-weight: 600;
-    text-decoration: underline dotted;
+	color: options.$primary_color;
+	font-weight: 600;
+	text-decoration: underline dotted;
 
-    &:hover {
-        text-decoration: underline;
-    }
+	&:hover {
+		text-decoration: underline;
+	}
 }
 
 hr {
-    margin: 32px 0;
-    max-width: 100%;
-    opacity: 30%;
-    border-color: options.$border_color;
+	margin: 32px 0;
+	max-width: 100%;
+	opacity: 30%;
+	border-color: options.$border_color;
 
-    @media screen and (max-width: options.$compact_width) {
-        margin: 20px 0;
-    }
+	@media screen and (max-width: options.$compact_width) { margin: 20px 0 }
 }
 
 h1 { font-size: 36px; font-weight: 700 }
@@ -32,7 +30,5 @@ h3 { font-size: 23px; font-weight: 500 }
 h4 { font-size: inherit; font-weight: 400 }
 
 ul {
-    @media screen and (max-width: options.$compact_width) {
-        padding-left: 20px;
-    }
+	@media screen and (max-width: options.$compact_width) { padding-left: 20px }
 }

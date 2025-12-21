@@ -46,7 +46,7 @@
 						</a>
 					{% endfor %}
 				</nav>
-				<img class="header-berry" src="/assets/berry.svg">
+				<img class="header-berry {{ page.url === '/' and 'home' or '' }}" src="/assets/berry.svg">
 			</header>
 
 			<main>

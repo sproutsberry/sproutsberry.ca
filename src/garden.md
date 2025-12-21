@@ -13,20 +13,9 @@ date: Last Modified
 
 ---
 
-# DIY
+# Reading
 
-## Crafts
-
-### Fursuit Making
-
-- ⭐ [fursuitmak.ing](https://fursuitmak.ing/) - Fursuit making tutorials and resources, with a focus on modern techniques such as 3D printing
-- [Matrices](https://www.matrices.net/tutorials.htm) - Fursuit making tutorials with more classic techniques
-- [FursuitMaterials](https://fursuitmaterials.com/) - Mega list of vendors for fursuit-related supplies
-
-### Plush Making
-
-- [Plushify](https://plushify.net/) - Automated tool for rough prototyping of plushies from 3D models
-- [Diffeomorphism](https://www.deviantart.com/diffeomorphism/gallery/47561066/patterns-and-tutorials) - Tutorials and introductions to plush making and forms from scratch
+- [The Bryant Review](https://gardinerbryant.com/) - Tech-focused commentary and reviews from a couple creators
 
 ---
 
@@ -74,6 +63,7 @@ date: Last Modified
 
 - ⭐ [Navidrome](https://www.navidrome.org/) - Tag-focused, MusicBrainz-first, OpenSubsonic-compatible music streaming server
 - ⭐ [Immich](https://immich.app/) - Google Photos lookalike and alternative
+- ⭐ [slskd](https://github.com/slskd/slskd) - Config-driven lightweight Soulseek client for headless devices
 - 🌧️ [Jellyfin](https://jellyfin.org/) - Fully open source alternative to Plex for Movies & TV (**not recommended for music or books**)
 - [Home Assistant](https://www.home-assistant.io/) - Smart home hub with support for everything under the sun
 - [Traefik](https://traefik.io) - Reverse proxy with excellent Docker integration
@@ -85,7 +75,7 @@ date: Last Modified
 # Services
 
 - ⭐💲 [Fastmail](https://fastmail.com) - Australian email-first service with many great features (much cheaper than Proton if you just want email!)
-- 💲 [Kagi](https://kagi.com/) - Pretty good no-nonsense paid search
+- ⭐💲 [Kagi](https://kagi.com/) - No-nonsense paid search with fine control over your results (forum lens, exclude AI, etc.)
 - 💲 [Nebula](https://nebula.tv/) - Independent streaming site from the Wendover circle of creators
 
 ---
@@ -107,9 +97,26 @@ date: Last Modified
 
 ---
 
+# DIY
+
+## Crafts
+
+### Fursuit Making
+
+- ⭐ [fursuitmak.ing](https://fursuitmak.ing/) - Fursuit making tutorials and resources, with a focus on modern techniques such as 3D printing
+- [Matrices](https://www.matrices.net/tutorials.htm) - Fursuit making tutorials with more classic techniques
+- [FursuitMaterials](https://fursuitmaterials.com/) - Mega list of vendors for fursuit-related supplies
+
+### Plush Making
+
+- [Plushify](https://plushify.net/) - Automated tool for rough prototyping of plushies from 3D models
+- [Diffeomorphism](https://www.deviantart.com/diffeomorphism/gallery/47561066/patterns-and-tutorials) - Tutorials and introductions to plush making and forms from scratch
+
+---
+
 # YouTube
 
-TODO: Write descriptions
+Descriptions pending
 
 ## Tech
 
@@ -126,6 +133,10 @@ TODO: Write descriptions
 - [nanofix](https://www.youtube.com/@nanofixca)
 - [Watch Wes Work](https://www.youtube.com/@WatchWesWork)
 - [The Honest Carpenter](https://www.youtube.com/@TheHonestCarpenter)
+
+## Psychology & Self Help
+
+- [Newel of Knowledge](https://www.youtube.com/@NewelOfKnowledge)
 
 ## Maker
 
@@ -145,16 +156,18 @@ TODO: Write descriptions
 
 ---
 
-# Tech
-
-## Math
-
-- [Digital Signals Theory](https://brianmcfee.net/dstbook-site/index.html) - Comprehensive virtual textbook on the processing of digital signals
-
----
-
 # Assets
 
 ## Icons
 
 - [Pictogrammers](https://pictogrammers.com/) - Material Design Icons (+ Light) [(Apache 2.0)](https://pictogrammers.com/docs/general/license/)
+
+## Fonts
+
+- [Fontsource](https://fontsource.org/) - Open source fonts distributed through npm packages (used by this website!)
+
+---
+
+# Unsorted
+
+- [Digital Signals Theory](https://brianmcfee.net/dstbook-site/index.html) - Comprehensive virtual textbook on the processing of digital signals
