@@ -63,7 +63,7 @@ function parseCooklang(content) {
 
 export default function(eleventyConfig) {
 	eleventyConfig.setInputDirectory("src")
-	eleventyConfig.setLayoutsDirectory("layout")
+	eleventyConfig.setLayoutsDirectory("_includes/layout")
 	eleventyConfig.setDataDirectory("data")
 
 	// Plugins
