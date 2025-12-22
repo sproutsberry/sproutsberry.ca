@@ -1,9 +1,15 @@
 import path from "node:path"
 import fs from "node:fs"
-import { HtmlBasePlugin, RenderPlugin } from "@11ty/eleventy";
+import process from "node:process"
+import { Buffer } from "node:buffer"
+import { HtmlBasePlugin, RenderPlugin } from "@11ty/eleventy"
+import { transform as minifyCSS } from "lightningcss"
+import { minify as minifyHTML } from "html-minifier-next"
 import * as sass from "sass"
-import moment from "moment"
 import { Recipe } from "@tmlmt/cooklang-parser"
+import moment from "moment"
+
+const mode = process.env.MODE
 
 function flagsAsAttributes(flags) {
 	return Object.fromEntries(flags.map(flag => [ flag, true ]))
@@ -63,6 +69,19 @@ export default function(eleventyConfig) {
 	// Plugins
 	eleventyConfig.addPlugin(HtmlBasePlugin)
 	eleventyConfig.addPlugin(RenderPlugin)
+
+	// Minify
+	if (mode === "build") {
+		eleventyConfig.addTransform("minify", async function(content) {
+			if (content && this.page.outputPath) {
+				const parsed = path.parse(this.page.outputPath)
+				if (parsed.ext === ".html") return await minifyHTML(content, { collapseWhitespace: true })
+				if (parsed.ext === ".css") return minifyCSS({ code: Buffer.from(content), minify: true }).code
+			}
+
+			return content
+		})
+	}
 	
 	// Sass
 	eleventyConfig.addTemplateFormats("scss");
@@ -70,7 +89,7 @@ export default function(eleventyConfig) {
 		outputFileExtension: "css",
 		compile: async function(inputContent, inputPath) {
 			const parsed = path.parse(inputPath)
-			//if (parsed.name !== "main") return
+			if (parsed.name !== "main") return
 
 			const result = sass.compileString(inputContent, {
 				loadPaths: [ parsed.dir || ".", "node_modules" ],

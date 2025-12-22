@@ -1,8 +1,9 @@
 {
   "type": "module",
   "scripts": {
-    "dev": "eleventy --serve",
-    "publish": "rm -r _site && eleventy && neocities push --prune _site"
+    "dev": "MODE=dev eleventy --serve",
+    "build": "MODE=build eleventy",
+    "publish": "rm -rf _site && npm run build && neocities push --prune _site"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.2",
@@ -10,7 +11,10 @@
     "@fontsource/material-symbols-rounded": "^5.2.30",
     "@fontsource/schoolbell": "^5.2.7",
     "@tmlmt/cooklang-parser": "^2.1.4",
+    "clean-css": "^5.3.3",
     "eleventy-sass": "^3.0.0-beta.0",
+    "html-minifier-next": "^4.14.3",
+    "lightningcss": "^1.30.2",
     "moment": "^2.30.1",
     "sass": "^1.94.2"
   }
