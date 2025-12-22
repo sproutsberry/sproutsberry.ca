@@ -1,7 +1,5 @@
-@use "../options.scss" as options;
-
 a {
-	color: options.$primary_color;
+	color: var(--color-primary);
 	font-weight: 600;
 	text-decoration: underline dotted;
 
@@ -14,16 +12,10 @@ hr {
 	margin: 32px 0;
 	max-width: 100%;
 	opacity: 30%;
-	border-color: options.$border_color;
-
-	@media screen and (max-width: options.$compact_width) { margin: 20px 0 }
+	border-color: var(--color-background-accent);
 }
 
 h1 { font-size: 36px; font-weight: 700 }
 h2 { font-size: 28px; font-weight: 600 }
 h3 { font-size: 23px; font-weight: 500 }
 h4 { font-size: inherit; font-weight: 400 }
-
-ul {
-	@media screen and (max-width: options.$compact_width) { padding-left: 20px }
-}
