@@ -4,6 +4,7 @@ import process from "node:process"
 import { Buffer } from "node:buffer"
 import { HtmlBasePlugin, RenderPlugin } from "@11ty/eleventy"
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img"
+import eleventyIconsPlugin from 'eleventy-plugin-icons'
 import { transform as minifyCSS } from "lightningcss"
 import { minify as minifyHTML } from "html-minifier-next"
 import * as sass from "sass"
@@ -73,6 +74,15 @@ export default function(eleventyConfig) {
 	eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
 		formats: [ "auto" ],
 	})
+	eleventyConfig.addPlugin(eleventyIconsPlugin, {
+		icon: {
+			class: (name, source) => `icon icon-${name} icon-source-${source}`,
+		},
+		sources: [
+			{ name: "logo", path: "node_modules/simple-icons/icons" },
+			{ name: "lucide", path: "node_modules/lucide-static/icons" },
+		],
+	})
 
 	// Minify
 	if (mode === "build") {
@@ -130,11 +140,9 @@ export default function(eleventyConfig) {
 	;([
 		"@fontsource/schoolbell",
 		"@fontsource/comic-neue",
-		"@fontsource/material-symbols-rounded",
 	]).forEach(font => {
 		const source = `node_modules/${font}/files`
 		const destination = "style/files" // fontsource CSS files link to ./files, so we need to make sure it's there
-
 		eleventyConfig.addPassthroughCopy({ [source]: destination })
 	});
 
