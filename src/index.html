@@ -4,7 +4,15 @@ shortTitle: home
 description: "welcome to my website!"
 layout: base
 tags: header
+socials:
+  - name: Codeberg
+    icon: "logo:codeberg"
+    url: https://codeberg.org/sprouts
+  - name: Printables
+    icon: "logo:printables"
+    url: https://www.printables.com/@sprouts_3865185
 ---
+{% renderTemplate "md" %}
 # welcome to my site!
 
 i made this website so i can publish written content to the internet, where it'll be indexable by search engines and sendable to others, without being subservient to big tech and its antics. feel free to look around! everything you see here is [open-source](https://codeberg.org/sprouts/sprouts-website) under a **CC BY-SA 4.0** license
@@ -12,3 +20,12 @@ i made this website so i can publish written content to the internet, where it'l
 this website is still under construction, and probably will be for a while! i've got a lot to learn when it comes to writing, and i want to take this project slow
 
 not sure where to start? check out my [garden](garden)!
+{% endrenderTemplate %}
+
+<div class="social-links" role="list" aria-label="social links">
+	{% for social in socials %}
+		<a href="{{ social.url }}" role="listitem" aria-label="{{ social.name }}">
+			{% icon social.icon, fill="currentColor" %}
+		</a>
+	{% endfor %}
+</div>

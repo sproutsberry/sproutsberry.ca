@@ -67,6 +67,8 @@ export default function(eleventyConfig) {
 	eleventyConfig.setInputDirectory("src")
 	eleventyConfig.setLayoutsDirectory("_includes/layout")
 	eleventyConfig.setDataDirectory("data")
+	eleventyConfig.setHtmlTemplateEngine("njk")
+	eleventyConfig.setMarkdownTemplateEngine("njk")
 
 	// Plugins
 	eleventyConfig.addPlugin(HtmlBasePlugin)
@@ -77,6 +79,9 @@ export default function(eleventyConfig) {
 	eleventyConfig.addPlugin(eleventyIconsPlugin, {
 		icon: {
 			class: (name, source) => `icon icon-${name} icon-source-${source}`,
+			attributes: {
+				"aria-hidden": "true",
+			},
 		},
 		sources: [
 			{ name: "logo", path: "node_modules/simple-icons/icons" },

@@ -154,13 +154,6 @@ header {
 		width: auto;
 		height: 100px;
 
-		&.home {
-			right: 25px;
-			top: 30px;
-			height: 175px;
-			z-index: 1;
-		}
-
 		@media screen and (max-width: $width) { right: 30px }
 		@media screen and (max-width: 600px) { display: none }
 	}
