@@ -3,6 +3,7 @@ import fs from "node:fs"
 import process from "node:process"
 import { Buffer } from "node:buffer"
 import { HtmlBasePlugin, RenderPlugin } from "@11ty/eleventy"
+import { eleventyImageTransformPlugin } from "@11ty/eleventy-img"
 import { transform as minifyCSS } from "lightningcss"
 import { minify as minifyHTML } from "html-minifier-next"
 import * as sass from "sass"
@@ -69,6 +70,9 @@ export default function(eleventyConfig) {
 	// Plugins
 	eleventyConfig.addPlugin(HtmlBasePlugin)
 	eleventyConfig.addPlugin(RenderPlugin)
+	eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+		formats: [ "auto" ],
+	})
 
 	// Minify
 	if (mode === "build") {

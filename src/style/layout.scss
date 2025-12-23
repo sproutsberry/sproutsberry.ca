@@ -152,12 +152,13 @@ header {
 		position: absolute;
 		right: 0;
 		top: calc(50% - 100px / 2);
-		max-height: 100px;
+		width: auto;
+		height: 100px;
 
 		&.home {
 			right: 25px;
 			top: 30px;
-			max-height: 175px;
+			height: 175px;
 			z-index: 1;
 		}
 
