@@ -1,5 +1,6 @@
 ---
 layout: base
+baseType: article
 ---
 {%- macro renderFixedValue(value) -%}
 	{%- if value.type === "decimal" -%}
@@ -48,7 +49,7 @@ layout: base
 	</section>
 {%- endmacro -%}
 
-<section class="recipe recipe-callout" aria-label="recipe">
+<section class="article-section recipe recipe-callout" aria-label="recipe">
 	<h1 class="recipe-title">{{ title }}</h1>
 	<p class="recipe-description">{{ description }}</p>
 	<div class="recipe-metadata" role="list" aria-label="quick facts">

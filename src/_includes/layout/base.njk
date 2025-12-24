@@ -49,10 +49,8 @@
 				<img class="header-berry {{ page.url === '/' and 'home' or '' }}" alt="berry" src="/assets/berry.svg">
 			</header>
 
-			<main>
-				<section>
-					{{ content | safe }}
-				</section>
+			<main class="type-{{ baseType }}">
+				{{ content | safe }}
 			</main>
 		</div>
 	</body>

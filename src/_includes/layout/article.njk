@@ -1,15 +1,18 @@
 ---
 layout: base
+baseType: article
 ---
-<section class="metadata" aria-label="metadata">
-	<h1 class="metadata-title">{{ title }}</h1>
-	<p class="metadata-description">{{ description }}</p>
-	<time class="metadata-date">
-		{% if date === "Last Modified" or date === "git Last Modified" %}
-			last updated
-		{% endif %}
-		{{ page.date | prettyDate }}
-	</time>
-</section>
+<section class="article-section">
+	<section class="metadata" aria-label="metadata">
+		<h1 class="metadata-title">{{ title }}</h1>
+		<p class="metadata-description">{{ description }}</p>
+		<time class="metadata-date">
+			{% if date === "Last Modified" or date === "git Last Modified" %}
+				last updated
+			{% endif %}
+			{{ page.date | prettyDate }}
+		</time>
+	</section>
 
-{{ content | safe }}
+	{{ content | safe }}
+</section>

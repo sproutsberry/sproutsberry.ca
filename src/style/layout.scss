@@ -68,28 +68,104 @@ body {
 	main {
 		display: flex;
 		flex-direction: column;
-		margin-bottom: 30px; // TODO: Only show if content exceeds screen length
 		gap: 20px;
 
-		@media screen and (max-width: $width) {
-			margin: 0;
-			gap: 0;
-		}
-
-		> section {
-			padding: 30px;
+		.article-section, .list-item {
 			background: var(--color-background);
 			box-shadow: 5px 5px var(--color-background-accent);
 			border: 1px solid var(--color-background-accent);
+		}
+
+		&.type-article {
+			margin-bottom: 30px; // TODO: Only show if content exceeds screen length
 			
 			@media screen and (max-width: $width) {
-				flex-grow: 1;
-				border: 0;
-				border-top: 1px solid var(--color-background-accent);
+				margin: 0;
+				gap: 0;
 			}
 
-			> *:first-child { margin-top: 0 }
-			> *:last-child { margin-bottom: 0 }
+			.article-section {
+				padding: 30px;
+				
+				> *:first-child { margin-top: 0 }
+				> *:last-child { margin-bottom: 0 }
+			}
+		}
+
+		&.type-list {
+			@media screen and (max-width: $width) {
+				padding: 0 24px 24px 24px;
+				gap: 20px;
+			}
+
+			.list-separator {
+				display: flex;
+				flex-direction: row;
+				align-items: center;
+				gap: 20px;
+
+				h1 {
+					font-size: 28px;
+					margin: 0;
+				}
+
+				.section-separator-line {
+					flex-grow: 1;
+					background: var(--color-content);
+					height: 1px;
+				}
+			}
+
+			.list-item {
+				padding: 24px;
+				color: inherit;
+				text-decoration: inherit;
+				font-weight: inherit;
+
+				display: flex;
+				flex-direction: row;
+
+				&:hover {
+					transform: translate(3px, 3px);
+					box-shadow: 2px 2px var(--color-background-accent);
+				}
+
+				.list-item-text {
+					flex-grow: 1;
+					display: flex;
+					flex-direction: column;
+
+					h1 {
+						margin: 0;
+						font-size: 32px;
+					}
+
+					p {
+						margin: 0;
+						margin-top: 6px;
+						font-size: 20px;
+						opacity: 60%;
+					}
+
+					.list-item-text-tags {
+						opacity: 40%;
+						font-size: 18px;
+						margin-top: 11px;
+						display: flex;
+						flex-direction: row;
+						gap: 20px;
+
+						.icon {
+							width: 20px;
+							margin-right: 4px;
+							
+							// Hacky way to get icons to look right
+							&.icon-source-lucide { vertical-align: bottom }
+							&.icon-source-logo { vertical-align: text-bottom }
+						}
+					}
+				}
+			}
 		}
 	}
 }
@@ -98,7 +174,7 @@ header {
 	position: relative;
 	padding: 30px 0;
 
-	@media screen and (max-width: $width) { padding: 30px }
+	@media screen and (max-width: $width) { padding: 24px }
 
 	.header-title {
 		font-family: var(--font-display);
