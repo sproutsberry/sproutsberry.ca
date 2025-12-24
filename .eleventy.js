@@ -169,8 +169,6 @@ export default function(eleventyConfig) {
 	eleventyConfig.addFilter("prettyDate", date => moment(date).format("MMMM Do, YYYY"))
 	eleventyConfig.addFilter("prettyTime", date => moment(date).format("h:mm:ss A"))
 	eleventyConfig.addFilter("isoDate", date => date.toISOString())
-	eleventyConfig.addFilter("sortByData", (array, property) => [ ...array ].sort((A, B) => A.data[property] - B.data[property]))
-	eleventyConfig.addFilter("sortBy", (array, property) => [ ...array ].sort((A, B) => A[property] - B[property]))
-	eleventyConfig.addFilter("reverse", array => [ ...array ].reverse())
+	eleventyConfig.addFilter("startsWith", (string, value) => string.startsWith(value))
 	eleventyConfig.addFilter("log", console.log)
 }

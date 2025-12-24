@@ -17,7 +17,7 @@
 		<meta property="og:url" content="{{ meta.siteURL }}{{ page.url }}" />
 		<meta property="og:title" content="{{ title }}" />
 		<meta property="og:description" content="{{ metaDescription }}" />
-		{% if layout == "article" -%}
+		{% if layout === "article" -%}
 			<meta property="og:type" content="article" />
 			{% if date === "Last Modified" or date === "git Last Modified" -%}
 				<meta property="article:modified_time" content="{{ page.date | isoDate }}" />
@@ -34,15 +34,16 @@
 			<header>
 				<h1 class="header-title"><span class="primary">sprouts'</span> <span class="secondary">website!</span></h1>
 				<nav aria-label="header">
-					{% for headerPage in collections.header | sortByData("headerOrder") %}
+					{% for headerItem in header %}
+						{% set active = (page.url === headerItem.path) if headerItem.exact else (page.url | startsWith(headerItem.path)) %}
 						<a
-							href="{{ headerPage.url }}"
-							{%- if page.url === headerPage.url %}
+							href="{{ headerItem.path }}"
+							{%- if active %}
 								class="active"
 								aria-current="page"
 							{% endif %}
 						>
-							{{ headerPage.data.headerTitle }}
+							{{ headerItem.name }}
 						</a>
 					{% endfor %}
 				</nav>
