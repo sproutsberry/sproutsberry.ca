@@ -34,7 +34,7 @@
 			<header>
 				<h1 class="header-title"><span class="primary">sprouts'</span> <span class="secondary">website!</span></h1>
 				<nav aria-label="header">
-					{% for headerPage in collections.header %}
+					{% for headerPage in collections.header | sortByData("headerOrder") %}
 						<a
 							href="{{ headerPage.url }}"
 							{%- if page.url === headerPage.url %}
@@ -42,7 +42,7 @@
 								aria-current="page"
 							{% endif %}
 						>
-							{{ headerPage.data.shortTitle }}
+							{{ headerPage.data.headerTitle }}
 						</a>
 					{% endfor %}
 				</nav>
