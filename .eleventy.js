@@ -1,5 +1,5 @@
 import path from "node:path"
-import fs from "node:fs"
+import { promises as fs } from "node:fs"
 import process from "node:process"
 import { Buffer } from "node:buffer"
 import { HtmlBasePlugin, RenderPlugin } from "@11ty/eleventy"
@@ -7,6 +7,7 @@ import { eleventyImageTransformPlugin } from "@11ty/eleventy-img"
 import eleventyIconsPlugin from 'eleventy-plugin-icons'
 import { transform as minifyCSS } from "lightningcss"
 import { minify as minifyHTML } from "html-minifier-next"
+import yaml from "js-yaml"
 import * as sass from "sass"
 import { Recipe } from "@tmlmt/cooklang-parser"
 import moment from "moment"
@@ -101,6 +102,18 @@ export default function(eleventyConfig) {
 			return content
 		})
 	}
+
+	// YAML
+	eleventyConfig.addTemplateFormats("yaml")
+	eleventyConfig.addExtension("yaml", {
+		getData: async function(inputPath) {
+			const content = await fs.readFile(inputPath, "utf-8")
+			return yaml.load(content)
+		},
+		compile: async (inputContent) => {
+			return async () => inputContent
+		},
+	})
 	
 	// Sass
 	eleventyConfig.addTemplateFormats("scss");
@@ -127,7 +140,7 @@ export default function(eleventyConfig) {
 	eleventyConfig.addTemplateFormats("cook")
 	eleventyConfig.addExtension("cook", {
 		getData: async (inputPath) => {
-			const content = fs.readFileSync(inputPath, "utf-8")
+			const content = await fs.readFile(inputPath, "utf-8")
 			return {
 				layout: "recipe",
 				...parseCooklang(content),
@@ -159,4 +172,5 @@ export default function(eleventyConfig) {
 	eleventyConfig.addFilter("sortByData", (array, property) => [ ...array ].sort((A, B) => A.data[property] - B.data[property]))
 	eleventyConfig.addFilter("sortBy", (array, property) => [ ...array ].sort((A, B) => A[property] - B[property]))
 	eleventyConfig.addFilter("reverse", array => [ ...array ].reverse())
+	eleventyConfig.addFilter("log", console.log)
 }
