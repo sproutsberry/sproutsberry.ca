@@ -1,0 +1,35 @@
+---
+layout: base
+layoutDisplay: list
+---
+{%- macro renderItem(url, name, description, tags) -%}
+<a id="{{ name | slugify }}" class="list-item" href="{{ url }}">
+	<div class="list-item-text">
+		<h1>{{ name }}</h1>
+		<p>{{ description }}</p>
+		<div class="list-item-text-tags" role="list">
+			{% for tag in tags -%}
+				<span role="listitem">{{ tag }}</span>
+			{% endfor -%}
+		</div>
+	</div>
+</a>
+{%- endmacro -%}
+
+{%- macro renderSeparator(text) -%}
+<div class="list-separator" role="separator">
+	<h1>{{ text }}</h1>
+	<div class="section-separator-line"></div>
+</div>
+{%- endmacro -%}
+
+{% if list.type === "data" %}
+	{% for group in list.data %}
+		{{ renderSeparator(group.name) }}
+		{% for item in group.items %}
+			{{ renderItem(item.url, item.name, item.description, item.tags) }}
+		{% endfor %}
+	{% endfor %}
+{% elif list.type === "collection" %}
+	<!-- TODO -->
+{% endif %}

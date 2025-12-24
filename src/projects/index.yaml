@@ -1,0 +1,20 @@
+layout: list
+layoutDisplay: list
+title: my projects!
+list:
+  type: data
+  data:
+    - name: 2025
+      items:
+      - url: https://codeberg.org/sprouts/vencord-subsonic-rpc
+        name: vencord-subsonic-rpc
+        description: a quick and dirty fork of my vencord-jellyfin-rpc that works with any Subsonic-compatible media server
+        tags:
+          - TypeScript
+          - Plugin
+      - url: https://codeberg.org/sprouts/vencord-jellyfin-rpc
+        name: vencord-jellyfin-rpc
+        description: a plugin for Vencord to display your Jellyfin status directly on your Discord profile!
+        tags:
+          - TypeScript
+          - Plugin
