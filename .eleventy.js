@@ -68,8 +68,8 @@ export default function(eleventyConfig) {
 	eleventyConfig.setInputDirectory("src")
 	eleventyConfig.setLayoutsDirectory("_includes/layout")
 	eleventyConfig.setDataDirectory("_data")
-	eleventyConfig.setHtmlTemplateEngine("njk")
-	eleventyConfig.setMarkdownTemplateEngine("njk")
+	eleventyConfig.setHtmlTemplateEngine("liquid")
+	eleventyConfig.setMarkdownTemplateEngine("liquid")
 
 	// Plugins
 	eleventyConfig.addPlugin(HtmlBasePlugin)
@@ -163,6 +163,9 @@ export default function(eleventyConfig) {
 		const destination = "style/files" // fontsource CSS files link to ./files, so we need to make sure it's there
 		eleventyConfig.addPassthroughCopy({ [source]: destination })
 	});
+
+	// Shortcodes
+	eleventyConfig.addShortcode("log", console.log)
 
 	// Filters
 	eleventyConfig.addFilter("prettyDateTime", date => moment(date).format("MMMM Do, YYYY @ h:mm:ss A"))
