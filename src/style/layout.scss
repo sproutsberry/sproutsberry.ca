@@ -76,7 +76,7 @@ body {
 			border: 1px solid var(--color-background-accent);
 		}
 
-		&.type-article {
+		&.display-article {
 			margin-bottom: 30px; // TODO: Only show if content exceeds screen length
 			
 			@media screen and (max-width: $width) {
@@ -92,7 +92,7 @@ body {
 			}
 		}
 
-		&.type-list {
+		&.display-list {
 			@media screen and (max-width: $width) {
 				padding: 0 24px 24px 24px;
 				gap: 20px;

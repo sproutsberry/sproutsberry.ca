@@ -1,0 +1,47 @@
+main.display-article {
+	.metadata {
+		margin-bottom: 30px;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+
+		.metadata-title {
+			font-size: 32px;
+			font-weight: bold;
+			margin: 0;
+		}
+		
+		.metadata-description {
+			font-size: 20px;
+			margin: 0;
+		}
+
+		.metadata-date {
+			font-size: 16px;
+			margin-top: 4px;
+			opacity: 80%;
+		}
+	}
+
+	a {
+		color: var(--color-primary);
+		font-weight: bold;
+		text-decoration: underline dotted;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	hr {
+		margin: 32px 0;
+		max-width: 100%;
+		opacity: 30%;
+		border-color: var(--color-background-accent);
+	}
+
+	h1 { font-size: 36px; font-weight: 700 }
+	h2 { font-size: 28px; font-weight: 600 }
+	h3 { font-size: 23px; font-weight: 500 }
+	h4 { font-size: inherit; font-weight: 400 }
+}

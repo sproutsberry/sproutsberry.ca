@@ -4,10 +4,6 @@
 
 @use "./layout.scss";
 
-@use "./content/markdown.scss";
-@use "./content/icon.scss";
-
-@use "./component/metadata.scss";
-@use "./component/recipe.scss";
-
 @use "./page/home.scss";
+@use "./page/article.scss";
+@use "./page/recipe.scss";

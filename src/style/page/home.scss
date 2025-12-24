@@ -1,24 +1,26 @@
-.header-berry.home {
-	right: 20px;
-	top: 30px;
-	height: 185px;
-	z-index: 1;
-}
+:root[url="/"] {
+	.header-berry {
+		right: 20px;
+		top: 30px;
+		height: 185px;
+		z-index: 1;
+	}
 
-.social-links {
-	display: flex;
-	flex-direction: row;
-	gap: 8px;
+	.social-links {
+		display: flex;
+		flex-direction: row;
+		gap: 8px;
 
-	> a {
-		color: var(--color-content);
-		opacity: 50%;
+		> a {
+			color: var(--color-content);
+			opacity: 50%;
 
-		&:hover {
-			color: var(--color-primary);
-			opacity: 100%;
+			&:hover {
+				color: var(--color-primary);
+				opacity: 100%;
+			}
+
+			svg { width: 28px }
 		}
-
-		svg { width: 24px }
 	}
 }
