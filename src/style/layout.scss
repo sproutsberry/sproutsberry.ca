@@ -80,8 +80,8 @@ body {
 			margin-bottom: 30px; // TODO: Only show if content exceeds screen length
 			
 			@media screen and (max-width: $width) {
-				margin: 0;
-				gap: 0;
+				margin: unset;
+				gap: unset;
 			}
 
 			.article-section {

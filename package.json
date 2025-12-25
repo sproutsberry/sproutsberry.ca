@@ -14,12 +14,14 @@
     "@tmlmt/cooklang-parser": "^2.1.4",
     "clean-css": "^5.3.3",
     "eleventy-plugin-icons": "^4.5.7",
+    "eleventy-plugin-vento": "^5.2.1",
     "html-minifier-next": "^4.14.3",
     "js-yaml": "^4.1.1",
     "lightningcss": "^1.30.2",
     "lucide-static": "^0.562.0",
     "moment": "^2.30.1",
     "sass": "^1.94.2",
-    "simple-icons": "^16.2.0"
+    "simple-icons": "^16.2.0",
+    "title-case": "^4.3.2"
   }
 }

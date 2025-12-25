@@ -3,6 +3,7 @@ import { promises as fs } from "node:fs"
 import process from "node:process"
 import { Buffer } from "node:buffer"
 import { HtmlBasePlugin, RenderPlugin } from "@11ty/eleventy"
+import { VentoPlugin } from "eleventy-plugin-vento"
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img"
 import eleventyIconsPlugin from 'eleventy-plugin-icons'
 import { transform as minifyCSS } from "lightningcss"
@@ -11,6 +12,7 @@ import yaml from "js-yaml"
 import * as sass from "sass"
 import { Recipe } from "@tmlmt/cooklang-parser"
 import moment from "moment"
+import { titleCase } from "title-case"
 
 const mode = process.env.MODE
 
@@ -68,8 +70,8 @@ export default function(eleventyConfig) {
 	eleventyConfig.setInputDirectory("src")
 	eleventyConfig.setLayoutsDirectory("_includes/layout")
 	eleventyConfig.setDataDirectory("_data")
-	eleventyConfig.setHtmlTemplateEngine("liquid")
-	eleventyConfig.setMarkdownTemplateEngine("liquid")
+	eleventyConfig.setHtmlTemplateEngine("vto")
+	eleventyConfig.setMarkdownTemplateEngine("vto")
 
 	// Plugins
 	eleventyConfig.addPlugin(HtmlBasePlugin)
@@ -89,6 +91,7 @@ export default function(eleventyConfig) {
 			{ name: "lucide", path: "node_modules/lucide-static/icons" },
 		],
 	})
+	eleventyConfig.addPlugin(VentoPlugin, { autotrim: true })
 
 	// Minify
 	if (mode === "build") {
@@ -173,5 +176,6 @@ export default function(eleventyConfig) {
 	eleventyConfig.addFilter("prettyTime", date => moment(date).format("h:mm:ss A"))
 	eleventyConfig.addFilter("isoDate", date => date.toISOString())
 	eleventyConfig.addFilter("startsWith", (string, value) => string.startsWith(value))
+	eleventyConfig.addFilter("titleCase", titleCase)
 	eleventyConfig.addFilter("log", console.log)
 }

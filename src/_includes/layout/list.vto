@@ -1,0 +1,43 @@
+---
+layout: base
+layoutDisplay: list
+tagIcons:
+  TypeScript: code
+  Plugin: plug
+---
+{{ async function renderItem(url, name, description, tags) }}
+	<a id="{{ name |> slugify }}" class="list-item" href="{{ url }}">
+		<div class="list-item-text">
+			<h1>{{ name }}</h1>
+			<p>{{ description |> await renderContent("md") }}</p>
+			<div class="list-item-text-tags" role="list">
+				{{ for tag of tags }}
+					<span role="listitem">
+						{{ if tagIcons[tag] }}
+							{{ icon "lucide:" + tagIcons[tag] }}
+						{{ /if }}
+						{{ tag }}
+					</span>
+				{{ /for -}}
+			</div>
+		</div>
+	</a>
+{{ /function }}
+
+{{ function renderSeparator(text) }}
+	<div class="list-separator" role="separator" aria-label="{{ text }}">
+		<h1>{{ text }}</h1>
+		<div class="section-separator-line"></div>
+	</div>
+{{ /function }}
+
+{{ if list.type === "data" }}
+	{{ for group of list.data }}
+		{{ renderSeparator(group.name) }}
+		{{ for item of group.items }}
+			{{ await renderItem(item.url, item.name, item.description, item.tags) }}
+		{{ /for }}
+	{{ /for }}
+{{ else if list.type === "collection" }}
+	{{# TODO #}}
+{{ /if }}

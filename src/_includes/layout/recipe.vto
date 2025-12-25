@@ -1,0 +1,90 @@
+---
+layout: base
+layoutDisplay: article
+---
+{{ function renderFixedValue(value) }}
+	{{ if value.type === "decimal" }}
+		{{- value.value -}}
+	{{ else if value.type === "fraction" }}
+		{{- value.num }}/{{ value.den -}}
+	{{ else if value.type === "text" }}
+		{{- value.value -}}
+	{{ /if }}
+{{ /function }}
+{{ function renderValue(value) }}
+	{{ if value.type === "fixed" }}
+		{{- renderFixedValue(value.value) -}}
+	{{ else if value.type === "range" }}
+		{{- renderFixedValue(value.min) }} to {{ renderFixedValue(value.max) -}}
+	{{ /if }}
+{{ /function }}
+
+{{ function renderQuantity(quantity) }}
+	{{- renderValue(quantity.value || quantity.quantity) -}} {{ if quantity.unit }} {{- quantity.unit -}} {{ /if }}
+{{ /function }}
+
+{{ function renderItem(item, quantity) }}
+	{{ if quantity }} {{ renderQuantity(quantity) }} {{ /if }} {{ item.name |> titleCase }}
+{{ /function }}
+{{ function renderTimer(timer) }}
+	{{ renderValue(timer.duration) }} {{ timer.unit }}
+{{ /function }}
+
+{{ function renderList(name, type, list) }}
+	<section class="recipe-list recipe-{{ type }}">
+		<h2>{{ name }}</h2>
+		<ul>
+			{{ for item of list }}
+				{{ if !item.hidden }}
+					<li>
+						<input type="checkbox">
+						<span class="{{ if item.optional }} optional {{ /if }}">
+							{{ renderItem(item, item.quantity ? item : undefined) }}
+							{{ if item.optional }} — optional {{ /if }}
+						</span>
+					</li>
+				{{ /if }}
+			{{ /for }}
+		</ul>
+	</section>
+{{ /function }}
+
+<section class="article-section recipe recipe-callout" aria-label="recipe">
+	<h1 class="recipe-title">{{ title }}</h1>
+	<p class="recipe-description">{{ description }}</p>
+	<div class="recipe-metadata" role="list" aria-label="quick facts">
+		{{ if servings }}<span role="listitem">{{ icon "lucide:hand-platter" }} {{ servings }} servings</span>{{ /if }}
+		{{ if time }}<span role="listitem">{{ icon "lucide:alarm-clock" }} {{ time }}</span>{{ /if }}
+	</div>
+	{{ renderList("Ingredients", "ingredients", ingredients) }}
+	{{ renderList("Cookware", "cookware", cookware) }}
+	<section class="recipe-content">
+		<h2>Steps</h2>
+		{{ for section of sections }}
+			{{ if section.name !== "" }}
+				<h3>{{ section.name }}</h2>
+			{{ /if }}
+			<ol>
+				{{ for part of section.content }}
+					<li class="{{ part.type }}">
+						{{ if part.type === "note" }}
+							{{ part.note |> renderContent("md") |> safe }}
+						{{ else if part.type === "step" }}
+							{{ for item of part.items }}
+								{{ if item.type === "text" }}
+									{{ item.value }}
+								{{ else if item.type === "ingredient" }}
+									<span class="ingredient">{{ renderItem(item.value, item.quantity || (item.value.quantity ? item.value : undefined)) }}</span>
+								{{ else if item.type === "cookware" }}
+									<span class="cookware">{{ renderItem(item.value, item.quantity || (item.value.quantity ? item.value : undefined)) }}</span>
+								{{ else if item.type === "timer" }}
+									<span class="timer">{{ icon "lucide:alarm-clock" }} {{ renderTimer(item.value) }}</span>
+								{{ /if }}
+							{{ /for }}
+						{{ /if }}
+					</li>
+				{{ /for }}
+			</ol>
+		{{ /for }}
+	</section>
+</section>
