@@ -1,4 +1,5 @@
 import path from "node:path"
+import url from "node:url"
 import { promises as fs } from "node:fs"
 import process from "node:process"
 import { Buffer } from "node:buffer"
@@ -13,6 +14,7 @@ import * as sass from "sass"
 import { Recipe } from "@tmlmt/cooklang-parser"
 import moment from "moment"
 import { titleCase } from "title-case"
+import * as esbuild from "esbuild"
 
 const mode = process.env.MODE
 
@@ -94,7 +96,8 @@ export default function(eleventyConfig) {
 	eleventyConfig.addPlugin(VentoPlugin, { autotrim: true })
 
 	// Minify
-	if (mode === "build") {
+	const minify = mode === "build"
+	if (minify) {
 		eleventyConfig.addTransform("minify", async function(content) {
 			if (content && this.page.outputPath) {
 				const parsed = path.parse(this.page.outputPath)
@@ -152,6 +155,37 @@ export default function(eleventyConfig) {
 		compile: async (inputContent) => {
 			return async () => inputContent
 		},
+	})
+
+	// esbuild
+	eleventyConfig.addAsyncFilter("esbuild", async function(inputContent) {
+		const inputPath = path.parse(this.page.inputPath)
+		const build = await esbuild.build({
+			format: "esm",
+			write: false,
+			bundle: true,
+			minify,
+			stdin: {
+				contents: inputContent,
+				sourcefile: inputPath.base,
+				resolveDir: inputPath.dir,
+				loader: "ts",
+			},
+		})
+		return build.outputFiles[0].text
+	})
+	eleventyConfig.addAsyncFilter("esbuildFile", async function(file) {
+		const inputPath = path.resolve(this.page.inputPathDir, file)
+		const outputFile = path.resolve(path.dirname(this.page.outputPath), file)
+		await esbuild.build({
+			format: "esm",
+			bundle: true,
+			sourcemap: true,
+			minify,
+			entryPoints: [ inputPath ],
+			outfile: outputFile,
+		})
+		return url.resolve(this.page.url, file)
 	})
 
 	// Assets
