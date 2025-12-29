@@ -5,7 +5,7 @@
     "build": "MODE=build eleventy",
     "publish": "rm -rf _site && npm run build && neocities push --prune _site"
   },
-  "dependencies": {
+  "devDependencies": {
     "@11ty/eleventy": "^4.0.0-alpha.6",
     "@11ty/eleventy-img": "^6.0.4",
     "@fontsource/comic-neue": "^5.2.7",
