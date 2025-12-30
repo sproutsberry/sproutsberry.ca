@@ -1,5 +1,6 @@
 import * as esbuild from "esbuild"
 import path from "node:path"
+import process from "node:process"
 
 export default function(eleventyConfig, pluginOptions) {
 	eleventyConfig.addTemplateFormats("js");
@@ -23,7 +24,7 @@ export default function(eleventyConfig, pluginOptions) {
 				},
 			})
 
-			this.addDependencies(Object.keys(build.metafile.inputs))
+			this.addDependencies(Object.keys(build.metafile.inputs).map(input => path.resolve(process.cwd(), input)))
 
 			return async () => {
 				return build.outputFiles[0].text
