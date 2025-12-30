@@ -38,12 +38,23 @@ $size: 300px;
 			#saturation-value {
 				width: $size;
 				height: $size;
+				background: linear-gradient(to bottom, transparent, black), linear-gradient(to right, transparent, hsl(var(--hue), 100%, 50%)), white;
+
+				.handle {
+					left: calc(var(--saturation)*100%);
+					top: calc((1 - var(--value))*100%);
+				}
 			}
 
 			#hue {
 				width: 16px;
 				height: $size;
 				background: linear-gradient(in hsl longer hue to bottom, red 0 100%);
+
+				.handle {
+					left: 50%;
+					top: calc(var(--hue)*100%);
+				}
 			}
 		}
 
@@ -56,9 +67,11 @@ $size: 300px;
 
 			.result {
 				position: relative;
-				padding: 8px 14px;
+				padding: 8px 12px;
 				height: 72px;
 				box-sizing: border-box;
+				border: 2px solid var(--color);
+				border-left: 16px solid var(--color);
 
 				.result-data {
 					display: flex;
@@ -69,7 +82,7 @@ $size: 300px;
 
 				.result-match {
 					position: absolute;
-					right: 8px;
+					right: 9px;
 					top: 6px;
 					font-weight: normal;
 					font-size: 18px;

@@ -11,7 +11,7 @@ const slice = createSlice({
 	initialState: {
 		color: { hue: 0, saturation: 0.5, value: 0.5 },
 		pile: "",
-		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, true ])),
+		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, supplier.enabled ])),
 	},
 	reducers: {
 		setColor(state, { payload: color }) { state.color = { ...state.color, ...color } },
@@ -126,7 +126,7 @@ store.subscribe(() => {
 	resultsElement.innerHTML = ""
 	for (const { entry: { supplier, product }, delta } of sortedResults) {
 		resultsElement.appendChild(createNode(`
-			<div class="result" style="border: 2px solid ${product.color}; background: ${product.color}20">
+			<div class="result" style="--color: ${product.color}">
 				<span class="result-product">
 					<a href="${product.url}" target="_blank">${product.name}</a>
 					by
@@ -145,25 +145,13 @@ store.subscribe(() => {
 
 // Color Picker
 
+const colorPickerElement = document.getElementById("color-picker")
 const saturationValueElement = document.getElementById("saturation-value")
-const saturationValueHandleElement = saturationValueElement.querySelector(".handle")
 const hueElement = document.getElementById("hue")
-const hueHandleElement = hueElement.querySelector(".handle")
 
 store.subscribe(() => {
 	const { color: { hue, saturation, value } } = store.getState()
-
-	const { r, g, b } = HSVtoRGB(hue, 1, 1)
-	saturationValueElement.style.background = `
-		linear-gradient(to bottom, transparent, black),
-		linear-gradient(to right, transparent, rgb(${r}, ${g}, ${b})),
-		white
-	`
-
-	saturationValueHandleElement.style.left = saturation*100 + "%"
-	saturationValueHandleElement.style.top = (1-value)*100 + "%"
-	hueHandleElement.style.left = "50%"
-	hueHandleElement.style.top = hue*100 + "%"
+	colorPickerElement.style = `--hue: ${hue}; --saturation: ${saturation}; --value: ${value}`
 })
 
 saturationValueElement.addEventListener("mousedown", (event) => {
