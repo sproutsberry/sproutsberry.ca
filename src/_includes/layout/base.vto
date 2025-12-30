@@ -50,7 +50,23 @@
 						</a>
 					{{ /for }}
 				</nav>
-				<img class="header-berry" alt="berry" src="/assets/berry.svg">
+				<a href="#" id="change-theme" aria-label="change theme">
+					<img class="header-berry" alt="berry" src="/assets/berry.svg">
+				</a>
+				<script type="module">
+					const html = document.documentElement
+					function setTheme(theme) {
+						html.classList.remove("light")
+						html.classList.remove("dark")
+						html.classList.add(theme)
+						localStorage.setItem("theme", theme)
+					}
+					setTheme(localStorage.getItem("theme"))
+					document.getElementById("change-theme").addEventListener("click", event => {
+						event.preventDefault()
+						setTheme(html.classList.contains("dark") ? "light" : "dark")
+					})
+				</script>
 			</header>
 
 			<main class="layout-{{ layout }} display-{{ layoutDisplay }}">
