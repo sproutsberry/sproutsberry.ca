@@ -1,13 +1,10 @@
 import path from "node:path"
-import url from "node:url"
 import { promises as fs } from "node:fs"
 import process from "node:process"
-import { Buffer } from "node:buffer"
 import { HtmlBasePlugin, RenderPlugin } from "@11ty/eleventy"
 import { VentoPlugin } from "eleventy-plugin-vento"
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img"
 import eleventyIconsPlugin from 'eleventy-plugin-icons'
-import { transform as minifyCSS } from "lightningcss"
 import { minify as minifyHTML } from "html-minifier-next"
 import yaml from "js-yaml"
 import * as sass from "sass"
@@ -102,7 +99,7 @@ export default function(eleventyConfig) {
 			if (content && this.page.outputPath) {
 				const parsed = path.parse(this.page.outputPath)
 				if (parsed.ext === ".html") return await minifyHTML(content, { collapseWhitespace: true })
-				if (parsed.ext === ".css") return minifyCSS({ code: Buffer.from(content), minify: true }).code
+				if (parsed.ext === ".css") return (await esbuild.transform(content, { loader: "css", minify: true })).code
 			}
 
 			return content
