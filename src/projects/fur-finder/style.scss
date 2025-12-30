@@ -1,0 +1,114 @@
+$size: 300px;
+
+#app {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+
+	#picker {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 8px;
+
+		#color-picker {
+			display: flex;
+			flex-direction: row;
+			gap: 8px;
+
+			#saturation-value, #hue {
+				position: relative;
+				cursor: pointer;
+				border: 1px solid black;
+				box-sizing: border-box;
+
+				.handle {
+					position: absolute;
+					width: 8px;
+					height: 8px;
+					transform: translate(-6px, -6px);
+					background: white;
+					border: 2px solid black;
+					border-radius: 50%;
+					z-index: 10;
+					pointer-events: none;
+				}
+			}
+			
+			#saturation-value {
+				width: $size;
+				height: $size;
+			}
+
+			#hue {
+				width: 16px;
+				height: $size;
+				background: linear-gradient(in hsl longer hue to bottom, red 0 100%);
+			}
+		}
+
+		#results {
+			flex-grow: 1;
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			height: 100%;
+
+			.result {
+				position: relative;
+				padding: 8px 14px;
+				height: 72px;
+				box-sizing: border-box;
+
+				.result-data {
+					display: flex;
+					flex-direction: row;
+					gap: 8px;
+					opacity: 75%;
+				}
+
+				.result-match {
+					position: absolute;
+					right: 8px;
+					top: 6px;
+					font-weight: normal;
+					font-size: 18px;
+					opacity: 50%;
+				}
+			}
+		}
+	}
+
+	form {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+
+		#suppliers {
+			display: flex;
+			flex-direction: row;
+
+			> div {
+				flex-basis: calc(100%/3);
+			}
+		}
+	}
+
+	.text {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+
+		p {
+			margin: 0;
+			font-size: 18px;
+			opacity: 50%;
+
+			.icon {
+				margin-right: 2px;
+				width: 20px;
+				vertical-align: -25%;
+			}
+		}
+	}
+}

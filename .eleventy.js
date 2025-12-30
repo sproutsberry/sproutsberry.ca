@@ -127,7 +127,7 @@ export default function(eleventyConfig) {
 		outputFileExtension: "css",
 		compile: async function(inputContent, inputPath) {
 			const parsed = path.parse(inputPath)
-			if (parsed.name !== "main") return
+			if (parsed.name !== "style") return
 
 			const result = sass.compileString(inputContent, {
 				loadPaths: [ parsed.dir || ".", "node_modules" ],
@@ -138,6 +138,36 @@ export default function(eleventyConfig) {
 
 			return async () => {
 				return result.css
+			}
+		}
+	})
+
+	// esbuild
+	eleventyConfig.addTemplateFormats("js");
+	eleventyConfig.addExtension("js", {
+		outputFileExtension: "js",
+		compile: async function(inputContent, inputPath) {
+			const parsed = path.parse(inputPath)
+			if (parsed.name !== "script") return
+
+			const build = await esbuild.build({
+				format: "esm",
+				write: false,
+				bundle: true,
+				metafile: true,
+				minify,
+				stdin: {
+					contents: inputContent,
+					sourcefile: parsed.base,
+					resolveDir: parsed.dir,
+					loader: "ts",
+				},
+			})
+
+			this.addDependencies(Object.keys(build.metafile.inputs))
+
+			return async () => {
+				return build.outputFiles[0].text
 			}
 		}
 	})
@@ -155,37 +185,6 @@ export default function(eleventyConfig) {
 		compile: async (inputContent) => {
 			return async () => inputContent
 		},
-	})
-
-	// esbuild
-	eleventyConfig.addAsyncFilter("esbuild", async function(inputContent) {
-		const inputPath = path.parse(this.page.inputPath)
-		const build = await esbuild.build({
-			format: "esm",
-			write: false,
-			bundle: true,
-			minify,
-			stdin: {
-				contents: inputContent,
-				sourcefile: inputPath.base,
-				resolveDir: inputPath.dir,
-				loader: "ts",
-			},
-		})
-		return build.outputFiles[0].text
-	})
-	eleventyConfig.addAsyncFilter("esbuildFile", async function(file) {
-		const inputPath = path.resolve(this.page.inputPathDir, file)
-		const outputFile = path.resolve(path.dirname(this.page.outputPath), file)
-		await esbuild.build({
-			format: "esm",
-			bundle: true,
-			sourcemap: true,
-			minify,
-			entryPoints: [ inputPath ],
-			outfile: outputFile,
-		})
-		return url.resolve(this.page.url, file)
 	})
 
 	// Assets

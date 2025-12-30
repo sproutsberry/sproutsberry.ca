@@ -44,4 +44,8 @@ main.display-article {
 	h2 { font-size: 28px; font-weight: 600 }
 	h3 { font-size: 23px; font-weight: 500 }
 	h4 { font-size: inherit; font-weight: 400 }
+
+	fieldset {
+		border: 1px solid var(--color-content);
+	}
 }
