@@ -9,9 +9,13 @@ $size: 300px;
 		display: flex;
 		flex-direction: row;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 8px;
 
 		#color-picker {
+			max-width: 500px;
+			flex-basis: calc($size + 8px + 16px);
+			flex-grow: 1;
 			display: flex;
 			flex-direction: row;
 			gap: 8px;
@@ -36,9 +40,12 @@ $size: 300px;
 			}
 			
 			#saturation-value {
-				width: $size;
+				flex-grow: 1;
 				height: $size;
-				background: linear-gradient(to bottom, transparent, black), linear-gradient(to right, transparent, hsl(var(--hue), 100%, 50%)), white;
+				background:
+					linear-gradient(to bottom, transparent, black),
+					linear-gradient(to right, transparent, hsl(calc(var(--hue)*360), 100%, 50%)),
+					white;
 
 				.handle {
 					left: calc(var(--saturation)*100%);
@@ -59,19 +66,16 @@ $size: 300px;
 		}
 
 		#results {
-			flex-grow: 1;
+			flex-grow: 1000000; // really stupid horrible hack
 			display: flex;
 			flex-direction: column;
 			gap: 4px;
-			height: 100%;
 
 			.result {
 				position: relative;
 				padding: 8px 12px;
-				height: 72px;
 				box-sizing: border-box;
 				border: 2px solid var(--color);
-				border-left: 16px solid var(--color);
 
 				.result-data {
 					display: flex;
@@ -83,10 +87,26 @@ $size: 300px;
 				.result-match {
 					position: absolute;
 					right: 9px;
-					top: 6px;
+					bottom: 6px;
 					font-weight: normal;
-					font-size: 18px;
+					font-size: 16px;
 					opacity: 50%;
+				}
+
+				@media screen and (min-width: 600px) {
+					min-width: 420px;
+					height: 72px;
+					border-left: 16px solid var(--color);
+
+					
+					.result-match {
+						user-select: none; // because pseudo elements are not selectable
+						&::after { content: " match" }
+					}
+				}
+
+				@media screen and (max-width: 600px) {
+					border-right: 16px solid var(--color);
 				}
 			}
 		}
@@ -100,9 +120,11 @@ $size: 300px;
 		#suppliers {
 			display: flex;
 			flex-direction: row;
+			flex-wrap: wrap;
 
 			> div {
 				flex-basis: calc(100%/3);
+				min-width: 200px;
 			}
 		}
 	}
