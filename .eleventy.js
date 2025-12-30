@@ -14,6 +14,7 @@ import { titleCase } from "title-case"
 import * as esbuild from "esbuild"
 
 const mode = process.env.MODE
+const minify = mode === "build"
 
 function flagsAsAttributes(flags) {
 	return Object.fromEntries(flags.map(flag => [ flag, true ]))
@@ -93,13 +94,31 @@ export default function(eleventyConfig) {
 	eleventyConfig.addPlugin(VentoPlugin, { autotrim: true })
 
 	// Minify
-	const minify = mode === "build"
 	if (minify) {
 		eleventyConfig.addTransform("minify", async function(content) {
 			if (content && this.page.outputPath) {
 				const parsed = path.parse(this.page.outputPath)
-				if (parsed.ext === ".html") return await minifyHTML(content, { collapseWhitespace: true })
-				if (parsed.ext === ".css") return (await esbuild.transform(content, { loader: "css", minify: true })).code
+
+				if (parsed.ext === ".html") {
+					return await minifyHTML(content, {
+						collapseWhitespace: true,
+						minifyJS: async (text, inline) => {
+							if (!inline) {
+								return (await esbuild.transform(text, {
+									loader: "js",
+									minify: true,
+								})).code
+							}
+						},
+					})
+				}
+
+				if (parsed.ext === ".css"){
+					return (await esbuild.transform(content, {
+						loader: "css",
+						minify: true,
+					})).code
+				}
 			}
 
 			return content
