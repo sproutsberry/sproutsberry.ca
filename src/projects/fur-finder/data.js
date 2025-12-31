@@ -37,11 +37,20 @@ export default [
 	},
 	{
 		id: "howl",
-		name: "Howl Fabric (WIP)",
+		name: "Howl Fabric",
 		country: "US",
 		url: "https://www.howlfabrics.com",
-		enabled: false,
+		enabled: true,
 		products: [
+			/*
+				const results = []
+				document.querySelectorAll("li[data-hook='product-list-grid-item']").forEach(item => {
+					const link = item.querySelector("a[data-hook='product-item-container']")
+					const name = item.querySelector("p[data-hook='product-item-name']")
+					results.push(`{ name: "${name.innerText}", hex: "#", url: "${link.href}" },`)
+				})
+				console.log(results.join("\n"))
+			*/
 			{
 				name: "Teddy",
 				pile: 25,
@@ -68,7 +77,7 @@ export default [
 					{ name: "Platinum", hex: "#c6c4b7", url: "https://www.howlfabrics.com/product-page/platinum-luxury-teddy-faux-fur" },
 					{ name: "Silver Grey", hex: "#a3a3af", url: "https://www.howlfabrics.com/product-page/silver-grey-luxury-teddy-faux-fur" },
 					{ name: "Blue Grey", hex: "#929faf", url: "https://www.howlfabrics.com/product-page/blue-grey-luxury-teddy-faux-fur" },
-					{ name: "Charcoal Grey", hex: "#464449", url: "https://www.howlfabrics.com/product-page/charcoal-grey-luxury-teddy-faux-fur" },
+					{ name: "Charcoal Grey", hex: "#2f3332", url: "https://www.howlfabrics.com/product-page/charcoal-grey-luxury-teddy-faux-fur" },
 					{ name: "Fossil Grey", hex: "#6e5858", url: "https://www.howlfabrics.com/product-page/fossil-grey-luxury-teddy-faux-fur" },
 					{ name: "Blue Raspberry", hex: "#3bb7db", url: "https://www.howlfabrics.com/product-page/blue-raspberry-luxury-teddy-faux-fur" },
 					{ name: "Mystic Blue", hex: "#4b80bc", url: "https://www.howlfabrics.com/product-page/mystic-blue-luxury-teddy-faux-fur" },
@@ -81,8 +90,6 @@ export default [
 					{ name: "Amethyst Purple", hex: "#725196", url: "https://www.howlfabrics.com/product-page/amethyst-purple-luxury-teddy-faux-fur" },
 					{ name: "Dark Purple", hex: "#3b3453", url: "https://www.howlfabrics.com/product-page/dark-purple-luxury-teddy-faux-fur" },
 					{ name: "Grass Green", hex: "#70c754", url: "https://www.howlfabrics.com/product-page/grass-green-luxury-teddy-faux-fur" },
-					{ name: "UV Spring Green", hex: "#a1c034", uv: true, url: "https://www.howlfabrics.com/product-page/uv-spring-green-luxury-teddy-faux-fur" },
-					{ name: "UV Lemon", hex: "#d7d530", uv: true, url: "https://www.howlfabrics.com/product-page/uv-lemon-luxury-teddy-faux-fur" },
 					{ name: "Pastel Yellow", hex: "#e1db9f", url: "https://www.howlfabrics.com/product-page/pastel-yellow-luxury-teddy-faux-fur" },
 					{ name: "Cool Mint", hex: "#9bc6b5", url: "https://www.howlfabrics.com/product-page/cool-mint-luxury-teddy-faux-fur" },
 					{ name: "Lilac", hex: "#d7b2d1", url: "https://www.howlfabrics.com/product-page/lilac-luxury-teddy-faux-fur" },
@@ -93,10 +100,130 @@ export default [
 					{ name: "Tomato", hex: "#ff4814", url: "https://www.howlfabrics.com/product-page/tomato-luxury-teddy-faux-fur" },
 					{ name: "Coral", hex: "#ffaa93", url: "https://www.howlfabrics.com/product-page/coral-luxury-teddy-faux-fur" },
 					{ name: "Lychee", hex: "#ee7c6c", url: "https://www.howlfabrics.com/product-page/lychee-luxury-teddy-faux-fur" },
-					{ name: "UV Cherry Red", hex: "#cc031d", uv: true, url: "https://www.howlfabrics.com/product-page/uv-cherry-red-luxury-teddy-faux-fur" },
 					{ name: "Merlot", hex: "#452123", url: "https://www.howlfabrics.com/product-page/burgundy-red-bunny-faux-fur" },
+					{ name: "UV Spring Green", hex: "#a1c034", uv: true, url: "https://www.howlfabrics.com/product-page/uv-spring-green-luxury-teddy-faux-fur" },
+					{ name: "UV Lemon", hex: "#d7d530", uv: true, url: "https://www.howlfabrics.com/product-page/uv-lemon-luxury-teddy-faux-fur" },
+					{ name: "UV Cherry Red", hex: "#cc031d", uv: true, url: "https://www.howlfabrics.com/product-page/uv-cherry-red-luxury-teddy-faux-fur" },
 				],
-			}
+			},
+			{
+				name: "Shag",
+				pile: 40,
+				colors: [
+					{ name: "Snow White", hex: "#e1ddd1", url: "https://www.howlfabrics.com/product-page/snow-white-luxury-shag-faux-fur" },
+					{ name: "Ivory", hex: "#d1ccb6", url: "https://www.howlfabrics.com/product-page/ivory-luxury-shag-faux-fur" },
+					{ name: "Black", hex: "#0a080b", url: "https://www.howlfabrics.com/product-page/black-luxury-shag-faux-fur" },
+					{ name: "Ash Gray", hex: "#272c2f", url: "https://www.howlfabrics.com/product-page/ash-gray-luxury-shag-faux-fur" },
+					{ name: "Charcoal Grey", hex: "#2f3332", url: "https://www.howlfabrics.com/product-page/charcoal-grey-luxury-shag-faux-fur" },
+					{ name: "Graphite", hex: "#464c58", url: "https://www.howlfabrics.com/product-page/graphite-luxury-shag-faux-fur" },
+					{ name: "Grey", hex: "#59666f", url: "https://www.howlfabrics.com/product-page/grey-luxury-shag-faux-fur" },
+					{ name: "Pewter", hex: "#4d433a", url: "https://www.howlfabrics.com/product-page/pewter-luxury-shag-faux-fur" },
+					{ name: "Stone", hex: "#847f7b", url: "https://www.howlfabrics.com/product-page/stone-luxury-shag-faux-fur" },
+					{ name: "Blue Grey", hex: "#929faf", url: "https://www.howlfabrics.com/product-page/blue-grey-luxury-shag-faux-fur" },
+					{ name: "Platinum", hex: "#c6c4b7", url: "https://www.howlfabrics.com/product-page/platinum-luxury-shag-faux-fur" },
+					{ name: "Latte", hex: "#a49485", url: "https://www.howlfabrics.com/product-page/latte-luxury-shag-faux-fur" },
+					{ name: "Beige", hex: "#beab8d", url: "https://www.howlfabrics.com/product-page/beige-luxury-shag-faux-fur" },
+					{ name: "Honey", hex: "#debf90", url: "https://www.howlfabrics.com/product-page/honey-luxury-shag-faux-fur" },
+					{ name: "Caramel", hex: "#7a581a", url: "https://www.howlfabrics.com/product-page/caramel-luxury-shag-faux-fur" },
+					{ name: "Bronze", hex: "#7a5f44", url: "https://www.howlfabrics.com/product-page/bronze-luxury-shag-faux-fur" },
+					{ name: "Chocolate", hex: "#5b3a28", url: "https://www.howlfabrics.com/product-page/chocolate-luxury-shag-faux-fur" },
+					{ name: "Butterscotch", hex: "#ca6c2c", url: "https://www.howlfabrics.com/product-page/butterscotch-luxury-shag-faux-fur" },
+					{ name: "Amber", hex: "#ad4a10", url: "https://www.howlfabrics.com/product-page/amber-luxury-shag-faux-fur" },
+					{ name: "Sienna Brown", hex: "#714623", url: "https://www.howlfabrics.com/product-page/sienna-brown-luxury-shag-faux-fur" },
+					{ name: "Brown", hex: "#2c231e", url: "https://www.howlfabrics.com/product-page/brown-luxury-shag-faux-fur" },
+					{ name: "Lime", hex: "#7fb241", url: "https://www.howlfabrics.com/product-page/lime-luxury-shag-faux-fur" },
+					{ name: "Grass Green", hex: "#70c754", url: "https://www.howlfabrics.com/product-page/grass-green-luxury-shag-faux-fur" },
+					{ name: "Emerald", hex: "#056f43", url: "https://www.howlfabrics.com/product-page/emerald-luxury-shag-faux-fur" },
+					{ name: "Mint Green", hex: "#8bd39b", url: "https://www.howlfabrics.com/product-page/mint-green-luxury-shag-faux-fur" },
+					{ name: "Cool Mint", hex: "#9bc6b5", url: "https://www.howlfabrics.com/product-page/cool-mint-luxury-shag-faux-fur" },
+					{ name: "Wintergreen Teal", hex: "#377a85", url: "https://www.howlfabrics.com/product-page/wintergreen-teal-luxury-shag-faux-fur" },
+					{ name: "Baby Blue", hex: "#8ba5b4", url: "https://www.howlfabrics.com/product-page/baby-blue-luxury-shag-faux-fur" },
+					{ name: "Glacier Blue", hex: "#6e9ec2", url: "https://www.howlfabrics.com/product-page/glacier-blue-luxury-shag-faux-fur" },
+					{ name: "Mystic Blue", hex: "#4b80bc", url: "https://www.howlfabrics.com/product-page/mystic-blue-luxury-shag-faux-fur" },
+					{ name: "Blue Raspberry", hex: "#3bb7db", url: "https://www.howlfabrics.com/product-page/blue-raspberry-luxury-shag-faux-fur" },
+					{ name: "Aruba", hex: "#51c0ba", url: "https://www.howlfabrics.com/product-page/aruba-luxury-shag-faux-fur" },
+					{ name: "Turquoise", hex: "#06879f", url: "https://www.howlfabrics.com/product-page/turquoise-luxury-shag-faux-fur" },
+					{ name: "Azure Blue", hex: "#027ad1", url: "https://www.howlfabrics.com/product-page/azure-blue-luxury-shag-faux-fur" },
+					{ name: "Teal Blue", hex: "#0385ad", url: "https://www.howlfabrics.com/product-page/teal-blue-luxury-shag-faux-fur" },
+					{ name: "Royal Blue", hex: "#242d88", url: "https://www.howlfabrics.com/product-page/royal-blue-luxury-shag-faux-fur" },
+					{ name: "Cobalt", hex: "#12538b", url: "https://www.howlfabrics.com/product-page/cobalt-luxury-shag-faux-fur" },
+					{ name: "Indigo", hex: "#1d0b79", url: "https://www.howlfabrics.com/product-page/indigo-luxury-shag-faux-fur" },
+					{ name: "Navy", hex: "#253245", url: "https://www.howlfabrics.com/product-page/navy-luxury-shag-faux-fur" },
+					{ name: "Ink", hex: "#181d3b", url: "https://www.howlfabrics.com/product-page/ink-luxury-shag-faux-fur" },
+					{ name: "Lilac", hex: "#d7b2d1", url: "https://www.howlfabrics.com/product-page/lilac-luxury-shag-faux-fur" },
+					{ name: "Dusty Purple", hex: "#777d97", url: "https://www.howlfabrics.com/product-page/dusty-purple-luxury-shag-faux-fur" },
+					{ name: "Pastel Lavender", hex: "#b3a9ca", url: "https://www.howlfabrics.com/product-page/pastel-lavender-luxury-shag-faux-fur" },
+					{ name: "Lavender", hex: "#9c83bd", url: "https://www.howlfabrics.com/product-page/lavender-luxury-shag-faux-fur" },
+					{ name: "Purple Fizz", hex: "#7b79dc", url: "https://www.howlfabrics.com/product-page/purple-fizz-luxury-shag-faux-fur" },
+					{ name: "Amethyst Purple", hex: "#725196", url: "https://www.howlfabrics.com/product-page/amethyst-purple-luxury-shag-faux-fur" },
+					{ name: "Royal Purple", hex: "#6e6ab5", url: "https://www.howlfabrics.com/product-page/royal-purple-luxury-shag-faux-fur" },
+					{ name: "Purple", hex: "#460586", url: "https://www.howlfabrics.com/product-page/purple-luxury-shag-faux-fur" },
+					{ name: "Dark Purple", hex: "#3b3453", url: "https://www.howlfabrics.com/product-page/dark-purple-luxury-shag-faux-fur" },
+					{ name: "Plum", hex: "#3f0929", url: "https://www.howlfabrics.com/product-page/plum-luxury-shag-faux-fur" },
+					{ name: "Baby Pink", hex: "#eab6c0", url: "https://www.howlfabrics.com/product-page/baby-pink-luxury-shag-faux-fur" },
+					{ name: "Coral", hex: "#ffaa93", url: "https://www.howlfabrics.com/product-page/coral-luxury-shag-faux-fur-1" },
+					{ name: "Bubble Gum", hex: "#e783c1", url: "https://www.howlfabrics.com/product-page/bubble-gum-luxury-shag-faux-fur" },
+					{ name: "Fire Red", hex: "#c00003", url: "https://www.howlfabrics.com/product-page/fire-red-luxury-shag-faux-fur" },
+					{ name: "Dark Red", hex: "#771a1d", url: "https://www.howlfabrics.com/product-page/dark-red-luxury-shag-faux-fur" },
+					{ name: "Merlot", hex: "#452123", url: "https://www.howlfabrics.com/product-page/merlot-luxury-shag-faux-fur" },
+					{ name: "Orange Sherbert", hex: "#eb9f6b", url: "https://www.howlfabrics.com/product-page/orange-sherbert-luxury-shag-faux-fur" },
+					{ name: "Mango", hex: "#e7831b", url: "https://www.howlfabrics.com/product-page/mango-luxury-shag-faux-fur" },
+					{ name: "Orange", hex: "#f16306", url: "https://www.howlfabrics.com/product-page/orange-luxury-shag-faux-fur" },
+					{ name: "Tomato", hex: "#ff4814", url: "https://www.howlfabrics.com/product-page/tomato-luxury-shag-faux-fur" },
+					{ name: "Lychee", hex: "#ee7c6c", url: "https://www.howlfabrics.com/product-page/lychee-luxury-shag-faux-fur" },
+					{ name: "Terracotta", hex: "#921d09", url: "https://www.howlfabrics.com/product-page/terracotta-luxury-shag-faux-fur" },
+					{ name: "Buttercup", hex: "#d5ad6f", url: "https://www.howlfabrics.com/product-page/buttercup-luxury-shag-faux-fur" },
+					{ name: "Yellow", hex: "#ce9803", url: "https://www.howlfabrics.com/product-page/yellow-luxury-shag-faux-fur" },
+					{ name: "UV Hot Pink", hex: "#de3fa1", uv: true, url: "https://www.howlfabrics.com/product-page/hot-pink-luxury-shag-faux-fur" },
+					{ name: "UV Spring Green", hex: "#a1c034", uv: true, url: "https://www.howlfabrics.com/product-page/uv-spring-green-luxury-shag-faux-fur" },
+					{ name: "UV Cherry Red", hex: "#cc031d", uv: true, url: "https://www.howlfabrics.com/product-page/uv-cherry-red-luxury-shag-faux-fur" },
+					{ name: "UV Fluoro Orange", hex: "#eb6d1e", uv: true, url: "https://www.howlfabrics.com/product-page/uv-fluro-orange-luxury-shag-faux-fur" },
+					{ name: "UV Fluoro Yellow", hex: "#bae360", uv: true, url: "https://www.howlfabrics.com/product-page/uv-fluro-yellow-luxury-shag-faux-fur" },
+				],
+			},
+			{
+				name: "Fox",
+				pile: 60,
+				colors: [
+					{ name: "Snow White", hex: "#e1ddd1", url: "https://www.howlfabrics.com/product-page/snow-white-deluxe-fox-faux-fur" },
+					{ name: "Ivory", hex: "#d1ccb6", url: "https://www.howlfabrics.com/product-page/ivory-deluxe-fox-faux-fur" },
+					{ name: "Cream", hex: "#d3c6a6", url: "https://www.howlfabrics.com/product-page/cream-deluxe-fox-faux-fur" },
+					{ name: "Black", hex: "#0a080b", url: "https://www.howlfabrics.com/product-page/black-deluxe-fox-faux-fur" },
+					{ name: "Charcoal Grey", hex: "#2f3332", url: "https://www.howlfabrics.com/product-page/charcoal-grey-deluxe-fox-faux-fur" },
+					{ name: "Fossil Grey", hex: "#6e5858", url: "https://www.howlfabrics.com/product-page/fossil-grey-deluxe-fox-faux-fur" },
+					{ name: "Silver Grey", hex: "#a3a3af", url: "https://www.howlfabrics.com/product-page/silver-deluxe-fox-faux-fur" },
+					{ name: "Chocolate", hex: "#5b3a28", url: "https://www.howlfabrics.com/product-page/chocolate-brown-deluxe-fox-faux-fur" },
+					{ name: "Espresso", hex: "#382e23", url: "https://www.howlfabrics.com/product-page/espresso-deluxe-fox-faux-fur" },
+					{ name: "Sandstone", hex: "#c2a087", url: "https://www.howlfabrics.com/product-page/sandstone-deluxe-fox-faux-fur" },
+					{ name: "Beige", hex: "#beab8d", url: "https://www.howlfabrics.com/product-page/beige-deluxe-fox-faux-fur" },
+					{ name: "Savannah Lion", hex: "#976e50", url: "https://www.howlfabrics.com/product-page/savannah-lion-deluxe-fox-faux-fur" },
+					{ name: "Lion Gold", hex: "#e8a339", url: "https://www.howlfabrics.com/product-page/lion-gold-deluxe-fox-faux-fur" },
+					{ name: "Saddle Tan", hex: "#c98539", url: "https://www.howlfabrics.com/product-page/saddle-tan-deluxe-fox-faux-fur" },
+					{ name: "Butterscotch", hex: "#ca6c2c", url: "https://www.howlfabrics.com/product-page/butterscotch-deluxe-fox-faux-fur" },
+					{ name: "Antelope", hex: "#824c0d", url: "https://www.howlfabrics.com/product-page/dark-teal-short-fox-faux-fur" },
+					{ name: "Classic Rust", hex: "#99471f", url: "https://www.howlfabrics.com/product-page/classic-rust-deluxe-fox-faux-fur" },
+					{ name: "Sweet Potato", hex: "#b5431e", url: "https://www.howlfabrics.com/product-page/sweet-potato-deluxe-fox-faux-fur" },
+				],
+			},
+			{
+				name: "Flokati Fox",
+				pile: 90,
+				colors: [
+					{ name: "Snow White", hex: "#d0d2d1", url: "https://www.howlfabrics.com/product-page/snow-white-flokati-fox-long-pile-faux-fur-fabric" },
+					{ name: "Ivory", hex: "#d1cdc1", url: "https://www.howlfabrics.com/product-page/ivory-flokati-fox-long-pile-faux-fur-fabric" },
+					{ name: "Black", hex: "#030409", url: "https://www.howlfabrics.com/product-page/black-flokati-fox-long-pile-faux-fur-fabric" },
+					{ name: "Stone", hex: "#847f7b", url: "https://www.howlfabrics.com/product-page/stone-flokati-fox-long-pile-faux-fur-fabric" },
+					{ name: "Palomino", hex: "#c8b17b", url: "https://www.howlfabrics.com/product-page/palomino-flokati-fox-long-pile-faux-fur-fabric" },
+				],
+			},
+			{
+				name: "Monster",
+				pile: 100,
+				colors: [
+					{ name: "White", hex: "#d2d3ce", url: "https://www.howlfabrics.com/product-page/white-monster-faux-fur" },
+					{ name: "Black", hex: "#010506", url: "https://www.howlfabrics.com/product-page/black-monster-faux-fur" },
+				],
+			},
 		],
 	},
 	{
@@ -127,7 +254,6 @@ export default [
 					{ name: "Fire Red 鲜红", hex: "#e9001d", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49313000980797" },
 					// MISSING: Tangerine Red #ec4e1e
 					// MISSING: Ganoderma Red #a14433
-					
 					// Card 2
 					{ name: "Lychee Red 亚红", hex: "#ef8a80", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171153793341" },
 					{ name: "Red 红色", hex: "#e74a3b", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171153826109" },
@@ -144,7 +270,6 @@ export default [
 					{ name: "Warm Orange 暖橙", hex: "#eebf91", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171154219325" },
 					{ name: "Purple 紫色", hex: "#b65ea8", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171153957181" },
 					{ name: "Orange Red 橙红", hex: "#e83809", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49926857490749" },
-					
 					// Card 3
 					{ name: "Water Blue 水兰", hex: "#b4dbe2", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171154874685" },
 					{ name: "Light Sky Blue 浅天蓝", hex: "#bedde2", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49313000489277" },
@@ -161,7 +286,6 @@ export default [
 					// MISSING: Light Blue Gray #d4e5ef
 					// MISSING: Peacock Blue #11d3f9
 					// MISSING: Dark Gray Purple #2b293f
-
 					// Card 4
 					{ name: "Light Purple 淡紫", hex: "#c2c3e2", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171156119869" },
 					{ name: "Taro Purple 芋泥紫", hex: "#d5bbde", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49313001013565" },
@@ -174,7 +298,6 @@ export default [
 					{ name: "Deep Purple 深紫", hex: "#491e3a", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49313001144637" },
 					{ name: "Light Gray Purple 浅灰紫", hex: "#8b6c7e", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49313001111869" },
 					{ name: "Gray Purple 深灰紫", hex: "#473c64", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49313001079101" },
-
 					// Card 5
 					{ name: "Light Green 浅绿", hex: "#c3e376", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171155530045" },
 					{ name: "Bud Green 芽青", hex: "#add75b", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171155562813" },
@@ -192,7 +315,6 @@ export default [
 					// MISSING: Pure Sky Blue #5db9fc
 					{ name: "Deep Space Blue 深空蓝", hex: "#153a7e", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49313000915261" },
 					{ name: "Navy Blue 深蓝", hex: "#1f2845", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49313001046333" },
-
 					// Card 6
 					{ name: "Snow White 漂白", hex: "#e7e8ed", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171155267901" },
 					{ name: "Ivory White 本白", hex: "#ecede8", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46170499023165" },
@@ -207,7 +329,6 @@ export default [
 					{ name: "Charcoal Black 炭黑", hex: "#231d1d", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171155235133" },
 					{ name: "Black 黑色", hex: "#0b0b0b", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46170510033213" },
 					// MISSING: New Light Gray #dad9d5
-
 					// Card 7
 					{ name: "Mint Green 湖绿", hex: "#c3f0e9", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171154710845" },
 					{ name: "Aruba 海绿", hex: "#93edf5", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171154776381" },
@@ -225,7 +346,6 @@ export default [
 					{ name: "Tan 黄褐", hex: "#c95c1b", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49313000784189" },
 					{ name: "Brown 棕色", hex: "#8d470c", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171154415933" },
 					{ name: "Reddish Brown 红棕", hex: "#612f14", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=49313000751421" },
-
 					// Card 8
 					// DUPLICATE: Ivory White
 					// DUPLICATE: Snow White
@@ -238,12 +358,12 @@ export default [
 					// MISSING: Light Taupe
 					{ name: "Buck Gray 鹿灰", hex: "#a08f75", url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric?variant=46171155497277" },
 				],
-			}
+			},
 		],
 	},
-	{
+	/*{
 		id: "mofumofu-2333",
-		name: "2333@MOFUMOFU (WIP)",
+		name: "2333@MOFUMOFU",
 		country: "CN",
 		url: "https://www.mofumofu.shop/",
 		enabled: false,
@@ -337,7 +457,7 @@ export default [
 					//{ name: "Neon Yellow 荧光黄", hex: "#000000", url: "https://www.mofumofu.shop/products/2333-stretch-fur-fabric" },
 					//{ name: "Grape Purple 葡萄紫", hex: "#000000", url: "https://www.mofumofu.shop/products/2333-stretch-fur-fabric" },
 				],
-			}
+			},
 		],
-	},
+	},*/
 ]

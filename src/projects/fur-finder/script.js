@@ -10,13 +10,13 @@ const slice = createSlice({
 	name: "options",
 	initialState: {
 		hsv: { hue: 0, saturation: 0.5, value: 0.5 },
-		pile: "",
+		pile: { min: 0, max: 100 },
 		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, supplier.enabled ])),
 	},
 	reducers: {
 		setHSV(state, { payload: hsv }) { state.hsv = { ...state.hsv, ...hsv } },
-		setPile(state, { payload: pile }) { state.pile = pile },
-		setSupplier(state, { payload: { id, enabled } }) { state.suppliers[id] = enabled },
+		setPile(state, { payload: pile }) { state.pile = { ...state.pile, ...pile } },
+		setSuppliers(state, { payload: suppliers }) { state.suppliers = { ...state.suppliers, ...suppliers } },
 	},
 })
 
@@ -81,7 +81,6 @@ const computedCache = data.map(supplier => {
 		products: supplier.products.map(product => {
 			return {
 				data: product,
-				pile: product.pile ? getPileName(product.pile) : null,
 				colors: product.colors.map(color => {
 					const rgb = oklab.hex_to_rgb(color.hex)
 
@@ -105,8 +104,8 @@ store.subscribe(() => {
 	for (const { data: supplier, products } of computedCache) {
 		if (!suppliers[supplier.id]) continue
 
-		for (const { data: product, pile: productPile, colors } of products) {
-			if (pile && productPile !== pile) continue
+		for (const { data: product, colors } of products) {
+			if (product.pile < pile.min || product.pile > pile.max) continue
 
 			for (const { data: color, oklab: colorOklab } of colors) {
 				filterResults.push({
@@ -136,17 +135,21 @@ store.subscribe(() => {
 
 	resultsElement.innerHTML = ""
 	for (const { supplier, product, color, delta } of displayResults) {
+		const fields = [
+			product.pile + "mm",
+		]
+		if (product.weight) fields.push(product.weight + "gsm")
+		if (color.uv) fields.push("UV")
+		if (color.pantone) fields.push("Pantone")
+
 		resultsElement.appendChild(createNode(`
 			<div class="result" style="--color: ${color.hex}">
 				<span class="result-product">
-					<a href="${color.url}" target="_blank">${color.name}</a>
-					by
-					<a href="${supplier.url}" target="_blank">${supplier.name}</a>
-					${getFlagEmoji(supplier.country)}
+					<a href="${color.url}" target="_blank">${color.name} ${ product.name ?? "" }</a>
+					<span class="result-product-supplier">${supplier.name} ${getFlagEmoji(supplier.country)}</span>
 				</span>
 				<div class="result-data">
-					<span>Pile <b>${product.pile}mm</b></span>
-					${color.pantone ? `<span>Pantone <b>${color.pantone}</b></span>` : ""}
+					${fields.map(text => `<span class="field">${text}</span>`).join(`<span class="separator">•</span>`)}
 				</div>
 				<span class="result-match">${Math.round((1 - delta/maxOklabDelta)*100)}%</span>
 			</div>
@@ -177,13 +180,6 @@ hueElement.addEventListener("mousedown", (event) => {
 	store.dispatch(slice.actions.setHSV({ hue }))
 })
 
-// Options
-
-const pileElement = document.getElementById("pile")
-pileElement.addEventListener("change", () => {
-	store.dispatch(slice.actions.setPile(pileElement.value))
-})
-
 // Suppliers
 
 const suppliersElement = document.getElementById("suppliers")
@@ -201,7 +197,7 @@ for (const supplier of data) {
 	const inputElement = node.querySelector("input")
 	inputElement.checked = supplier.enabled
 	inputElement.addEventListener("change", () => {
-		store.dispatch(slice.actions.setSupplier({ id, enabled: inputElement.checked }))
+		store.dispatch(slice.actions.setSuppliers({ [id]: inputElement.checked }))
 	})
 
 	suppliersElement.appendChild(node)
