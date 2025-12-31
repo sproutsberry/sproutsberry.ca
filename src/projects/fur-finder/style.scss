@@ -98,7 +98,6 @@ $size: 300px;
 					height: 72px;
 					border-left: 16px solid var(--color);
 
-					
 					.result-match {
 						user-select: none; // because pseudo elements are not selectable
 						&::after { content: " match" }

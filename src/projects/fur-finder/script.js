@@ -9,12 +9,12 @@ const RESULT_COUNT = 4
 const slice = createSlice({
 	name: "options",
 	initialState: {
-		color: { hue: 0, saturation: 0.5, value: 0.5 },
+		hsv: { hue: 0, saturation: 0.5, value: 0.5 },
 		pile: "",
 		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, supplier.enabled ])),
 	},
 	reducers: {
-		setColor(state, { payload: color }) { state.color = { ...state.color, ...color } },
+		setHSV(state, { payload: hsv }) { state.hsv = { ...state.hsv, ...hsv } },
 		setPile(state, { payload: pile }) { state.pile = pile },
 		setSupplier(state, { payload: { id, enabled } }) { state.suppliers[id] = enabled },
 	},
@@ -63,81 +63,92 @@ function createNode(html) {
 
 // Results
 
-const maxDelta = deltaOklab(
+const maxOklabDelta = deltaOklab(
 	{ L: oklab.range.L.min, a: oklab.range.a.min, b: oklab.range.b.min },
 	{ L: oklab.range.L.max, a: oklab.range.a.max, b: oklab.range.b.max }
 )
 
-const resultsElement = document.getElementById("results")
-
-const products = []
-for (const supplier of data) {
-	for (const product of supplier.products) {
-		const rgb = oklab.hex_to_rgb(product.color)
-		products.push({
-			supplier,
-			product,
-			rgb,
-			oklab: oklab.rgb_to_oklab(rgb),
-		})
-	}
-}
-
 function getPileName(pile) {
-	if (!pile) return "unknown"
-	if (pile < 5) return "minky" // <0.25in
-	if (pile < 25) return "teddy" // 0.25in-1in
-	if (pile < 50) return "shag" // 1in-2in
+	if (pile <= 5) return "minky" // <0.25in
+	if (pile <= 25) return "teddy" // 0.25in-1in
+	if (pile <= 50) return "shag" // 1in-2in
 	return "fox" // 2in+
 }
 
+const computedCache = data.map(supplier => {
+	return {
+		data: supplier,
+		products: supplier.products.map(product => {
+			return {
+				data: product,
+				pile: product.pile ? getPileName(product.pile) : null,
+				colors: product.colors.map(color => {
+					const rgb = oklab.hex_to_rgb(color.hex)
+
+					return {
+						rgb,
+						oklab: oklab.rgb_to_oklab(rgb),
+						data: color,
+					}
+				}),
+			}
+		}),
+	}
+})
+
+const resultsElement = document.getElementById("results")
 store.subscribe(() => {
-	const { color: { hue, saturation, value }, pile, suppliers } = store.getState()
-	const colorOklab = oklab.rgb_to_oklab(HSVtoRGB(hue, saturation, value))
+	const { hsv: { hue, saturation, value }, pile, suppliers } = store.getState()
+	const currentOklab = oklab.rgb_to_oklab(HSVtoRGB(hue, saturation, value))
 
-	const results = []
-	for (const entry of products) {
-		if (!suppliers[entry.supplier.id]) continue
-		if (pile && pile !== getPileName(entry.product.pile)) continue
+	const filterResults = []
+	for (const { data: supplier, products } of computedCache) {
+		if (!suppliers[supplier.id]) continue
 
-		results.push({
-			entry: entry,
-			delta: deltaOklab(entry.oklab, colorOklab) / maxDelta,
-		})
+		for (const { data: product, pile: productPile, colors } of products) {
+			if (pile && productPile !== pile) continue
+
+			for (const { data: color, oklab: colorOklab } of colors) {
+				filterResults.push({
+					supplier, product, color,
+					delta: deltaOklab(colorOklab, currentOklab),
+				})
+			}
+		}
 	}
 
-	const sortedResults = []
-	while (sortedResults.length < RESULT_COUNT && results.length > 0) {
+	const displayResults = []
+	while (displayResults.length < RESULT_COUNT && filterResults.length > 0) {
 		let bestResult
 		let bestResultIndex
 
-		for (let index = 0; index < results.length; index++) {
-			const result = results[index]
+		for (let index = 0; index < filterResults.length; index++) {
+			const result = filterResults[index]
 			if (!bestResult || result.delta < bestResult.delta) {
 				bestResult = result
 				bestResultIndex = index
 			}
 		}
 
-		sortedResults.push(bestResult)
-		results.splice(bestResultIndex, 1)
+		displayResults.push(bestResult)
+		filterResults.splice(bestResultIndex, 1)
 	}
 
 	resultsElement.innerHTML = ""
-	for (const { entry: { supplier, product }, delta } of sortedResults) {
+	for (const { supplier, product, color, delta } of displayResults) {
 		resultsElement.appendChild(createNode(`
-			<div class="result" style="--color: ${product.color}">
+			<div class="result" style="--color: ${color.hex}">
 				<span class="result-product">
-					<a href="${product.url}" target="_blank">${product.name}</a>
+					<a href="${color.url}" target="_blank">${color.name}</a>
 					by
 					<a href="${supplier.url}" target="_blank">${supplier.name}</a>
 					${getFlagEmoji(supplier.country)}
 				</span>
 				<div class="result-data">
 					<span>Pile <b>${product.pile}mm</b></span>
-					${product.pantone ? `<span>Pantone <b>${product.pantone}</b></span>` : ""}
+					${color.pantone ? `<span>Pantone <b>${color.pantone}</b></span>` : ""}
 				</div>
-				<span class="result-match">${Math.round((1 - delta)*100)}% match</span>
+				<span class="result-match">${Math.round((1 - delta/maxOklabDelta)*100)}%</span>
 			</div>
 		`))
 	}
@@ -150,7 +161,7 @@ const saturationValueElement = document.getElementById("saturation-value")
 const hueElement = document.getElementById("hue")
 
 store.subscribe(() => {
-	const { color: { hue, saturation, value } } = store.getState()
+	const { hsv: { hue, saturation, value } } = store.getState()
 	colorPickerElement.style = `--hue: ${hue}; --saturation: ${saturation}; --value: ${value}`
 })
 
@@ -158,12 +169,12 @@ saturationValueElement.addEventListener("mousedown", (event) => {
 	const rect = event.target.getBoundingClientRect()
 	const saturation = event.offsetX / rect.width
 	const value = 1 - event.offsetY / rect.height
-	store.dispatch(slice.actions.setColor({ saturation, value }))
+	store.dispatch(slice.actions.setHSV({ saturation, value }))
 })
 hueElement.addEventListener("mousedown", (event) => {
 	const rect = event.target.getBoundingClientRect()
 	const hue = event.offsetY / rect.height
-	store.dispatch(slice.actions.setColor({ hue }))
+	store.dispatch(slice.actions.setHSV({ hue }))
 })
 
 // Options
@@ -198,4 +209,4 @@ for (const supplier of data) {
 
 // Init
 
-store.dispatch(slice.actions.setColor({}))
+store.dispatch(slice.actions.setHSV({}))
