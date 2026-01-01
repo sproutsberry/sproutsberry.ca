@@ -68,13 +68,6 @@ const maxOklabDelta = deltaOklab(
 	{ L: oklab.range.L.max, a: oklab.range.a.max, b: oklab.range.b.max }
 )
 
-function getPileName(pile) {
-	if (pile <= 5) return "minky" // <0.25in
-	if (pile <= 25) return "teddy" // 0.25in-1in
-	if (pile <= 50) return "shag" // 1in-2in
-	return "fox" // 2in+
-}
-
 const computedCache = data.map(supplier => {
 	return {
 		data: supplier,
@@ -135,9 +128,9 @@ store.subscribe(() => {
 
 	resultsElement.innerHTML = ""
 	for (const { supplier, product, color, delta } of displayResults) {
-		const fields = [
-			product.pile + "mm",
-		]
+		const fields = []
+		if (color.id) fields.push(color.id)
+		if (product.pile) fields.push(product.pile + "mm")
 		if (product.weight) fields.push(product.weight + "gsm")
 		if (color.uv) fields.push("UV")
 		if (color.pantone) fields.push("Pantone")
@@ -195,7 +188,7 @@ for (const supplier of data) {
 	`)
 
 	const inputElement = node.querySelector("input")
-	inputElement.checked = supplier.enabled
+	inputElement.checked = !supplier.disabled
 	inputElement.addEventListener("change", () => {
 		store.dispatch(slice.actions.setSuppliers({ [id]: inputElement.checked }))
 	})
