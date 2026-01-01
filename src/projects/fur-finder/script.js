@@ -44,7 +44,7 @@ const slice = createSlice({
 	},
 	reducers: {
 		setRGB(state, { payload: rgb }) { state.hsv = space.rgb.hsv(rgb) },
-		setHSV(state, { payload: { hue, saturation, value } }) {
+		setHSVComponents(state, { payload: { hue, saturation, value } }) {
 			if (hue) state.hsv[0] = clamp(hue, 0, 360)
 			if (saturation) state.hsv[1] = clamp(saturation, 0, 100)
 			if (value) state.hsv[2] = clamp(value, 0, 100)
@@ -158,97 +158,78 @@ saturationValueElement.addEventListener("mousedown", (event) => {
 	const rect = event.target.getBoundingClientRect()
 	const saturation = (event.offsetX / rect.width)*100
 	const value = (1 - event.offsetY / rect.height)*100
-	store.dispatch(slice.actions.setHSV({ saturation, value }))
+	store.dispatch(slice.actions.setHSVComponents({ saturation, value }))
 })
 hueElement.addEventListener("mousedown", (event) => {
 	const rect = event.target.getBoundingClientRect()
 	const hue = (event.offsetY / rect.height)*360
-	store.dispatch(slice.actions.setHSV({ hue }))
+	store.dispatch(slice.actions.setHSVComponents({ hue }))
 })
 
 // Color Details
 
 const currentColorElement = document.getElementById("current-color")
-
-const inputHexElement = document.getElementById("input-hex")
-const inputHSVElements = {
-	hue: document.getElementById("input-hue"),
-	saturation: document.getElementById("input-saturation"),
-	value: document.getElementById("input-value"),
-}
-const inputRGBElements = {
-	red: document.getElementById("input-red"),
-	green: document.getElementById("input-green"),
-	blue: document.getElementById("input-blue"),
-}
-
-function setInputValue(element, value) {
-	if (document.activeElement !== element) {
-		element.value = value
-	}
-}
-
 store.subscribe(() => {
 	const { hsv } = store.getState()
-	const rgb = space.hsv.rgb(hsv)
-
-	const [ hue, saturation, value ] = hsv
-	const [ red, green, blue ] = rgb
-
+	const [ red, green, blue ] = space.hsv.rgb(hsv)
 	currentColorElement.style = `--color: rgb(${red}, ${green}, ${blue})`
+})
 
-	setInputValue(inputHexElement, toHex(rgb))
+function registerInput(element, getter, setter) {
+	store.subscribe(() => {
+		const state = store.getState()
+		if (document.activeElement !== element) {
+			element.value = getter(state)
+		}
+	})
 
-	setInputValue(inputHSVElements.hue, Math.round(hue))
-	setInputValue(inputHSVElements.saturation, Math.round(saturation))
-	setInputValue(inputHSVElements.value, Math.round(value))
+	element.addEventListener("focusin", () => element.select())
+	element.addEventListener("focusout", () => store.dispatch(slice.actions.refresh()))
+	element.addEventListener("input", () => {
+		const action = setter(element.value)
+		if (action) store.dispatch(action)
+	})
+}
 
-	setInputValue(inputRGBElements.red, Math.round(red))
-	setInputValue(inputRGBElements.green, Math.round(green))
-	setInputValue(inputRGBElements.blue, Math.round(blue))
+registerInput(
+	document.getElementById("input-hex"),
+	state => toHex(space.hsv.rgb(state.hsv)),
+	value => {
+		if (!value.startsWith("#")) value = "#" + value
+		const result = parse(value)
+		if (result.space === "rgb") return slice.actions.setRGB(result.values)
+	}
+)
+
+;[
+	{ element: document.getElementById("input-hue"), key: "hue" },
+	{ element: document.getElementById("input-saturation"), key: "saturation" },
+	{ element: document.getElementById("input-value"), key: "value" },
+].forEach(({ element, key }, index) => {
+	registerInput(
+		element,
+		state => Math.round(state.hsv[index]),
+		value => {
+			value = parseInt(value)
+			if (!Number.isNaN(value)) return slice.actions.setHSVComponents({ [key]: value })
+		}
+	)
 })
 
 ;[
-	inputHexElement,
-	...Object.values(inputHSVElements),
-	...Object.values(inputRGBElements),
-].forEach(element => {
-	element.addEventListener("focusin", () => element.select())
-	element.addEventListener("focusout", () => store.dispatch(slice.actions.refresh()))
-})
-
-inputHexElement.addEventListener("input", () => {
-	let value = inputHexElement.value
-	if (!value.startsWith("#")) value = "#" + value
-
-	const result = parse(value)
-	if (result.space === "rgb") {
-		store.dispatch(slice.actions.setRGB(result.values))
-	}
-})
-
-for (const [ field, element ] of Object.entries(inputHSVElements)) {
-	element.addEventListener("input", () => {
-		const value = parseInt(element.value)
-		if (!Number.isNaN(value)) {
-			store.dispatch(slice.actions.setHSV({ [field]: value }))
+	document.getElementById("input-red"),
+	document.getElementById("input-green"),
+	document.getElementById("input-blue"),
+].forEach((element, index, array) => {
+	registerInput(
+		element,
+		state => Math.round(space.hsv.rgb(state.hsv)[index]),
+		() => {
+			const rgb = array.map(element => clamp(parseInt(element.value), 0, 255))
+			if (!rgb.includes(NaN)) return slice.actions.setRGB(rgb)
 		}
-	})
-}
-
-for (const element of Object.values(inputRGBElements)) {
-	element.addEventListener("input", () => {
-		const rgb = [
-			inputRGBElements.red,
-			inputRGBElements.green,
-			inputRGBElements.blue,
-		].map(element => clamp(parseInt(element.value), 0, 255))
-
-		if (!rgb.includes(NaN)) {
-			store.dispatch(slice.actions.setRGB(rgb))
-		}
-	})
-}
+	)
+})
 
 // Suppliers
 
