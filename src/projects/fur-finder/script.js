@@ -11,7 +11,7 @@ const slice = createSlice({
 	initialState: {
 		hsv: { hue: 0, saturation: 0.5, value: 0.5 },
 		pile: { min: 0, max: 100 },
-		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, supplier.enabled ])),
+		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, !supplier.disabled ])),
 	},
 	reducers: {
 		setHSV(state, { payload: hsv }) { state.hsv = { ...state.hsv, ...hsv } },
@@ -145,7 +145,7 @@ store.subscribe(() => {
 		resultsElement.appendChild(createNode(`
 			<div class="result" style="--color: ${color.hex}">
 				<span class="result-product">
-					<a href="${color.url}" target="_blank">${color.name} ${ product.name ?? "" }</a>
+					<a href="${color.url ?? product.url ?? supplier.url}" target="_blank">${color.name}${ product.name ? " " + product.name : "" }</a>
 					<span class="result-product-supplier">${supplier.name} ${getFlagEmoji(supplier.country)}</span>
 				</span>
 				<div class="result-data">
