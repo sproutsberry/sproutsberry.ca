@@ -7,20 +7,45 @@ date: git Last Modified
 ---
 <section class="article-section">
 	<h1>{{ title }}</h1>
-	<div id="app">
-		<div id="picker">
+	<div class="finder">
+		<div class="color-picker">
 			<div id="color-picker">
 				<div id="saturation-value"><div class="handle"></div></div>
 				<div id="hue"><div class="handle"></div></div>
 			</div>
 			<div id="results"></div>
 		</div>
-		<form>
+		<div class="color-details">
+			<div id="current-color"></div>
+			<div class="field-group">
+				<div class="fields">
+					<input id="input-hex" class="medium" type="text" placeholder="hex">
+				</div>
+				<span class="label">Hex</span>
+			</div>
+			<div class="field-group">
+				<div class="fields">
+					<input id="input-hue" class="small" type="number" placeholder="hue" min="0" max="360">
+					<input id="input-saturation" class="small" type="number" placeholder="sat" min="0" max="100">
+					<input id="input-value" class="small" type="number" placeholder="val" min="0" max="100">
+				</div>
+				<span class="label">HSV</span>
+			</div>
+			<div class="field-group">
+				<div class="fields">
+					<input id="input-red" class="small" type="number" placeholder="red" min="0" max="255">
+					<input id="input-green" class="small" type="number" placeholder="green" min="0" max="255">
+					<input id="input-blue" class="small" type="number" placeholder="blue" min="0" max="255">
+				</div>
+				<span class="label">RGB</span>
+			</div>
+		</div>
+		<form class="options">
 			<fieldset id="suppliers">
 				<legend>Suppliers</legend>
 			</fieldset>
 		</form>
-		<div class="text">
+		<div class="notices">
 			<p>
 				{{ icon "lucide:circle-alert" }}
 				Fur cannot be accurately represented by on-screen colors, let alone a hex code!

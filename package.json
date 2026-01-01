@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.11.2",
-    "oklab.ts": "^2.2.7"
+    "color-parse": "^2.0.2",
+    "color-space": "^2.3.2"
   }
 }

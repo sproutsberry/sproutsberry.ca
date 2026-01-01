@@ -1,56 +1,28 @@
-import * as oklab from "oklab.ts/dist/esm"
 import { createSlice, configureStore } from "@reduxjs/toolkit"
 import data from "./data"
+import space from "color-space"
+import parse from "color-parse"
 
 const RESULT_COUNT = 4
 
-// State
-
-const slice = createSlice({
-	name: "options",
-	initialState: {
-		hsv: { hue: 0, saturation: 0.5, value: 0.5 },
-		pile: { min: 0, max: 100 },
-		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, !supplier.disabled ])),
-	},
-	reducers: {
-		setHSV(state, { payload: hsv }) { state.hsv = { ...state.hsv, ...hsv } },
-		setPile(state, { payload: pile }) { state.pile = { ...state.pile, ...pile } },
-		setSuppliers(state, { payload: suppliers }) { state.suppliers = { ...state.suppliers, ...suppliers } },
-	},
-})
-
-const store = configureStore({ reducer: slice.reducer })
-
 // Helpers
 
-function HSVtoRGB(h, s, v) {
-	if (arguments.length === 1) s = h.s, v = h.v, h = h.h
-
-	const i = Math.floor(h * 6)
-	const f = h * 6 - i
-	const p = v * (1 - s)
-	const q = v * (1 - f * s)
-	const t = v * (1 - (1 - f) * s)
-
-	switch (i % 6) {
-		case 0: return { r: v*255, g: t*255, b: p*255 }
-		case 1: return { r: q*255, g: v*255, b: p*255 }
-		case 2: return { r: p*255, g: v*255, b: t*255 }
-		case 3: return { r: p*255, g: q*255, b: v*255 }
-		case 4: return { r: t*255, g: p*255, b: v*255 }
-		case 5: return { r: v*255, g: p*255, b: q*255 }
-	}
+function clamp(value, min, max) {
+	return Math.min(Math.max(value, min), max)
 }
 
-function deltaOklab(a, b) {
-	const dL = a.L - b.L
-	const da = a.a - b.a
-	const db = a.b - b.b
+function labDelta(a, b) {
+	const dL = a[0] - b[0]
+	const da = a[1] - b[1]
+	const db = a[2] - b[2]
 	return Math.sqrt(dL*dL + da*da + db*db)
 }
 
-function getFlagEmoji(countryCode) {
+function toHex(rgb) {
+	return "#" + rgb.map(value => Math.round(value).toString(16).padStart(2, "0")).join("")
+}
+
+function flagEmoji(countryCode) {
 	const codePoints = countryCode.toUpperCase().split("").map(char =>  127397 + char.charCodeAt())
 	return String.fromCodePoint(...codePoints)
 }
@@ -61,12 +33,33 @@ function createNode(html) {
 	return template.content.firstElementChild
 }
 
+// State
+
+const slice = createSlice({
+	name: "options",
+	initialState: {
+		hsv: [ 0, 50, 50 ],
+		pile: { min: 0, max: 100 },
+		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, !supplier.disabled ])),
+	},
+	reducers: {
+		setRGB(state, { payload: rgb }) { state.hsv = space.rgb.hsv(rgb) },
+		setHSV(state, { payload: { hue, saturation, value } }) {
+			if (hue) state.hsv[0] = clamp(hue, 0, 360)
+			if (saturation) state.hsv[1] = clamp(saturation, 0, 100)
+			if (value) state.hsv[2] = clamp(value, 0, 100)
+		},
+		setPile(state, { payload: pile }) { state.pile = { ...state.pile, ...pile } },
+		setSuppliers(state, { payload: suppliers }) { state.suppliers = { ...state.suppliers, ...suppliers } },
+		refresh() {},
+	},
+})
+
+const store = configureStore({ reducer: slice.reducer })
+
 // Results
 
-const maxOklabDelta = deltaOklab(
-	{ L: oklab.range.L.min, a: oklab.range.a.min, b: oklab.range.b.min },
-	{ L: oklab.range.L.max, a: oklab.range.a.max, b: oklab.range.b.max }
-)
+const maxLabDelta = labDelta(space.lab.min, space.lab.max)
 
 const computedCache = data.map(supplier => {
 	return {
@@ -75,11 +68,11 @@ const computedCache = data.map(supplier => {
 			return {
 				data: product,
 				colors: product.colors.map(color => {
-					const rgb = oklab.hex_to_rgb(color.hex)
+					const rgb = parse(color.hex).values
+					const lab = space.rgb.lab(rgb)
 
 					return {
-						rgb,
-						oklab: oklab.rgb_to_oklab(rgb),
+						rgb, lab,
 						data: color,
 					}
 				}),
@@ -90,8 +83,8 @@ const computedCache = data.map(supplier => {
 
 const resultsElement = document.getElementById("results")
 store.subscribe(() => {
-	const { hsv: { hue, saturation, value }, pile, suppliers } = store.getState()
-	const currentOklab = oklab.rgb_to_oklab(HSVtoRGB(hue, saturation, value))
+	const { hsv, pile, suppliers } = store.getState()
+	const lab = space.hsv.lab(hsv)
 
 	const filterResults = []
 	for (const { data: supplier, products } of computedCache) {
@@ -100,10 +93,10 @@ store.subscribe(() => {
 		for (const { data: product, colors } of products) {
 			if (product.pile < pile.min || product.pile > pile.max) continue
 
-			for (const { data: color, oklab: colorOklab } of colors) {
+			for (const { data: color, lab: colorLab } of colors) {
 				filterResults.push({
 					supplier, product, color,
-					delta: deltaOklab(colorOklab, currentOklab),
+					delta: labDelta(lab, colorLab),
 				})
 			}
 		}
@@ -139,12 +132,12 @@ store.subscribe(() => {
 			<div class="result" style="--color: ${color.hex}">
 				<span class="result-product">
 					<a href="${color.url ?? product.url ?? supplier.url}" target="_blank">${color.name}${ product.name ? " " + product.name : "" }</a>
-					<span class="result-product-supplier">${supplier.name} ${getFlagEmoji(supplier.country)}</span>
+					<span class="result-product-supplier">${supplier.name} ${flagEmoji(supplier.country)}</span>
 				</span>
 				<div class="result-data">
 					${fields.map(text => `<span class="field">${text}</span>`).join(`<span class="separator">•</span>`)}
 				</div>
-				<span class="result-match">${Math.round((1 - delta/maxOklabDelta)*100)}%</span>
+				<span class="result-match">${Math.round((1 - delta/maxLabDelta)*100)}%</span>
 			</div>
 		`))
 	}
@@ -157,21 +150,105 @@ const saturationValueElement = document.getElementById("saturation-value")
 const hueElement = document.getElementById("hue")
 
 store.subscribe(() => {
-	const { hsv: { hue, saturation, value } } = store.getState()
+	const { hsv: [ hue, saturation, value ] } = store.getState()
 	colorPickerElement.style = `--hue: ${hue}; --saturation: ${saturation}; --value: ${value}`
 })
 
 saturationValueElement.addEventListener("mousedown", (event) => {
 	const rect = event.target.getBoundingClientRect()
-	const saturation = event.offsetX / rect.width
-	const value = 1 - event.offsetY / rect.height
+	const saturation = (event.offsetX / rect.width)*100
+	const value = (1 - event.offsetY / rect.height)*100
 	store.dispatch(slice.actions.setHSV({ saturation, value }))
 })
 hueElement.addEventListener("mousedown", (event) => {
 	const rect = event.target.getBoundingClientRect()
-	const hue = event.offsetY / rect.height
+	const hue = (event.offsetY / rect.height)*360
 	store.dispatch(slice.actions.setHSV({ hue }))
 })
+
+// Color Details
+
+const currentColorElement = document.getElementById("current-color")
+
+const inputHexElement = document.getElementById("input-hex")
+const inputHSVElements = {
+	hue: document.getElementById("input-hue"),
+	saturation: document.getElementById("input-saturation"),
+	value: document.getElementById("input-value"),
+}
+const inputRGBElements = {
+	red: document.getElementById("input-red"),
+	green: document.getElementById("input-green"),
+	blue: document.getElementById("input-blue"),
+}
+
+function setInputValue(element, value) {
+	if (document.activeElement !== element) {
+		element.value = value
+	}
+}
+
+store.subscribe(() => {
+	const { hsv } = store.getState()
+	const rgb = space.hsv.rgb(hsv)
+
+	const [ hue, saturation, value ] = hsv
+	const [ red, green, blue ] = rgb
+
+	currentColorElement.style = `--color: rgb(${red}, ${green}, ${blue})`
+
+	setInputValue(inputHexElement, toHex(rgb))
+
+	setInputValue(inputHSVElements.hue, Math.round(hue))
+	setInputValue(inputHSVElements.saturation, Math.round(saturation))
+	setInputValue(inputHSVElements.value, Math.round(value))
+
+	setInputValue(inputRGBElements.red, Math.round(red))
+	setInputValue(inputRGBElements.green, Math.round(green))
+	setInputValue(inputRGBElements.blue, Math.round(blue))
+})
+
+;[
+	inputHexElement,
+	...Object.values(inputHSVElements),
+	...Object.values(inputRGBElements),
+].forEach(element => {
+	element.addEventListener("focusin", () => element.select())
+	element.addEventListener("focusout", () => store.dispatch(slice.actions.refresh()))
+})
+
+inputHexElement.addEventListener("input", () => {
+	let value = inputHexElement.value
+	if (!value.startsWith("#")) value = "#" + value
+
+	const result = parse(value)
+	if (result.space === "rgb") {
+		store.dispatch(slice.actions.setRGB(result.values))
+	}
+})
+
+for (const [ field, element ] of Object.entries(inputHSVElements)) {
+	element.addEventListener("input", () => {
+		const value = parseInt(element.value)
+		if (!Number.isNaN(value)) {
+			store.dispatch(slice.actions.setHSV({ [field]: value }))
+		}
+	})
+}
+
+for (const element of Object.values(inputRGBElements)) {
+	element.addEventListener("input", () => {
+		const rgb = [
+			inputRGBElements.red,
+			inputRGBElements.green,
+			inputRGBElements.blue,
+		].map(element => clamp(parseInt(element.value), 0, 255))
+
+		if (!rgb.includes(NaN)) {
+			store.dispatch(slice.actions.setRGB(rgb))
+		}
+	})
+}
 
 // Suppliers
 
@@ -183,7 +260,7 @@ for (const supplier of data) {
 	const node = createNode(`
 		<div>
 			<input type="checkbox" id="${id}">
-			<label for="${id}">${supplier.name} ${getFlagEmoji(supplier.country)}</label>
+			<label for="${id}">${supplier.name} ${flagEmoji(supplier.country)}</label>
 		</div>
 	`)
 
@@ -198,4 +275,4 @@ for (const supplier of data) {
 
 // Init
 
-store.dispatch(slice.actions.setHSV({}))
+store.dispatch(slice.actions.refresh())
