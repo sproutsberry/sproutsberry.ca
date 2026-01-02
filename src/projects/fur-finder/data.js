@@ -358,16 +358,16 @@ export default [
 			},
 		],
 	},
-	/*{
+	{
 		id: "mofumofu-2333",
 		name: "2333@MOFUMOFU",
 		country: "CN",
 		url: "https://www.mofumofu.shop/",
-		enabled: false,
+		disabled: true, // incomplete, need to find images for missing colors
 		products: [
 			{
 				pile: 35,
-				weight: 1000,
+				weight: 1000, // says 1000g/yard but I assume it's a mistranslation
 				colors: [
 					{ name: "Off White 本白", hex: "#E5E1E6", pantone: "663 C", url: "https://www.mofumofu.shop/products/2333-stretch-fur-fabric" },
 					{ name: "Otter Brown 水獭褐", hex: "#4E3629", pantone: "476 C", url: "https://www.mofumofu.shop/products/2333-stretch-fur-fabric" },
@@ -456,7 +456,7 @@ export default [
 				],
 			},
 		],
-	},*/
+	},
 	{
 		id: "moonfur",
 		name: "Moonfur",
@@ -585,6 +585,220 @@ export default [
 					{ id: "M092", name: "Pea Green", hex: "#6d7e5f" },
 					{ id: "M093", name: "Emerald", hex: "#588c47" },
 					{ id: "M094", name: "Deep Green", hex: "#142c24" },
+				],
+			},
+		],
+	},
+	{
+		id: "miemiefur",
+		name: "Miemiefur",
+		country: "CN",
+		url: "https://miemiefur.com", // https://www.aliexpress.com/store/1104035662
+		disabled: false,
+		products: [
+			{
+				pile: 15,
+				colors: [
+					// Whites/Blacks https://www.aliexpress.com/item/1005007444834225.html
+					{ name: "Bleach", hex: "#e5e6ee", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Quiet Silver", hex: "#5c5c5a", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Black", hex: "#0f0f13", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Pure White", hex: "#e4e1e2", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					// Browns https://www.aliexpress.com/item/1005007450129612.html
+					{ name: "Acorn", hex: "#775342", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					// Reds/Pinks https://www.aliexpress.com/item/1005007450222285.html
+					{ name: "Merlot", hex: "#b9514b", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Coral Bloom", hex: "#da6540", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Peach Nectar", hex: "#eb8c7b", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Sugar Bloom", hex: "#ea6484", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Cashmere Pink", hex: "#ebc3be", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					// Oranges/Yellows https://www.aliexpress.com/item/1005007450307177.html
+					{ name: "Pumpkin", hex: "#e5824a", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Strelitzia", hex: "#f0653a", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Afterglow", hex: "#ca9e79", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Buttercream", hex: "#d0bb93", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					// Greens https://www.aliexpress.com/item/1005007450310320.html
+					{ name: "Neon Moss", hex: "#afd359", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Hazy Jade", hex: "#034c1d", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					// Blues https://www.aliexpress.com/item/1005007450076767.html
+					{ name: "Aqua Gleam", hex: "#91d6d1", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Sapphire Smoke", hex: "#758392", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Horizon Blue", hex: "#95a8b1", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					// Purples https://www.aliexpress.com/item/1005007450261467.html
+					{ name: "Amethyst", hex: "#3a2046", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+				],
+			},
+			{
+				pile: 30,
+				colors: [
+					// Whites/Blacks https://www.aliexpress.com/item/1005007444834225.html
+					{ name: "Bleach", hex: "#e5e6ee", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Quiet Silver", hex: "#5c5c5a", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Black", hex: "#0f0f13", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Pure White", hex: "#e4e1e2", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					// Browns https://www.aliexpress.com/item/1005007450129612.html
+					{ name: "Acorn", hex: "#775342", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					// Reds/Pinks https://www.aliexpress.com/item/1005007450222285.html
+					{ name: "Merlot", hex: "#b9514b", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Coral Bloom", hex: "#da6540", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Peach Nectar", hex: "#eb8c7b", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Sugar Bloom", hex: "#ea6484", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Cashmere Pink", hex: "#ebc3be", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					// Oranges/Yellows https://www.aliexpress.com/item/1005007450307177.html
+					{ name: "Pumpkin", hex: "#e5824a", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Strelitzia", hex: "#f0653a", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Afterglow", hex: "#ca9e79", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Buttercream", hex: "#d0bb93", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					// Greens https://www.aliexpress.com/item/1005007450310320.html
+					{ name: "Neon Moss", hex: "#afd359", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Hazy Jade", hex: "#034c1d", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					// Blues https://www.aliexpress.com/item/1005007450076767.html
+					{ name: "Aqua Gleam", hex: "#91d6d1", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Sapphire Smoke", hex: "#758392", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Horizon Blue", hex: "#95a8b1", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					// Purples https://www.aliexpress.com/item/1005007450261467.html
+					{ name: "Amethyst", hex: "#3a2046", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+				],
+			},
+			{
+				pile: 35,
+				colors: [
+					// Whites/Blacks https://www.aliexpress.com/item/1005007444834225.html
+					{ name: "Bleach", hex: "#e5e6ee", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Frost Gray", hex: "#8d8a99", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Mori Gray", hex: "#464548", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Bluish Gray", hex: "#37404d", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Raven Black", hex: "#635f67", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Black", hex: "#0f0f13", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Slate Gray", hex: "#b5b0b2", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Moonstone", hex: "#e1e3e9", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Ink", hex: "#25232f", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Pure White", hex: "#e4e1e2", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					// Browns https://www.aliexpress.com/item/1005007450129612.html
+					{ name: "Driftwood", hex: "#72564e", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					{ name: "Chocolate", hex: "#4a272e", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					{ name: "Umber", hex: "#745c54", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					{ name: "Earthy Yellow", hex: "#b18f74", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					{ name: "Russet", hex: "#74393b", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					{ name: "Wheat Yellow", hex: "#b1a299", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					// Reds/Pinks https://www.aliexpress.com/item/1005007450222285.html
+					{ name: "Tomato", hex: "#ba001f", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Ibis Feather", hex: "#feb5bc", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Azuki Haze", hex: "#b3827a", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Spinel", hex: "#c4004e", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Lavender", hex: "#80225f", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Ballet Slipper", hex: "#b36390", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					// Oranges/Yellows https://www.aliexpress.com/item/1005007450307177.html
+					{ name: "Daisy", hex: "#f1cb45", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Egg Yolk", hex: "#fbd482", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Sand", hex: "#f0d7be", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Sugar Orange", hex: "#e77e45", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Sunset", hex: "#f97c38", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Cream", hex: "#f6ecd7", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Copper Stone", hex: "#b6411c", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Dalily", hex: "#f39144", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Warm", hex: "#f68f85", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Toasted Almond", hex: "#ce783f", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Scarlet", hex: "#e05155", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					// Greens https://www.aliexpress.com/item/1005007450310320.html
+					{ name: "Ivy", hex: "#00a739", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Marsh Green", hex: "#a0c2cf", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Turquoise", hex: "#00b6cf", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Fir", hex: "#9ae0d5", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Teal", hex: "#cde5e1", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Dusty Jade", hex: "#034316", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Zesty", hex: "#a9b702", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Seafoam", hex: "#03958e", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Bamboo", hex: "#92ceb1", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Chlorophyl", hex: "#cccd03", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Honey Dew", hex: "#d5e6c3", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					// Blues https://www.aliexpress.com/item/1005007450076767.html
+					{ name: "Indigo", hex: "#3a5996", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Midnight Blue", hex: "#2b3b51", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Lapis Lazuli", hex: "#3750b2", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Cyan", hex: "#3669b7", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Tiles", hex: "#018cc5", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Wave Ride", hex: "#5db8e6", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Amparo", hex: "#5d75be", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Pale Blue", hex: "#cde5f5", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Azure", hex: "#90d7f1", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Topaz", hex: "#99e0ec", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					// Purples https://www.aliexpress.com/item/1005007450261467.html
+					{ name: "Rapids", hex: "#4a3b72", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+					{ name: "Platycodon", hex: "#664fb0", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+					{ name: "Iris", hex: "#b266bf", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+					{ name: "Hibiscus Purple", hex: "#8b79b0", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+					{ name: "Hongbi", hex: "#858bd1", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+					{ name: "Tipsy", hex: "#a8aedb", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+				],
+			},
+			{
+				pile: 50,
+				colors: [
+					// Whites/Blacks https://www.aliexpress.com/item/1005007444834225.html
+					{ name: "Bleach", hex: "#e5e6ee", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Frost Gray", hex: "#8d8a99", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Mori Gray", hex: "#464548", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Bluish Gray", hex: "#37404d", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Raven Black", hex: "#635f67", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Slate Gray", hex: "#b5b0b2", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Moonstone", hex: "#e1e3e9", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					{ name: "Pure White", hex: "#e4e1e2", url: "https://www.aliexpress.com/item/1005007444834225.html" },
+					// Browns https://www.aliexpress.com/item/1005007450129612.html
+					{ name: "Driftwood", hex: "#72564e", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					{ name: "Chocolate", hex: "#4a272e", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					{ name: "Umber", hex: "#745c54", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					{ name: "Earthy Yellow", hex: "#b18f74", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					{ name: "Russet", hex: "#74393b", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					{ name: "Wheat Yellow", hex: "#b1a299", url: "https://www.aliexpress.com/item/1005007450129612.html" },
+					// Reds/Pinks https://www.aliexpress.com/item/1005007450222285.html
+					{ name: "Merlot", hex: "#b9514b", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Coral Bloom", hex: "#da6540", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Peach Nectar", hex: "#eb8c7b", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Sugar Bloom", hex: "#ea6484", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					{ name: "Cashmere Pink", hex: "#ebc3be", url: "https://www.aliexpress.com/item/1005007450222285.html" },
+					// Oranges/Yellows https://www.aliexpress.com/item/1005007450307177.html
+					{ name: "Daisy", hex: "#f1cb45", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Egg Yolk", hex: "#fbd482", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Sand", hex: "#f0d7be", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Sugar Orange", hex: "#e77e45", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Sunset", hex: "#f97c38", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Cream", hex: "#f6ecd7", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Copper Stone", hex: "#b6411c", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Dalily", hex: "#f39144", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Warm", hex: "#f68f85", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Toasted Almond", hex: "#ce783f", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					{ name: "Scarlet", hex: "#e05155", url: "https://www.aliexpress.com/item/1005007450307177.html" },
+					// Greens https://www.aliexpress.com/item/1005007450310320.html
+					{ name: "Ivy", hex: "#00a739", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Marsh Green", hex: "#a0c2cf", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Turquoise", hex: "#00b6cf", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Fir", hex: "#9ae0d5", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Teal", hex: "#cde5e1", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Dusty Jade", hex: "#034316", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Zesty", hex: "#a9b702", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Seafoam", hex: "#03958e", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Bamboo", hex: "#92ceb1", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Chlorophyl", hex: "#cccd03", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					{ name: "Honey Dew", hex: "#d5e6c3", url: "https://www.aliexpress.com/item/1005007450310320.html" },
+					// Blues https://www.aliexpress.com/item/1005007450076767.html
+					{ name: "Indigo", hex: "#3a5996", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Midnight Blue", hex: "#2b3b51", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Lapis Lazuli", hex: "#3750b2", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Cyan", hex: "#3669b7", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Tiles", hex: "#018cc5", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Wave Ride", hex: "#5db8e6", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Amparo", hex: "#5d75be", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Pale Blue", hex: "#cde5f5", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Azure", hex: "#90d7f1", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					{ name: "Topaz", hex: "#99e0ec", url: "https://www.aliexpress.com/item/1005007450076767.html" },
+					// Purples https://www.aliexpress.com/item/1005007450261467.html
+					{ name: "Rapids", hex: "#4a3b72", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+					{ name: "Platycodon", hex: "#664fb0", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+					{ name: "Iris", hex: "#b266bf", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+					{ name: "Hibiscus Purple", hex: "#8b79b0", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+					{ name: "Hongbi", hex: "#858bd1", url: "https://www.aliexpress.com/item/1005007450261467.html" },
+					{ name: "Tipsy", hex: "#a8aedb", url: "https://www.aliexpress.com/item/1005007450261467.html" },
 				],
 			},
 		],
