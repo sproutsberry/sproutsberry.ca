@@ -1,24 +1,29 @@
 $size: 300px;
+$gap: 12px;
+$compact-width: 800px;
 
 .finder {
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
+	justify-content: center;
+	gap: $gap;
 
-	.color-picker {
+	.finder-main {
+		$main-gap: 8px;
+
 		display: flex;
 		flex-direction: row;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 8px;
+		gap: $main-gap;
 
 		#color-picker {
 			max-width: 500px;
-			flex-basis: calc($size + 8px + 16px);
+			flex-basis: $size + $main-gap + 16px;
 			flex-grow: 1;
 			display: flex;
 			flex-direction: row;
-			gap: 8px;
+			gap: $main-gap;
 
 			#saturation-value, #hue {
 				position: relative;
@@ -71,6 +76,10 @@ $size: 300px;
 			flex-direction: column;
 			gap: 4px;
 
+			@media screen and (max-width: $compact-width) {
+				width: 100%;
+			}
+
 			.result {
 				position: relative;
 				padding: 8px 12px;
@@ -80,6 +89,20 @@ $size: 300px;
 				flex-direction: column;
 				justify-content: center;
 				gap: 2px;
+
+				@media screen and (min-width: $compact-width) {
+					height: 72px;
+					border-left: 16px solid var(--color); 
+
+					.result-match {
+						user-select: none; // because pseudo elements are not selectable
+						&::after { content: " match" }
+					}
+				}
+
+				@media screen and (max-width: $compact-width) {
+					border-right: 16px solid var(--color); 
+				}
 
 				.result-product {
 					.result-product-supplier {
@@ -111,72 +134,77 @@ $size: 300px;
 					font-size: 16px;
 					opacity: 50%;
 				}
-
-				@media screen and (min-width: 600px) {
-					min-width: 420px;
-					height: 72px;
-					border-left: 16px solid var(--color);
-
-					.result-match {
-						user-select: none; // because pseudo elements are not selectable
-						&::after { content: " match" }
-					}
-				}
-
-				@media screen and (max-width: 600px) {
-					border-right: 16px solid var(--color);
-				}
 			}
 		}
 	}
 
-	.color-details {
+	.finder-color {
 		display: flex;
 		flex-direction: row;
-		gap: 12px;
+		flex-wrap: wrap;
+		gap: $gap;
+
+		@media screen and (max-width: $compact-width) {
+			order: -1;
+		}
 
 		#current-color {
 			width: 50px;
 			height: 50px;
 			background: var(--color);
 			border: 1px solid var(--color-content);
+
+			@media screen and (max-width: $compact-width) {
+				margin-right: auto;
+			}
 		}
 
-		.field-group {
+		.finder-color-fields {
 			display: flex;
-			flex-direction: column;
-			gap: 4px;
+			flex-direction: row;
+			gap: $gap;
 
-			.fields {
+			.field-group {
 				display: flex;
-				flex-direction: row;
+				flex-direction: column;
 				gap: 4px;
-				padding-bottom: 6px;
-				border-bottom: 1px solid var(--color-background-accent);
 
-				input {
-					&.large { width: 100px }
-					&.medium { width: 75px }
-					&.small { width: 35px }
+				.fields {
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					gap: 4px;
+					padding-bottom: 6px;
+					border-bottom: 1px solid var(--color-background-accent);
+					font-size: 18px;
+					line-height: 0;
 
-					&[type="number"] {
-						appearance: textfield;
-						&::-webkit-inner-spin-button, &::-webkit-outer-spin-button { appearance: none }
+					input {
+						text-align: center;
+
+						&.large { width: 90px }
+						&.medium { width: 70px }
+						&.small { width: 32px }
+
+						&[type="number"] {
+							appearance: textfield;
+							&::-webkit-inner-spin-button, &::-webkit-outer-spin-button { appearance: none }
+						}
 					}
 				}
-			}
 
-			.label {
-				font-size: 16px;
-				opacity: 50%;
+				.label {
+					font-size: 16px;
+					opacity: 50%;
+				}
 			}
 		}
 	}
 
-	.options {
+	.finder-options {
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
+		gap: $gap;
 
 		#suppliers {
 			display: flex;
@@ -190,10 +218,11 @@ $size: 300px;
 		}
 	}
 
-	.notices {
+	.finder-notices {
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
+		margin-top: 4px;
+		gap: 6px;
 
 		p {
 			margin: 0;
