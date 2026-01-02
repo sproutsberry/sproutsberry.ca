@@ -27,12 +27,6 @@ function flagEmoji(countryCode) {
 	return String.fromCodePoint(...codePoints)
 }
 
-function createNode(html) {
-	const template = document.createElement("template")
-	template.innerHTML = html
-	return template.content.firstElementChild
-}
-
 // State
 
 const slice = createSlice({
@@ -43,12 +37,13 @@ const slice = createSlice({
 		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, !supplier.disabled ])),
 	},
 	reducers: {
-		setRGB(state, { payload: rgb }) { state.hsv = space.rgb.hsv(rgb) },
 		setHSVComponents(state, { payload: { hue, saturation, value } }) {
 			if (hue) state.hsv[0] = clamp(hue, 0, 360)
 			if (saturation) state.hsv[1] = clamp(saturation, 0, 100)
 			if (value) state.hsv[2] = clamp(value, 0, 100)
 		},
+		setHSV(state, { payload: hsv }) { state.hsv = hsv },
+		setRGB(state, { payload: rgb }) { state.hsv = space.rgb.hsv(rgb) },
 		setPile(state, { payload: pile }) { state.pile = { ...state.pile, ...pile } },
 		setSuppliers(state, { payload: suppliers }) { state.suppliers = { ...state.suppliers, ...suppliers } },
 		refresh() {},
@@ -119,8 +114,7 @@ store.subscribe(() => {
 		filterResults.splice(bestResultIndex, 1)
 	}
 
-	resultsElement.innerHTML = ""
-	for (const { supplier, product, color, delta } of displayResults) {
+	resultsElement.innerHTML = displayResults.map(({ supplier, product, color, delta }) => {
 		const fields = []
 		if (color.id) fields.push(color.id)
 		if (product.pile) fields.push(product.pile + "mm")
@@ -128,7 +122,7 @@ store.subscribe(() => {
 		if (color.uv) fields.push("UV")
 		if (color.pantone) fields.push("Pantone")
 
-		resultsElement.appendChild(createNode(`
+		return `
 			<div class="result" style="--color: ${color.hex}">
 				<span class="result-product">
 					<a href="${color.url ?? product.url ?? supplier.url}" target="_blank">${color.name}${ product.name ? " " + product.name : "" }</a>
@@ -139,8 +133,8 @@ store.subscribe(() => {
 				</div>
 				<span class="result-match">${Math.round((1 - delta/maxLabDelta)*100)}%</span>
 			</div>
-		`))
-	}
+		`
+	}).join("")
 })
 
 // Color Picker
@@ -235,23 +229,21 @@ registerInput(
 
 const suppliersElement = document.getElementById("suppliers")
 
-for (const supplier of data) {
-	const { id } = supplier
-
-	const node = createNode(`
+suppliersElement.innerHTML += data.map(({ id, name, country }) => {
+	return `
 		<div>
 			<input type="checkbox" id="${id}">
-			<label for="${id}">${supplier.name} ${flagEmoji(supplier.country)}</label>
+			<label for="${id}">${name} ${flagEmoji(country)}</label>
 		</div>
-	`)
+	`
+}).join("")
 
-	const inputElement = node.querySelector("input")
-	inputElement.checked = !supplier.disabled
+for (const { id, disabled } of data) {
+	const inputElement = document.getElementById(id)
+	inputElement.checked = !disabled
 	inputElement.addEventListener("change", () => {
 		store.dispatch(slice.actions.setSuppliers({ [id]: inputElement.checked }))
 	})
-
-	suppliersElement.appendChild(node)
 }
 
 // Init
