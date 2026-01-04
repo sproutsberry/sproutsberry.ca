@@ -48,14 +48,15 @@ export default function(eleventyConfig) {
 	})
 	eleventyConfig.addPlugin(VentoPlugin, { autotrim: true })
 
-	// Assets
+	// Passthroughs
 	eleventyConfig.addPassthroughCopy({ "src/assets": "assets" })
+	eleventyConfig.addPassthroughCopy(".domains")
 
 	// Fonts
-	;([
+	;[
 		"@fontsource/schoolbell",
 		"@fontsource/comic-neue",
-	]).forEach(font => {
+	].forEach(font => {
 		const source = `node_modules/${font}/files`
 		const destination = "style/files" // fontsource CSS files link to ./files, so we need to make sure it's there
 		eleventyConfig.addPassthroughCopy({ [source]: destination })
