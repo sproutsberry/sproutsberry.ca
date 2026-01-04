@@ -50,7 +50,7 @@ export default function(eleventyConfig) {
 
 	// Passthroughs
 	eleventyConfig.addPassthroughCopy({ "src/assets": "assets" })
-	eleventyConfig.addPassthroughCopy(".domains")
+	eleventyConfig.addPassthroughCopy({ "src/.domains": ".domains" })
 
 	// Fonts
 	;[

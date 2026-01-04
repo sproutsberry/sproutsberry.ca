@@ -1,2 +1,3 @@
 export const siteName = "sprouts' website!"
-export const siteURL = "https://sproutsberry.neocities.com"
+export const siteDomain = "sproutsberry.ca"
+export const siteURL = `https://${siteDomain}`
