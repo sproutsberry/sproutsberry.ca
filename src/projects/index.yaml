@@ -7,7 +7,7 @@ list:
     items:
     - url: fur-finder
       name: Fur Finder
-      description: Color picker for faux fur vendors, with Oklab matching and a healthy amount of data :D
+      description: Color picker for faux fur vendors with Lab matching, advanced filters, and color entry
       tags:
       - Web
       - JavaScript
@@ -17,6 +17,7 @@ list:
       tags:
       - Plugin
       - TypeScript
+      - Prototype
     - url: https://codeberg.org/sprouts/vencord-jellyfin-rpc
       name: vencord-jellyfin-rpc
       description: Plugin for Vencord that displays your Jellyfin status directly on your Discord profile

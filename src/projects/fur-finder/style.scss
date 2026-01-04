@@ -161,10 +161,12 @@ $compact-width: 800px;
 
 		input {
 			text-align: center;
+			box-sizing: border-box;
+			height: 24px;
 
-			&.large { width: 70px }
-			&.medium { width: 44px }
-			&.small { width: 32px }
+			&.large { width: 80px }
+			&.medium { width: 52px }
+			&.small { width: 40px }
 
 			&[type="number"] {
 				appearance: textfield;
@@ -194,6 +196,7 @@ $compact-width: 800px;
 				}
 
 				.label {
+					line-height: 1;
 					font-size: 16px;
 					opacity: 50%;
 				}
