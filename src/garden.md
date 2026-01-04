@@ -1,9 +1,6 @@
 ---
 layout: article
 title: my digital garden
-tags: header
-headerTitle: garden
-headerOrder: 10
 description: a pretty exhaustive list of things on the internet I like (and would recommend to others!)
 date: Last Modified
 ---
@@ -27,7 +24,6 @@ date: Last Modified
 ### Desktop
 
 - ⭐ [Universal Blue](https://universal-blue.org/) *(Fedora)* - Atomic (rpm-ostree) container-first immutable distros distributed through GHCR. I use [Bazzite](https://bazzite.gg/) on all my systems!
-- [CachyOS](https://cachyos.org/) *(Arch)* - Highly optimized distro made to extract every last bit of performance out of modern systems. Way more than just stock Arch with some software. Pretty great compatibility and stability too!
 
 ### Server
 
@@ -104,8 +100,8 @@ date: Last Modified
 
 ### Fursuit Making
 
-- ⭐ [fursuitmak.ing](https://fursuitmak.ing/) - Fursuit making tutorials and resources, with a focus on modern techniques such as 3D printing
-- [Matrices](https://www.matrices.net/tutorials.htm) - Fursuit making tutorials with more classic techniques
+- ⭐ [Matrices](https://www.matrices.net/tutorials.htm) - Incredibly descriptive, in-depth tutorials for fursuit making and other preliminary topics
+- [fursuitmak.ing](https://fursuitmak.ing/) - Fursuit making tutorials and resources, with a focus on modern techniques such as 3D printing. Seems a little abandoned, but still a nice resource
 - [FursuitMaterials](https://fursuitmaterials.com/) - Mega list of vendors for fursuit-related supplies
 
 ### Plush Making
@@ -117,29 +113,33 @@ date: Last Modified
 
 # YouTube
 
-Descriptions pending
-
 ## Tech
 
-- [Technology Connections](https://www.youtube.com/@TechnologyConnections)
-- [Cathode Ray Dude](https://www.youtube.com/@CathodeRayDude)
+- [Cathode Ray Dude](https://www.youtube.com/@CathodeRayDude) - In-depth showcases and explanations of obscure and overlooked technology
+- [Technology Connections](https://www.youtube.com/@TechnologyConnections) - Introductory videos on common appliances and formats that you wouldn't normally think twice about
 - [Tech Tangents](https://www.youtube.com/@TechTangents)
 - [Tech Ingredients](https://www.youtube.com/@TechIngredients)
+- [James Lambert](https://www.youtube.com/@james.lambert) - N64 game developer with commentary on relevant N64 related topics
+
+## History
+
+- [Our Own Devices](https://www.youtube.com/@CanadianMacGyver) - Explanations of vintage tech and commonalities that doesn't typically get much coverage
 
 ## Education
 
-- [Acerola](https://www.youtube.com/@Acerola_t)
-- [Aurailus](https://www.youtube.com/@Aurailus)
-- [James Lambert](https://www.youtube.com/@james.lambert)
-- [nanofix](https://www.youtube.com/@nanofixca)
-- [Watch Wes Work](https://www.youtube.com/@WatchWesWork)
+- [Acerola](https://www.youtube.com/@Acerola_t) - Game development (and generally computer science) explainers with a focus on graphics
+- [Aurailus](https://www.youtube.com/@Aurailus) - Voxel game engine developer with occasional explainers on obscure topics
+- [nanofix](https://www.youtube.com/@nanofixca) - Repair tech making tutorials for basic, intermediate, and advanced topics typically focused on soldering
+- [Watch Wes Work](https://www.youtube.com/@WatchWesWork) - Vehicle mechanic with in-depth explainers of problems and how to fix them
 - [The Honest Carpenter](https://www.youtube.com/@TheHonestCarpenter)
 
-## Psychology & Self Help
+## Gaming
 
-- [Newel of Knowledge](https://www.youtube.com/@NewelOfKnowledge)
+- [camwing](https://www.youtube.com/@camwing)
+- [The Cursed Judge](https://www.youtube.com/@TheCursedJudge)
+- [James-Money](https://www.youtube.com/@JamesMoney)
 
-## Maker
+## Making
 
 - [BPS.space](https://www.youtube.com/@BPSspace) and [BPS.shorts](https://www.youtube.com/@bps.shorts)
 - [Someone Should Make That](https://www.youtube.com/@Someone_Should_Make_That)
@@ -152,8 +152,17 @@ Descriptions pending
 
 ## Urbanism/Transit
 
-- [About Here](https://www.youtube.com/@AboutHere)
-- [notsmoothsteve](https://www.youtube.com/@notsmoothsteve)
+- [About Here](https://www.youtube.com/@AboutHere) - Vancouver-centric short overviews of unique housing related topics. My favorite urbanism channel on YouTube!
+- [Paige Saunders](https://www.youtube.com/@PaigeMTL) - Montreal-centric political commentary focused on urbanism and transit
+- [notsmoothsteve](https://www.youtube.com/@notsmoothsteve) - Toronto-area transit history and project coverage
+
+## Vlogging
+
+- [sincere on main](https://www.youtube.com/@sincereonmain) - Veganism and dealing with millennial/gen Z problems
+
+## Psychology & Self Help
+
+- [Newel of Knowledge](https://www.youtube.com/@NewelOfKnowledge) - Easily digestible self-help videos for 21st century mental health problems
 
 ---
 
@@ -161,11 +170,15 @@ Descriptions pending
 
 ## Icons
 
-- [Pictogrammers](https://pictogrammers.com/) - Material Design Icons (+ Light) [(Apache 2.0)](https://pictogrammers.com/docs/general/license/)
+- [Lucide](https://lucide.dev/) - Large set of modern icons (built upon the Feather icon set) [(MIT/ISC)](https://lucide.dev/license)
+- [Tabler Icons](https://tabler.io/icons) - Very large set of modern icons [(MIT)](https://github.com/tabler/tabler-icons/blob/main/LICENSE)
+- [Memory](https://pictogrammers.com/library/memory/) - 22x22 pixelated icons for monotone displays [(Apache 2.0)](https://pictogrammers.com/docs/general/license/)
+- [SVG Repo](https://www.svgrepo.com/) - Extremely large repo of icons in all sorts of themes [(Custom/CC0)](https://www.svgrepo.com/page/licensing/)
+- [Simple Icons](https://simpleicons.org/) - Brand logos
 
 ## Fonts
 
-- [Fontsource](https://fontsource.org/) - Open source fonts distributed through npm packages (used by this website!)
+- [Fontsource](https://fontsource.org/) - Open source fonts (with npm packages for distribution)
 
 ---
 
