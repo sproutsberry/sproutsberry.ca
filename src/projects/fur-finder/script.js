@@ -228,16 +228,14 @@ registerInput(
 // Suppliers
 
 const suppliersElement = document.getElementById("suppliers")
-
-suppliersElement.innerHTML += data.map(({ id, name, country }) => {
+suppliersElement.innerHTML = data.map(({ id, name, country, note, disabled }) => {
 	return `
-		<div>
+		<div class="${ disabled ? "disabled" : "" }" title="${note ?? ""}">
 			<input type="checkbox" id="${id}">
 			<label for="${id}">${name} ${flagEmoji(country)}</label>
 		</div>
 	`
 }).join("")
-
 for (const { id, disabled } of data) {
 	const inputElement = document.getElementById(id)
 	inputElement.checked = !disabled

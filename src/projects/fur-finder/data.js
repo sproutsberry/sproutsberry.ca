@@ -363,7 +363,8 @@ export default [
 		name: "2333@MOFUMOFU",
 		country: "CN",
 		url: "https://www.mofumofu.shop/",
-		disabled: true, // incomplete, need to find images for missing colors
+		note: "Incomplete, need to find images for missing colors",
+		disabled: true,
 		products: [
 			{
 				pile: 35,
