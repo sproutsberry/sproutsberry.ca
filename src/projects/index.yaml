@@ -3,7 +3,7 @@ title: my projects!
 list:
   type: data
   data:
-  - name: 2025
+  - name: 2026
     items:
     - url: fur-finder
       name: Fur Finder
@@ -11,6 +11,8 @@ list:
       tags:
       - Web
       - JavaScript
+  - name: 2025
+    items:
     - url: https://codeberg.org/sprouts/vencord-subsonic-rpc
       name: vencord-subsonic-rpc
       description: Quick and dirty fork of my **vencord-jellyfin-rpc** that works with any Subsonic-compatible media server

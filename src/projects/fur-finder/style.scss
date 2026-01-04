@@ -1,5 +1,5 @@
 $size: 300px;
-$gap: 12px;
+$gap: 14px;
 $compact-width: 800px;
 
 .finder {
@@ -165,7 +165,7 @@ $compact-width: 800px;
 			height: 24px;
 
 			&.large { width: 80px }
-			&.medium { width: 52px }
+			&.medium { width: 50px }
 			&.small { width: 40px }
 
 			&[type="number"] {
@@ -211,14 +211,13 @@ $compact-width: 800px;
 				flex-direction: column;
 				justify-content: space-between;
 				align-items: end;
-				height: 50px;
 			}
 
 			@media screen and (max-width: $compact-width) {
 				width: 100%;
 				flex-direction: row;
 				justify-content: center;
-				gap: 12px;
+				gap: 8px;
 			}
 
 			.filter {
@@ -231,9 +230,32 @@ $compact-width: 800px;
 				opacity: 70%;
 				&.active {
 					opacity: 100%;
+
+					.clear {
+						visibility: visible;
+					}
+
 					.label {
 						font-weight: bold;
 						color: var(--color-primary);
+					}
+				}
+
+				.clear {
+					margin-right: 2px;
+					visibility: hidden;
+					opacity: 50%;
+
+					width: 20px;
+					height: 20px;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+
+					svg {
+						width: 16px;
+						height: 16px;
+						margin: auto 0;
 					}
 				}
 

@@ -254,6 +254,11 @@ registerInput(
 			return action({ max: value !== "" ? parseInt(value) : null })
 		}
 	)
+
+	document.getElementById(`${id}-clear`).addEventListener("click", event => {
+		event.preventDefault()
+		store.dispatch(action({ min: null, max: null }))
+	})
 })
 
 const suppliersElement = document.getElementById("suppliers")
