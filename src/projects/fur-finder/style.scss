@@ -243,14 +243,14 @@ $compact-width: 800px;
 
 				.clear {
 					margin-right: 2px;
-					visibility: hidden;
-					opacity: 50%;
-
 					width: 20px;
 					height: 20px;
 					display: flex;
 					justify-content: center;
 					align-items: center;
+					visibility: hidden;
+					opacity: 50%;
+					color: var(--color-primary);
 
 					svg {
 						width: 16px;
@@ -287,7 +287,10 @@ $compact-width: 800px;
 			flex-grow: 1;
 			min-width: 250px;
 
-			&.disabled { opacity: 75% }
+			&.note .name {
+				text-decoration: underline 1px dotted;
+				text-underline-offset: 3px;
+			}
 		}
 	}
 

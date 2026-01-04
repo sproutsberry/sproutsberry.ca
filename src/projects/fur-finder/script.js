@@ -262,11 +262,15 @@ registerInput(
 })
 
 const suppliersElement = document.getElementById("suppliers")
-suppliersElement.innerHTML = data.map(({ id, name, country, note, disabled }) => {
+suppliersElement.innerHTML = data.map(({ id, name, country, note }) => {
+	const classList = []
 	return `
-		<div class="${ disabled ? "disabled" : "" }" title="${note ?? ""}">
+		<div class="${ note ? "note" : "" }" title="${note ?? ""}">
 			<input type="checkbox" id="${id}">
-			<label for="${id}">${name} ${flagEmoji(country)}</label>
+			<label for="${id}">
+				<span class="name">${name}</span>
+				${flagEmoji(country)}
+			</label>
 		</div>
 	`
 }).join("")
