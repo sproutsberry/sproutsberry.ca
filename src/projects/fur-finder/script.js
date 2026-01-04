@@ -33,10 +33,12 @@ const slice = createSlice({
 	name: "options",
 	initialState: {
 		hsv: [ 0, 50, 50 ],
-		pile: { min: 0, max: 100 },
+		pile: { min: null, max: null },
+		weight: { min: null, max: null },
 		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, !supplier.disabled ])),
 	},
 	reducers: {
+		refresh() {},
 		setHSVComponents(state, { payload: { hue, saturation, value } }) {
 			if (hue) state.hsv[0] = clamp(hue, 0, 360)
 			if (saturation) state.hsv[1] = clamp(saturation, 0, 100)
@@ -44,9 +46,9 @@ const slice = createSlice({
 		},
 		setHSV(state, { payload: hsv }) { state.hsv = hsv },
 		setRGB(state, { payload: rgb }) { state.hsv = space.rgb.hsv(rgb) },
-		setPile(state, { payload: pile }) { state.pile = { ...state.pile, ...pile } },
-		setSuppliers(state, { payload: suppliers }) { state.suppliers = { ...state.suppliers, ...suppliers } },
-		refresh() {},
+		setPileRange(state, { payload: pile }) { Object.assign(state.pile, pile) },
+		setWeightRange(state, { payload: weight }) { Object.assign(state.weight, weight) },
+		setSuppliers(state, { payload: suppliers }) { Object.assign(state.suppliers, suppliers) },
 	},
 })
 
@@ -78,7 +80,7 @@ const computedCache = data.map(supplier => {
 
 const resultsElement = document.getElementById("results")
 store.subscribe(() => {
-	const { hsv, pile, suppliers } = store.getState()
+	const { hsv, pile, weight, suppliers } = store.getState()
 	const lab = space.hsv.lab(hsv)
 
 	const filterResults = []
@@ -86,7 +88,12 @@ store.subscribe(() => {
 		if (!suppliers[supplier.id]) continue
 
 		for (const { data: product, colors } of products) {
-			if (product.pile < pile.min || product.pile > pile.max) continue
+			if (pile.min !== null && product.pile < pile.min) continue
+			if (pile.max !== null && product.pile > pile.max) continue
+
+			if ((weight.min !== null || weight.max !== null) && !product.weight) continue
+			if (weight.min !== null && product.weight < weight.min) continue
+			if (weight.max !== null && product.weight > weight.max) continue
 
 			for (const { data: color, lab: colorLab } of colors) {
 				filterResults.push({
@@ -139,22 +146,19 @@ store.subscribe(() => {
 
 // Color Picker
 
-const colorPickerElement = document.getElementById("color-picker")
-const saturationValueElement = document.getElementById("saturation-value")
-const hueElement = document.getElementById("hue")
-
+const pickerElement = document.getElementById("picker")
 store.subscribe(() => {
 	const { hsv: [ hue, saturation, value ] } = store.getState()
-	colorPickerElement.style = `--hue: ${hue}; --saturation: ${saturation}; --value: ${value}`
+	pickerElement.style = `--hue: ${hue}; --saturation: ${saturation}; --value: ${value}`
 })
 
-saturationValueElement.addEventListener("mousedown", (event) => {
+document.getElementById("map-saturation-value").addEventListener("mousedown", (event) => {
 	const rect = event.target.getBoundingClientRect()
 	const saturation = (event.offsetX / rect.width)*100
 	const value = (1 - event.offsetY / rect.height)*100
 	store.dispatch(slice.actions.setHSVComponents({ saturation, value }))
 })
-hueElement.addEventListener("mousedown", (event) => {
+document.getElementById("map-hue").addEventListener("mousedown", (event) => {
 	const rect = event.target.getBoundingClientRect()
 	const hue = (event.offsetY / rect.height)*360
 	store.dispatch(slice.actions.setHSVComponents({ hue }))
@@ -186,7 +190,7 @@ function registerInput(element, getter, setter) {
 }
 
 registerInput(
-	document.getElementById("input-hex"),
+	document.getElementById("hex"),
 	state => toHex(space.hsv.rgb(state.hsv)),
 	value => {
 		if (!value.startsWith("#")) value = "#" + value
@@ -195,37 +199,62 @@ registerInput(
 	}
 )
 
-;[
-	{ element: document.getElementById("input-hue"), key: "hue" },
-	{ element: document.getElementById("input-saturation"), key: "saturation" },
-	{ element: document.getElementById("input-value"), key: "value" },
-].forEach(({ element, key }, index) => {
+;[ "hue", "saturation", "value" ].forEach((id, index) => {
 	registerInput(
-		element,
+		document.getElementById(id),
 		state => Math.round(state.hsv[index]),
 		value => {
 			value = parseInt(value)
-			if (!Number.isNaN(value)) return slice.actions.setHSVComponents({ [key]: value })
+			if (value !== "") return slice.actions.setHSVComponents({ [id]: parseInt(value) })
 		}
 	)
 })
 
-;[
-	document.getElementById("input-red"),
-	document.getElementById("input-green"),
-	document.getElementById("input-blue"),
-].forEach((element, index, array) => {
+;[ "red", "green", "blue" ].forEach((id, index, ids) => {
+	const element = document.getElementById(id)
+	const elements = ids.map(id => document.getElementById(id))
 	registerInput(
 		element,
 		state => Math.round(space.hsv.rgb(state.hsv)[index]),
 		() => {
-			const rgb = array.map(element => clamp(parseInt(element.value), 0, 255))
+			const rgb = elements.map(element => clamp(parseInt(element.value), 0, 255))
 			if (!rgb.includes(NaN)) return slice.actions.setRGB(rgb)
 		}
 	)
 })
 
-// Suppliers
+// Filters
+
+;[
+	{ id: "pile", action: slice.actions.setPileRange },
+	{ id: "weight", action: slice.actions.setWeightRange },
+].forEach(({ id, action }) => {
+	const element = document.getElementById(id)
+	store.subscribe(() => {
+		const range = store.getState()[id]
+		if (range.min !== null || range.max !== null) {
+			element.classList.add("active")
+		} else {
+			element.classList.remove("active")
+		}
+	})
+
+	registerInput(
+		document.getElementById(`${id}-min`),
+		state => state[id].min ?? "",
+		value => {
+			return action({ min: value !== "" ? parseInt(value) : null })
+		}
+	)
+
+	registerInput(
+		document.getElementById(`${id}-max`),
+		state => state[id].max ?? "",
+		value => {
+			return action({ max: value !== "" ? parseInt(value) : null })
+		}
+	)
+})
 
 const suppliersElement = document.getElementById("suppliers")
 suppliersElement.innerHTML = data.map(({ id, name, country, note, disabled }) => {

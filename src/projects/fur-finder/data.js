@@ -595,7 +595,6 @@ export default [
 		name: "Miemiefur",
 		country: "CN",
 		url: "https://miemiefur.com", // https://www.aliexpress.com/store/1104035662
-		disabled: false,
 		products: [
 			{
 				pile: 15,

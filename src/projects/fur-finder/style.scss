@@ -17,7 +17,7 @@ $compact-width: 800px;
 		justify-content: center;
 		gap: $main-gap;
 
-		#color-picker {
+		#picker {
 			max-width: 500px;
 			flex-basis: $size + $main-gap + 16px;
 			flex-grow: 1;
@@ -25,7 +25,7 @@ $compact-width: 800px;
 			flex-direction: row;
 			gap: $main-gap;
 
-			#saturation-value, #hue {
+			> * {
 				position: relative;
 				cursor: pointer;
 				border: 1px solid black;
@@ -44,7 +44,7 @@ $compact-width: 800px;
 				}
 			}
 			
-			#saturation-value {
+			#map-saturation-value {
 				flex-grow: 1;
 				height: $size;
 				background:
@@ -58,7 +58,7 @@ $compact-width: 800px;
 				}
 			}
 
-			#hue {
+			#map-hue {
 				width: 16px;
 				height: $size;
 				background: linear-gradient(in hsl longer hue to bottom, red 0 100%);
@@ -138,7 +138,7 @@ $compact-width: 800px;
 		}
 	}
 
-	.finder-color {
+	.finder-fields {
 		display: flex;
 		flex-direction: row;
 		flex-wrap: wrap;
@@ -159,12 +159,25 @@ $compact-width: 800px;
 			}
 		}
 
-		.finder-color-fields {
+		input {
+			text-align: center;
+
+			&.large { width: 70px }
+			&.medium { width: 44px }
+			&.small { width: 32px }
+
+			&[type="number"] {
+				appearance: textfield;
+				&::-webkit-inner-spin-button, &::-webkit-outer-spin-button { appearance: none }
+			}
+		}
+
+		.finder-fields-color {
 			display: flex;
 			flex-direction: row;
 			gap: $gap;
 
-			.field-group {
+			.field-set {
 				display: flex;
 				flex-direction: column;
 				gap: 4px;
@@ -178,19 +191,6 @@ $compact-width: 800px;
 					border-bottom: 1px solid var(--color-background-accent);
 					font-size: 18px;
 					line-height: 0;
-
-					input {
-						text-align: center;
-
-						&.large { width: 90px }
-						&.medium { width: 70px }
-						&.small { width: 32px }
-
-						&[type="number"] {
-							appearance: textfield;
-							&::-webkit-inner-spin-button, &::-webkit-outer-spin-button { appearance: none }
-						}
-					}
 				}
 
 				.label {
@@ -199,20 +199,66 @@ $compact-width: 800px;
 				}
 			}
 		}
+
+		.finder-fields-filter {
+			display: flex;
+
+			@media screen and (min-width: $compact-width) {
+				margin-left: auto;
+				flex-direction: column;
+				justify-content: space-between;
+				align-items: end;
+				height: 50px;
+			}
+
+			@media screen and (max-width: $compact-width) {
+				width: 100%;
+				flex-direction: row;
+				justify-content: center;
+				gap: 12px;
+			}
+
+			.filter {
+				display: flex;
+				flex-direction: row;
+				align-items: center;
+				font-size: 16px;
+				line-height: 1;
+				
+				opacity: 70%;
+				&.active {
+					opacity: 100%;
+					.label {
+						font-weight: bold;
+						color: var(--color-primary);
+					}
+				}
+
+				.label {
+					margin-right: 6px;
+
+					.unit {
+						font-size: 12px;
+						opacity: 60%;
+						vertical-align: 5%;
+					}
+				}
+
+				.to {
+					line-height: 0;
+					margin: 0 3px;
+				}
+			}
+		}
 	}
 
-	.finder-options {
+	.finder-suppliers #suppliers {
 		display: flex;
-		flex-direction: column;
-		gap: $gap;
+		flex-direction: row;
+		flex-wrap: wrap;
 
-		#suppliers {
-			display: flex;
-			flex-direction: row;
-			flex-wrap: wrap;
-
-			> div {
-				flex-basis: calc(100%/3);
+		> div {
+			flex-basis: calc(100%/3);
 			flex-grow: 1;
 			min-width: 250px;
 

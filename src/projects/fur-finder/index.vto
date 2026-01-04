@@ -9,44 +9,57 @@ date: git Last Modified
 	<h1>{{ title }}</h1>
 	<div class="finder">
 		<div class="finder-main">
-			<div id="color-picker">
-				<div id="saturation-value"><div class="handle"></div></div>
-				<div id="hue"><div class="handle"></div></div>
+			<div id="picker">
+				<div id="map-saturation-value"><div class="handle"></div></div>
+				<div id="map-hue"><div class="handle"></div></div>
 			</div>
 			<div id="results"></div>
 		</div>
-		<div class="finder-color">
+		<div class="finder-fields">
 			<div id="current-color"></div>
-			<div class="finder-color-fields">
-				<div class="field-group">
+			<div class="finder-fields-color">
+				<div class="field-set">
 					<div class="fields">
-						<input id="input-hex" class="medium" type="text" placeholder="hex">
+						<input id="hex" class="large" type="text" placeholder="hex">
 					</div>
 					<span class="label">Hex</span>
 				</div>
-				<div class="field-group">
+				<div class="field-set">
 					<div class="fields">
-						<input id="input-hue" class="small" type="number" placeholder="hue" min="0" max="360">
-						<input id="input-saturation" class="small" type="number" placeholder="sat" min="0" max="100">
-						<input id="input-value" class="small" type="number" placeholder="val" min="0" max="100">
+						<input id="hue" class="small" type="number" placeholder="hue" min="0" max="360">
+						<input id="saturation" class="small" type="number" placeholder="sat" min="0" max="100">
+						<input id="value" class="small" type="number" placeholder="val" min="0" max="100">
 					</div>
 					<span class="label">HSV</span>
 				</div>
-				<div class="field-group">
+				<div class="field-set">
 					<div class="fields">
-						<input id="input-red" class="small" type="number" placeholder="red" min="0" max="255">
-						<input id="input-green" class="small" type="number" placeholder="green" min="0" max="255">
-						<input id="input-blue" class="small" type="number" placeholder="blue" min="0" max="255">
+						<input id="red" class="small" type="number" placeholder="red" min="0" max="255">
+						<input id="green" class="small" type="number" placeholder="green" min="0" max="255">
+						<input id="blue" class="small" type="number" placeholder="blue" min="0" max="255">
 					</div>
 					<span class="label">RGB</span>
 				</div>
 			</div>
+			<div class="finder-fields-filter">
+				<div id="pile" class="filter">
+					<span class="label">Pile <span class="unit">mm</span></span>
+					<input id="pile-min" class="small" type="number" placeholder="min">
+					<span class="to">-</span>
+					<input id="pile-max" class="small" type="number" placeholder="max">
+				</div>
+				<div id="weight" class="filter">
+					<span class="label">Weight <span class="unit">gsm</span></span>
+					<input id="weight-min" class="medium" type="number" placeholder="min">
+					<span class="to">-</span>
+					<input id="weight-max" class="medium" type="number" placeholder="max">
+				</div>
+			</div>
 		</div>
-		<form class="finder-options">
-			<fieldset id="suppliers">
-				<legend>Suppliers</legend>
-			</fieldset>
-		</form>
+		<fieldset class="finder-suppliers">
+			<legend>Suppliers</legend>
+			<div id="suppliers"></div>
+		</fieldset>
 		<div class="finder-notices">
 			<p>
 				{{ icon "lucide:circle-alert" }}
