@@ -10,6 +10,7 @@ import localCooklangPlugin from "./plugins/cooklang.js"
 import localYAMLPlugin from "./plugins/yaml.js"
 import localESBuildPlugin from "./plugins/esbuild.js"
 import localMinifyPlugin from "./plugins/minify.js"
+import localDomainPlugin from "./plugins/domain.js"
 
 const mode = process.env.MODE
 const minify = mode === "build"
@@ -26,6 +27,7 @@ export default function(eleventyConfig) {
 	eleventyConfig.addPlugin(localESBuildPlugin, { filterNames: [ "script" ], minify })
 	eleventyConfig.addPlugin(localCooklangPlugin, { layout: "recipe" })
 	eleventyConfig.addPlugin(localYAMLPlugin)
+	eleventyConfig.addPlugin(localDomainPlugin, { domains: [ "sproutsberry.ca" ] })
 	if (minify) eleventyConfig.addPlugin(localMinifyPlugin)
 
 	// Plugins
@@ -48,9 +50,8 @@ export default function(eleventyConfig) {
 	})
 	eleventyConfig.addPlugin(VentoPlugin, { autotrim: true })
 
-	// Passthroughs
+	// Static
 	eleventyConfig.addPassthroughCopy({ "src/assets": "assets" })
-	eleventyConfig.addPassthroughCopy({ "src/.domains": ".domains" })
 
 	// Fonts
 	;[
