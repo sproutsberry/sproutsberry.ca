@@ -127,7 +127,7 @@ store.subscribe(() => {
 		if (product.pile) fields.push(product.pile + "mm")
 		if (product.weight) fields.push(product.weight + "gsm")
 		if (color.uv) fields.push("UV")
-		if (color.pantone) fields.push("Pantone")
+		if (color.pantone) fields.push(color.pantone)
 
 		return `
 			<div class="result" style="--color: ${color.hex}">
@@ -263,7 +263,6 @@ registerInput(
 
 const suppliersElement = document.getElementById("suppliers")
 suppliersElement.innerHTML = data.map(({ id, name, country, note }) => {
-	const classList = []
 	return `
 		<div class="${ note ? "note" : "" }" title="${note ?? ""}">
 			<input type="checkbox" id="${id}">
