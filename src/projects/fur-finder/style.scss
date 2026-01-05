@@ -28,7 +28,7 @@ $compact-width: 800px;
 			> * {
 				position: relative;
 				cursor: pointer;
-				border: 1px solid black;
+				border: 1px solid var(--color-content);
 				box-sizing: border-box;
 
 				.handle {
@@ -172,6 +172,7 @@ $compact-width: 800px;
 		}
 
 		.finder-fields-color {
+			height: 50px + 2px;
 			display: flex;
 			flex-direction: row;
 			gap: $gap;
@@ -179,17 +180,21 @@ $compact-width: 800px;
 			.field-set {
 				display: flex;
 				flex-direction: column;
-				gap: 4px;
+				justify-content: space-between;
 
 				.fields {
 					display: flex;
 					flex-direction: row;
 					align-items: center;
 					gap: 4px;
-					padding-bottom: 6px;
-					border-bottom: 1px solid var(--color-background-accent);
 					font-size: 18px;
 					line-height: 0;
+				}
+
+				.divider {
+					height: 1px;
+					background: var(--color-content);
+					opacity: 20%;
 				}
 
 				.label {
@@ -211,7 +216,7 @@ $compact-width: 800px;
 			}
 
 			@media screen and (max-width: $compact-width) {
-				margin-right: 20px; // close button size
+				padding-right: 20px; // close button size
 				flex-direction: row;
 				gap: 8px;
 			}
