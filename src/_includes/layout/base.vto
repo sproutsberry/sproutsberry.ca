@@ -27,7 +27,9 @@
 		{{- else -}}
 			<meta property="og:type" content="website" />
 		{{- /if }}
+
 		<meta name="generator" content="{{ eleventy.generator }}">
+		<link rel="canonical" href="{{ meta.siteURL }}{{ page.url }}">
 	</head>
 
 	<body>
