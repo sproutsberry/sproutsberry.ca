@@ -2,7 +2,7 @@
 layout: article
 title: my digital garden
 description: a pretty exhaustive list of things on the internet I like (and would recommend to others!)
-date: Last Modified
+date: git Last Modified
 ---
 
 ⭐ "I really love this and would go out of my way to recommend this to others"
