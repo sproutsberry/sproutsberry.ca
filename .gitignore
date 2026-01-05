@@ -1,2 +1,9 @@
+# Node
 node_modules
+
+# Netlify
+.netlify
+deno.lock
+
+# 11ty
 /_site
