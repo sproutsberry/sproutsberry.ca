@@ -10,7 +10,7 @@ export default function(eleventyConfig, pluginOptions) {
 			if (!pluginOptions.filterNames.includes(parsed.name)) return
 
 			const result = sass.compileString(inputContent, {
-				loadPaths: [ parsed.dir || ".", "node_modules" ],
+				loadPaths: [ parsed.dir, "node_modules" ],
 				sourceMap: false,
 			})
 

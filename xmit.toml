@@ -1,0 +1,3 @@
+[[redirects]] # Redirect non-trailing URLs to trailing URLs
+from = "^/[^.]+[^/]$"
+to = "$0/"
