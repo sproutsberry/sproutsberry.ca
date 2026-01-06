@@ -157,16 +157,27 @@ store.subscribe(() => {
 	pickerElement.style = `--hue: ${hue}; --saturation: ${saturation}; --value: ${value}`
 })
 
-document.getElementById("map-saturation-value").addEventListener("mousedown", (event) => {
-	const rect = event.target.getBoundingClientRect()
-	const saturation = (event.offsetX / rect.width)*100
-	const value = (1 - event.offsetY / rect.height)*100
-	store.dispatch(slice.actions.setHSVComponents({ saturation, value }))
+function registerRelativeClick(element, handler) {
+	element.addEventListener("pointerdown", event => {
+		const rect = event.target.getBoundingClientRect()
+		handler(
+			(event.clientX - rect.left) / rect.width,
+			(event.clientY - rect.top) / rect.height
+		)
+	})
+}
+
+registerRelativeClick(document.getElementById("map-saturation-value"), (x, y) => {
+	store.dispatch(slice.actions.setHSVComponents({
+		saturation: x*100,
+		value: (1-y)*100,
+	}))
 })
-document.getElementById("map-hue").addEventListener("mousedown", (event) => {
-	const rect = event.target.getBoundingClientRect()
-	const hue = (event.offsetY / rect.height)*360
-	store.dispatch(slice.actions.setHSVComponents({ hue }))
+
+registerRelativeClick(document.getElementById("map-hue"), (_x, y) => {
+	store.dispatch(slice.actions.setHSVComponents({
+		hue: y*360,
+	}))
 })
 
 // Color Details
