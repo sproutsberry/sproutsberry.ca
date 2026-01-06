@@ -28,9 +28,16 @@ function flagEmoji(countryCode) {
 }
 
 function checkRange(value, range) {
-	if (range.min && value < range.min) return false
-	if (range.max && value > range.max) return false
-	return true
+	if (value instanceof Array) {
+		for (const subValue of value) {
+			if (checkRange(subValue, range)) return true
+		}
+		return false
+	} else {
+		if (range.min && value < range.min) return false
+		if (range.max && value > range.max) return false
+		return true
+	}
 }
 
 // State
@@ -65,24 +72,12 @@ const store = configureStore({ reducer: slice.reducer })
 const maxLabDelta = labDelta(space.lab.min, space.lab.max)
 
 const computedCache = data.map(supplier => {
-	let products = supplier.products
-	if (products instanceof Function) products = products()
-	
 	return {
-		data: supplier,
-		products: products.map(product => {
-			return {
-				data: product,
-				colors: product.colors.map(color => {
-					const rgb = parse(color.hex).values
-					const lab = space.rgb.lab(rgb)
-
-					return {
-						rgb, lab,
-						data: color,
-					}
-				}),
-			}
+		supplier: supplier,
+		products: supplier.products.map(product => {
+			const rgb = parse(product.hex).values
+			const lab = space.rgb.lab(rgb)
+			return { product, rgb, lab }
 		}),
 	}
 })
@@ -93,27 +88,25 @@ store.subscribe(() => {
 	const lab = space.hsv.lab(hsv)
 
 	const filterResults = []
-	for (const { data: supplier, products } of computedCache) {
+	for (const { supplier, products } of computedCache) {
 		if (!suppliers[supplier.id]) continue
 
-		for (const { data: product, colors } of products) {
+		for (const { product, lab: productLab } of products) {
 			if (product.pile && !checkRange(product.pile, pileRange)) continue
 			if (weightRange.min !== null || weightRange.max !== null) {
 				if (!product.weight) continue
 				if (!checkRange(product.weight, weightRange)) continue
 			}
 
-			for (const { data: color, lab: colorLab } of colors) {
-				filterResults.push({
-					supplier, product, color,
-					delta: labDelta(lab, colorLab),
-				})
-			}
+			filterResults.push({
+				supplier, product, 
+				delta: labDelta(lab, productLab),
+			})
 		}
 	}
 
 	const displayResults = []
-	while (displayResults.length < RESULT_COUNT && filterResults.length > 0) {
+	while (displayResults.length < RESULT_COUNT && filterResults.length !== 0) {
 		let bestResult
 		let bestResultIndex
 
@@ -129,20 +122,22 @@ store.subscribe(() => {
 		filterResults.splice(bestResultIndex, 1)
 	}
 
-	resultsElement.innerHTML = displayResults.map(({ supplier, product, color, delta }) => {
-		let url = color.url ?? product.url ?? supplier.url
-		if (supplier.platform === "shopify" && color.variant) url += "?variant=" + color.variant
-
-		const fields = [ product.pile + "mm" ]
-		if (color.id) fields.push(color.id)
+	resultsElement.innerHTML = displayResults.map(({ supplier, product, delta }) => {
+		const fields = []
+		if (product.pile instanceof Array) {
+			fields.push(product.pile.map(value => value + "mm").join(", "))
+		} else {
+			fields.push(product.pile + "mm")
+		}
+		if (product.id) fields.push(product.id)
 		if (product.weight) fields.push(product.weight + "gsm")
-		if (color.uv) fields.push("UV")
-		if (color.pantone) fields.push(color.pantone)
+		if (product.uv) fields.push("UV")
+		if (product.pantone) fields.push(product.pantone)
 
 		return `
-			<div class="result" style="--color: ${color.hex}">
+			<div class="result" style="--color: ${product.hex}">
 				<span class="result-product">
-					<a href="${url}" target="_blank">${color.name}${ product.name ? " " + product.name : "" }</a>
+					<a href="${product.url}" target="_blank">${product.name}</a>
 					<span class="result-product-supplier">${supplier.name} ${flagEmoji(supplier.country)}</span>
 				</span>
 				<div class="result-data">
