@@ -19,8 +19,8 @@ $width: 960px;
 	--color-secondary: #4e9e52;
 	@include light-theme;
 
-	--font-display: "Schoolbell";
-	--font-content: "Comic Neue";
+	--font-display: "Schoolbell", "Comic Sans", sans-serif;
+	--font-content: "Comic Neue", "Comic Sans", sans-serif;
 
 	// @media screen and (prefers-color-scheme: dark) { @include dark-theme }
 
