@@ -27,6 +27,12 @@ function flagEmoji(countryCode) {
 	return String.fromCodePoint(...codePoints)
 }
 
+function checkRange(value, range) {
+	if (range.min && value < range.min) return false
+	if (range.max && value > range.max) return false
+	return true
+}
+
 // State
 
 const slice = createSlice({
@@ -59,9 +65,12 @@ const store = configureStore({ reducer: slice.reducer })
 const maxLabDelta = labDelta(space.lab.min, space.lab.max)
 
 const computedCache = data.map(supplier => {
+	let products = supplier.products
+	if (products instanceof Function) products = products()
+	
 	return {
 		data: supplier,
-		products: supplier.products.map(product => {
+		products: products.map(product => {
 			return {
 				data: product,
 				colors: product.colors.map(color => {
@@ -80,7 +89,7 @@ const computedCache = data.map(supplier => {
 
 const resultsElement = document.getElementById("results")
 store.subscribe(() => {
-	const { hsv, pile, weight, suppliers } = store.getState()
+	const { hsv, pile: pileRange, weight: weightRange, suppliers } = store.getState()
 	const lab = space.hsv.lab(hsv)
 
 	const filterResults = []
@@ -88,12 +97,11 @@ store.subscribe(() => {
 		if (!suppliers[supplier.id]) continue
 
 		for (const { data: product, colors } of products) {
-			if (pile.min !== null && product.pile < pile.min) continue
-			if (pile.max !== null && product.pile > pile.max) continue
-
-			if ((weight.min !== null || weight.max !== null) && !product.weight) continue
-			if (weight.min !== null && product.weight < weight.min) continue
-			if (weight.max !== null && product.weight > weight.max) continue
+			if (product.pile && !checkRange(product.pile, pileRange)) continue
+			if (weightRange.min !== null || weightRange.max !== null) {
+				if (!product.weight) continue
+				if (!checkRange(product.weight, weightRange)) continue
+			}
 
 			for (const { data: color, lab: colorLab } of colors) {
 				filterResults.push({
@@ -122,9 +130,11 @@ store.subscribe(() => {
 	}
 
 	resultsElement.innerHTML = displayResults.map(({ supplier, product, color, delta }) => {
-		const fields = []
+		let url = color.url ?? product.url ?? supplier.url
+		if (supplier.platform === "shopify" && color.variant) url += "?variant=" + color.variant
+
+		const fields = [ product.pile + "mm" ]
 		if (color.id) fields.push(color.id)
-		if (product.pile) fields.push(product.pile + "mm")
 		if (product.weight) fields.push(product.weight + "gsm")
 		if (color.uv) fields.push("UV")
 		if (color.pantone) fields.push(color.pantone)
@@ -132,7 +142,7 @@ store.subscribe(() => {
 		return `
 			<div class="result" style="--color: ${color.hex}">
 				<span class="result-product">
-					<a href="${color.url ?? product.url ?? supplier.url}" target="_blank">${color.name}${ product.name ? " " + product.name : "" }</a>
+					<a href="${url}" target="_blank">${color.name}${ product.name ? " " + product.name : "" }</a>
 					<span class="result-product-supplier">${supplier.name} ${flagEmoji(supplier.country)}</span>
 				</span>
 				<div class="result-data">
