@@ -7,14 +7,15 @@
 		<link rel="icon" href="/assets/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=0.8" />
 
-		{{ set metaSiteTitle = meta.siteName |> escape }}
+		{{ set metaSiteTitle = site.name |> escape }}
 		{{ set metaTitle = title |> escape }}
 		{{ set metaDescription = description |> escape }}
+		{{ set metaURL = site.url |> resolveURL(page.url) }}
 		<title>{{ if page.url != '/' }}{{ metaTitle }} - {{ /if }}{{ metaSiteTitle }}</title>
 		<meta name="title" content="{{ metaTitle }}" />
 		<meta name="description" content="{{ metaDescription }}" />
 		<meta property="og:site_name" content="{{ metaSiteTitle }}" />
-		<meta property="og:url" content="{{ meta.siteURL }}{{ page.url }}" />
+		<meta property="og:url" content="{{ metaURL }}" />
 		<meta property="og:title" content="{{ title }}" />
 		<meta property="og:description" content="{{ metaDescription }}" />
 		{{ if layout == "article" -}}
@@ -29,7 +30,7 @@
 		{{- /if }}
 
 		<meta name="generator" content="{{ eleventy.generator }}">
-		<link rel="canonical" href="{{ meta.siteURL }}{{ page.url }}">
+		<link rel="canonical" href="{{ metaURL }}">
 	</head>
 
 	<body>
@@ -74,6 +75,11 @@
 			<main class="layout-{{ layout }} display-{{ layoutDisplay }}">
 				{{ content }}
 			</main>
+
+			<footer>
+				<span class="credit">built with <a href="https://www.11ty.dev/">11ty</a> & served with <a href="https://xmit.co/">xmit</a></span>
+				<a class="source" href="{{ site.source |> resolveURL(page.inputPath) }}">{{ icon "lucide:code-xml" }}</a>
+			</footer>
 		</div>
 	</body>
 </html>

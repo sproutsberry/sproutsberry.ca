@@ -64,7 +64,7 @@ export default function(eleventyConfig) {
 
 	// Shortcodes
 	eleventyConfig.addShortcode("log", console.log)
-
+	
 	// Filters
 	eleventyConfig.addFilter("prettyDateTime", date => moment(date).format("MMMM Do, YYYY @ h:mm:ss A"))
 	eleventyConfig.addFilter("prettyDate", date => moment(date).format("MMMM Do, YYYY"))
@@ -72,5 +72,6 @@ export default function(eleventyConfig) {
 	eleventyConfig.addFilter("isoDate", date => date.toISOString())
 	eleventyConfig.addFilter("startsWith", (string, value) => string.startsWith(value))
 	eleventyConfig.addFilter("titleCase", titleCase)
+	eleventyConfig.addFilter("resolveURL", (base, url) => new URL(url, base).href)
 	eleventyConfig.addFilter("log", console.log)
 }

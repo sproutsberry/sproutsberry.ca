@@ -1,6 +1,8 @@
 @use "sass:color" as color;
 
 $width: 960px;
+$padding-compact: 24px;
+$padding-full: 32px;
 
 @mixin light-theme {
 	--color-content: black;
@@ -68,7 +70,6 @@ body {
 	main {
 		display: flex;
 		flex-direction: column;
-		gap: 20px;
 
 		.article-section, .list-item {
 			background: var(--color-background);
@@ -76,12 +77,9 @@ body {
 			border: 1px solid var(--color-background-accent);
 		}
 
-		&.display-article {
-			margin-bottom: 30px; // TODO: Only show if content exceeds screen length
-			
-			@media screen and (max-width: $width) {
-				margin: unset;
-				gap: unset;
+		&.display-article {			
+			@media screen and (min-width: $width) {
+				gap: 20px;
 			}
 
 			.article-section {
@@ -93,9 +91,10 @@ body {
 		}
 
 		&.display-list {
+			gap: 16px;
+
 			@media screen and (max-width: $width) {
-				padding: 0 24px 24px 24px;
-				gap: 20px;
+				padding: 0 $padding-compact;
 			}
 
 			.list-separator {
@@ -103,6 +102,8 @@ body {
 				flex-direction: row;
 				align-items: center;
 				gap: 20px;
+
+				&:not(:first-child) { margin-top: 16px }
 
 				h1 {
 					font-size: 28px;
@@ -170,11 +171,13 @@ body {
 	}
 }
 
+header, footer {
+	padding: $padding-full 0;
+	@media screen and (max-width: $width) { padding: $padding-compact }
+}
+
 header {
 	position: relative;
-	padding: 30px 0;
-
-	@media screen and (max-width: $width) { padding: 24px }
 
 	.header-title {
 		font-family: var(--font-display);
@@ -232,5 +235,20 @@ header {
 
 		@media screen and (max-width: $width) { right: 30px }
 		@media screen and (max-width: 600px) { display: none }
+	}
+}
+
+footer {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 18px;
+	color: color-mix(in srgb, currentColor 40%, transparent);
+
+	a {
+		color: inherit;
+		font-weight: bold;
+		&:hover { color: var(--color-primary) }
 	}
 }
