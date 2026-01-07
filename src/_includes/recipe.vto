@@ -1,5 +1,5 @@
 ---
-layout: base
+layout: base.vto
 layoutDisplay: article
 ---
 {{ function renderFixedValue(value) }}
@@ -24,7 +24,7 @@ layoutDisplay: article
 {{ /function }}
 
 {{ function renderItem(item, quantity) }}
-	{{ if quantity }} {{ renderQuantity(quantity) }} {{ /if }} {{ item.name |> titleCase }}
+	{{ if quantity }} {{ renderQuantity(quantity) }} {{ /if }} {{ item.name |> capitalCase }}
 {{ /function }}
 {{ function renderTimer(timer) }}
 	{{ renderValue(timer.duration) }} {{ timer.unit }}
@@ -53,8 +53,18 @@ layoutDisplay: article
 	<h1 class="recipe-title">{{ title }}</h1>
 	<p class="recipe-description">{{ description }}</p>
 	<div class="recipe-metadata" role="list" aria-label="quick facts">
-		{{ if servings }}<span role="listitem">{{ icon "lucide:hand-platter" }} {{ servings }} servings</span>{{ /if }}
-		{{ if time }}<span role="listitem">{{ icon "lucide:alarm-clock" }} {{ time }}</span>{{ /if }}
+		{{ if servings -}}
+			<span role="listitem">
+				<img src="{{ "hand-platter" |> icon("lucide") }}" inline>
+				{{ servings }} servings
+			</span>
+		{{- /if }}
+		{{ if time -}}
+			<span role="listitem">
+				<img src="{{ "alarm-clock" |> icon("lucide") }}" inline>
+				{{ time }}
+			</span>
+		{{- /if }}
 	</div>
 	{{ renderList("Ingredients", "ingredients", ingredients) }}
 	{{ renderList("Cookware", "cookware", cookware) }}
@@ -78,7 +88,10 @@ layoutDisplay: article
 								{{ else if item.type === "cookware" }}
 									<span class="cookware">{{ renderItem(item.value, item.quantity || (item.value.quantity ? item.value : undefined)) }}</span>
 								{{ else if item.type === "timer" }}
-									<span class="timer">{{ icon "lucide:alarm-clock" }} {{ renderTimer(item.value) }}</span>
+									<span class="timer">
+										<img src="{{ "alarm-clock" |> icon("lucide") }}" inline>
+										{{ renderTimer(item.value) }}
+									</span>
 								{{ /if }}
 							{{ /for }}
 						{{ /if }}

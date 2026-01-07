@@ -1,5 +1,4 @@
-import { Recipe } from "@tmlmt/cooklang-parser"
-import { promises as fs } from "node:fs"
+import { Recipe } from "npm:@tmlmt/cooklang-parser"
 
 function flagsAsAttributes(flags) {
 	return Object.fromEntries(flags.map(flag => [ flag, true ]))
@@ -51,18 +50,14 @@ function parseCooklang(content) {
 	}
 }
 
-export default function(eleventyConfig, pluginOptions) {
-	eleventyConfig.addTemplateFormats("cook")
-	eleventyConfig.addExtension("cook", {
-		getData: async (inputPath) => {
-			const content = await fs.readFile(inputPath, "utf-8")
+export default function(options) {
+	return (site) => {
+		site.loadPages([ ".cook" ], async path => {
+			const content = await Deno.readTextFile(path);
 			return {
-				layout: pluginOptions.layout,
+				layout: options.layout,
 				...parseCooklang(content),
 			}
-		},
-		compile: async (inputContent) => {
-			return async () => inputContent
-		},
-	})
+		})
+	}
 }

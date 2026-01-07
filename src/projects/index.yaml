@@ -1,11 +1,11 @@
-layout: list
+layout: list.vto
 title: my projects!
 list:
   type: data
   data:
   - name: 2026
     items:
-    - url: fur-finder
+    - url: ./fur-finder
       name: Fur Finder
       description: Color picker for faux fur vendors with Lab matching, advanced filters, and color entry
       tags:

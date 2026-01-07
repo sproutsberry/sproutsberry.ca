@@ -1,7 +1,7 @@
-import { createSlice, configureStore } from "@reduxjs/toolkit"
+import { createSlice, configureStore } from "npm:@reduxjs/toolkit"
+import space from "npm:color-space"
+import parse from "npm:color-parse"
 import data from "./data"
-import space from "color-space"
-import parse from "color-parse"
 
 const RESULT_COUNT = 4
 

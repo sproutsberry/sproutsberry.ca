@@ -1,5 +1,5 @@
 ---
-layout: base
+layout: base.vto
 layoutDisplay: list
 tagIcons:
   JavaScript: code
@@ -9,15 +9,15 @@ tagIcons:
   Prototype: wrench
 ---
 {{ async function renderItem(url, name, description, tags) }}
-	<a id="{{ name |> slugify }}" class="list-item" href="{{ url }}">
+	<a class="list-item" href="{{ url }}">
 		<div class="list-item-text">
 			<h1>{{ name }}</h1>
-			<p>{{ description |> await renderContent("md") }}</p>
+			<p>{{ description |> md }}</p>
 			<div class="list-item-text-tags" role="list">
 				{{ for tag of tags }}
 					<span role="listitem">
 						{{ if tagIcons[tag] }}
-							{{ icon "lucide:" + tagIcons[tag] }}
+							<img src="{{ tagIcons[tag] |> icon("lucide") }}" inline>
 						{{ /if }}
 						{{ tag }}
 					</span>

@@ -1,9 +1,3 @@
-# Node
-node_modules
-
-# Netlify
-.netlify
-deno.lock
-
-# 11ty
+# Lume
 /_site
+/_cache

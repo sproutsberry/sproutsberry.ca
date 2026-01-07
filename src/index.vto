@@ -1,14 +1,14 @@
 ---
 title: home
 description: welcome to my website!
-layout: base
+layout: base.vto
 layoutDisplay: article
 socials:
   - name: Codeberg
-    icon: logo:codeberg
+    icon: codeberg
     url: https://codeberg.org/sprouts
   - name: Printables
-    icon: logo:printables
+    icon: printables
     url: https://www.printables.com/@sprouts_3865185
 ---
 {{ set text }}
@@ -22,12 +22,12 @@ not sure where to start? check out my [garden](garden)!
 {{ /set }}
 
 <section class="article-section">
-	{{ text |> await renderContent("md") }}
+	{{ text |> md }}
 
 	<div class="social-links" role="list" aria-label="social links">
 		{{ for social of socials }}
 			<a href="{{ social.url }}" role="listitem" aria-label="{{ social.name }}">
-				{{ icon social.icon, { fill: "currentColor" } }}
+				<img src="{{ social.icon |> icon("simpleicons") }}" inline>
 			</a>
 		{{ /for }}
 	</div>

@@ -1,17 +1,12 @@
 ---
-layout: base
+layout: base.vto
 layoutDisplay: article
 ---
 <section class="article-section">
 	<section class="metadata" aria-label="metadata">
 		<h1 class="metadata-title">{{ title }}</h1>
 		<p class="metadata-description">{{ description }}</p>
-		<time class="metadata-date">
-			{{ if date == "Last Modified" || date == "git Last Modified" }}
-				last updated
-			{{ /if }}
-			{{ page.date |> prettyDate }}
-		</time>
+		<time class="metadata-date">{{ date |> date("HUMAN_DATE") }}</time>
 	</section>
 
 	{{ content }}

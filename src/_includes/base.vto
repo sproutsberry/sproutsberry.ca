@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" url="{{ page.url }}">
+<html lang="en" url="{{ url }}">
 	<head>
 		<meta charset="utf-8">
 
-		<link rel="stylesheet" href="/style/style.css">
-		<link rel="icon" href="/assets/favicon.png" />
+		<link rel="stylesheet" href="/bundle.css">
+		<link rel="stylesheet" href="/style.css">
 		<meta name="viewport" content="width=device-width, initial-scale=0.8" />
 
 		{{ set metaSiteTitle = site.name |> escape }}
 		{{ set metaTitle = title |> escape }}
 		{{ set metaDescription = description |> escape }}
-		{{ set metaURL = site.url |> resolveURL(page.url) }}
+		{{ set metaURL = site.url |> urlResolve(url) }}
 		<title>{{ if page.url != '/' }}{{ metaTitle }} - {{ /if }}{{ metaSiteTitle }}</title>
 		<meta name="title" content="{{ metaTitle }}" />
 		<meta name="description" content="{{ metaDescription }}" />
@@ -18,18 +18,8 @@
 		<meta property="og:url" content="{{ metaURL }}" />
 		<meta property="og:title" content="{{ title }}" />
 		<meta property="og:description" content="{{ metaDescription }}" />
-		{{ if layout == "article" -}}
-			<meta property="og:type" content="article" />
-			{{ if date == "Last Modified" || date === "git Last Modified" -}}
-				<meta property="article:modified_time" content="{{ page.date | isoDate }}" />
-			{{- else -}}
-				<meta property="article:published_time" content="{{ page.date | isoDate }}" />
-			{{- /if }}
-		{{- else -}}
-			<meta property="og:type" content="website" />
-		{{- /if }}
+		<meta property="og:type" content="website" />
 
-		<meta name="generator" content="{{ eleventy.generator }}">
 		<link rel="canonical" href="{{ metaURL }}">
 	</head>
 
@@ -39,8 +29,8 @@
 				<h1 class="header-title"><span class="primary">sprouts'</span> <span class="secondary">website!</span></h1>
 				<nav aria-label="header">
 					{{ for headerItem of header }}
-						{{ set exactMatch = page.url === headerItem.path }}
-						{{ set partialMatch = page.url |> startsWith(headerItem.path) }}
+						{{ set exactMatch = url === headerItem.path }}
+						{{ set partialMatch = url.startsWith(headerItem.path) }}
 						{{ set match = exactMatch || (!headerItem.exact && partialMatch) }}
 						<a
 							href="{{ headerItem.path }}"
@@ -72,13 +62,15 @@
 				</script>
 			</header>
 
-			<main class="layout-{{ layout }} display-{{ layoutDisplay }}">
+			<main class="display-{{ layoutDisplay }}">
 				{{ content }}
 			</main>
 
 			<footer>
-				<span class="credit">built with <a href="https://www.11ty.dev/">11ty</a> & served with <a href="https://xmit.co/">xmit</a></span>
-				<a class="source" href="{{ site.source |> resolveURL(page.inputPath) }}">{{ icon "lucide:code-xml" }}</a>
+				<span class="credit">built with <a href="https://lume.land/">lume</a> & served with <a href="https://xmit.co/">xmit</a></span>
+				<a class="source" href="{{ site.source |> urlResolve("." + page.src.entry.path) }}">
+					<img src="{{ "code-xml" |> icon("lucide") }}" inline>
+				</a>
 			</footer>
 		</div>
 	</body>
