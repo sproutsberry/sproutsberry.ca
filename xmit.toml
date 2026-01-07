@@ -1,3 +1,13 @@
 [[redirects]] # Redirect non-trailing URLs to trailing URLs
 from = "^/[^.]+[^/]$"
 to = "$0/"
+
+[[headers]] # Cache fonts
+name = "cache-control"
+value = "public, max-age=31536000"
+on = "^/style/files/"
+
+[[headers]] # Cache images
+name = "cache-control"
+value = "public, max-age=31536000"
+on = "^/img/"
