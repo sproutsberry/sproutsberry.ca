@@ -1,13 +1,13 @@
 {
   "imports": {
-    "lume/": "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/",
-    "lume/jsx-runtime": "https://cdn.jsdelivr.net/gh/oscarotero/ssx@0.1.14/jsx-runtime.ts"
+    "lume/": "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/"
   },
   "permissions": {
     "lume": {
       "read": true,
       "write": [
-        "./"
+        "./_site",
+        "./_cache"
       ],
       "import": [
         "cdn.jsdelivr.net:443",
@@ -53,9 +53,7 @@
   "compilerOptions": {
     "types": [
       "lume/types.ts"
-    ],
-    "jsx": "react-jsx",
-    "jsxImportSource": "lume"
+    ]
   },
   "unstable": [
     "temporal",
@@ -70,6 +68,5 @@
         "no-import-prefix"
       ]
     }
-  },
-  "lock": false
+  }
 }

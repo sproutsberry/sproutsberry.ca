@@ -8,6 +8,6 @@ indent_size = 4
 indent_style = space
 indent_size = 2
 
-[deno.json]
+[{deno.json,deno.lock}]
 indent_style = space
 indent_size = 2
