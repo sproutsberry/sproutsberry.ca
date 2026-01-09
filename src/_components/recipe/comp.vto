@@ -1,7 +1,3 @@
----
-layout: base.vto
-layoutDisplay: article
----
 {{ function renderFixedValue(value) }}
 	{{ if value.type === "decimal" }}
 		{{- value.value -}}
@@ -40,7 +36,7 @@ layoutDisplay: article
 				{{ if !hidden }}
 					<li>
 						<input type="checkbox">
-						<span class="{{ if optional -}} optional {{- /if }}">
+						<span class="{{ if optional }} optional {{ /if }}">
 							{{ renderItem(item, item.quantity ? item : undefined) }}
 							{{ if optional }} — optional {{ /if }}
 						</span>
@@ -52,7 +48,7 @@ layoutDisplay: article
 {{ /function }}
 
 {{ function renderRecipe(recipe) }}
-	<section class="article-section recipe recipe-callout" aria-label="recipe">
+	<section class="recipe recipe-callout" aria-label="recipe">
 		<h1 class="recipe-title">{{ recipe.metadata.title }}</h1>
 		<p class="recipe-description">{{ recipe.metadata.description }}</p>
 		<div class="recipe-metadata" role="list" aria-label="quick facts">
@@ -115,4 +111,5 @@ layoutDisplay: article
 	</section>
 {{ /function }}
 
+{{ set recipe = content |> outdent |> parseRecipe }}
 {{ renderRecipe(recipe) }}

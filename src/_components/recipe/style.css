@@ -1,13 +1,17 @@
 .recipe {
-	/* may return if recipe articles return
-	border: 2px dotted options.$primary_color;
+	border: 2px dotted var(--color-primary);
 	border-radius: 24px;
 	padding: 24px;
-	*/
 
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
+
+	ul, ol { margin: 16px 0 0 }
+	ul {
+		list-style-type: none;
+		padding: 0;
+	}
 
 	.recipe-title {
 		color: var(--color-primary);
@@ -36,11 +40,6 @@
 	}
 
 	.recipe-list {
-		ul {
-			padding-left: 20px;
-			list-style-type: none;
-		}
-
 		.optional {
 			font-style: italic;
 			opacity: 65%;

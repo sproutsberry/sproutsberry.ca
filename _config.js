@@ -9,8 +9,10 @@ import inlinePlugin from "lume/plugins/inline.ts"
 import resolveUrlsPlugin from "lume/plugins/resolve_urls.ts"
 import lightningCSSPlugin from "lume/plugins/lightningcss.ts"
 import minifyHTMLPlugin from "lume/plugins/minify_html.ts"
-import cooklangLocalPlugin from "./plugins/cooklang.js"
-import caseLocalPlugin from "./plugins/case.js"
+
+import { Recipe } from "npm:@tmlmt/cooklang-parser"
+import * as caseAnything from "jsr:@mesqueeb/case-anything"
+import outdent from "jsr:@cspotcode/outdent"
 
 const mode = Deno.env.get("MODE")
 
@@ -30,8 +32,6 @@ site.use(faviconPlugin({ input: "assets/favicon.svg" }))
 site.use(iconsPlugin())
 site.use(datePlugin())
 site.use(sassPlugin())
-site.use(caseLocalPlugin())
-site.use(cooklangLocalPlugin({ layout: "recipe.vto" }))
 site.use(esbuildPlugin())
 site.use(inlinePlugin())
 site.use(resolveUrlsPlugin())
@@ -43,6 +43,9 @@ if (mode.toLowerCase() === "prod") {
 }
 
 site.filter("urlResolve", (base, url) => new URL(url, base).href)
+site.filter("parseRecipe", content => new Recipe(content))
+Object.entries(caseAnything).forEach(([ name, toCase ]) => site.filter(name, toCase))
+site.filter("outdent", outdent.string)
 
 site.add("style/style.scss", "style.css")
 site.copy("assets")
