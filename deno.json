@@ -6,8 +6,7 @@
     "lume": {
       "read": true,
       "write": [
-        "./_site",
-        "./_cache"
+        "."
       ],
       "import": [
         "cdn.jsdelivr.net:443",
@@ -35,7 +34,7 @@
     "lume": "deno run -P=lume lume/cli.ts",
     "build": "MODE=prod deno task lume",
     "serve": "MODE=dev deno task lume -s",
-    "publish": "deno task build && cp xmit.toml _site && xmit sproutsberry.ca _site"
+    "publish": "deno task build && xmit sproutsberry.ca _site"
   },
   "compilerOptions": {
     "types": [
