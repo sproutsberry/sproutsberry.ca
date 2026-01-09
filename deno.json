@@ -21,7 +21,6 @@
         "data.jsdelivr.com:443",
         "jsr.io:443",
         "deno.land:443",
-        "esm.sh:443",
         "registry.npmjs.org:443",
 		    "fonts.googleapis.com:443",
         "fonts.gstatic.com:443"
@@ -33,22 +32,10 @@
     }
   },
   "tasks": {
-    "lume": {
-      "description": "Run Lume command",
-      "command": "deno run -P=lume lume/cli.ts"
-    },
-    "build": {
-      "description": "Build the site for production",
-      "command": "MODE=prod deno task lume"
-    },
-    "serve": {
-      "description": "Run and serve the site for development",
-      "command": "MODE=dev deno task lume -s"
-    },
-    "publish": {
-      "description": "Publish the site",
-      "command": "deno task build && cp xmit.toml _site && xmit sproutsberry.ca _site"
-    }
+    "lume": "deno run -P=lume lume/cli.ts",
+    "build": "MODE=prod deno task lume",
+    "serve": "MODE=dev deno task lume -s",
+    "publish": "deno task build && cp xmit.toml _site && xmit sproutsberry.ca _site"
   },
   "compilerOptions": {
     "types": [
@@ -56,17 +43,6 @@
     ]
   },
   "unstable": [
-    "temporal",
-    "fmt-component"
-  ],
-  "lint": {
-    "plugins": [
-      "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/lint.ts"
-    ],
-    "rules": {
-      "exclude": [
-        "no-import-prefix"
-      ]
-    }
-  }
+    "temporal"
+  ]
 }

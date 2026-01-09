@@ -45,9 +45,9 @@ if (mode.toLowerCase() === "prod") {
 site.filter("urlResolve", (base, url) => new URL(url, base).href)
 
 site.add("style/style.scss", "style.css")
-site.add("assets")
+site.copy("assets")
+site.copy("xmit.toml")
 
-// TODO: Figure out how to add these from the project itself
 site.add("projects/fur-finder/script.js")
 site.add("projects/fur-finder/style.scss")
 
