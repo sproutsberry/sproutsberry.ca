@@ -12,11 +12,11 @@
 		gap: 12px;
 
 		> a {
-			color: var(--color-content);
+			fill: var(--color-content);
 			opacity: 50%;
 
 			&:hover {
-				color: var(--color-primary);
+				fill: var(--color-primary);
 				opacity: 100%;
 			}
 
