@@ -5,6 +5,7 @@ import mofumofu from "./mofumofu"
 import mofumofu2333 from "./mofumofu-2333"
 import moonfur from "./moonfur"
 import miemiefur from "./miemiefur"
+import creativeHandicraft from "./creative-handicraft"
 
 const suppliers = [
 	canfur,
@@ -14,6 +15,7 @@ const suppliers = [
 	mofumofu2333,
 	moonfur,
 	miemiefur,
+	creativeHandicraft,
 ]
 
 const joiners = {
