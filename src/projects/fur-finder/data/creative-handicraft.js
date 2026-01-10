@@ -47,7 +47,6 @@ export default {
 				{ name: "35", hex: "#d4bdc0" },
 				{ name: "36", hex: "#28422d" },
 				{ name: "37", hex: "#eeebe2" },
-				{ name: "02", hex: "#e59caa" },
 			],
 		},
 		{
