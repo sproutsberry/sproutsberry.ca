@@ -138,12 +138,12 @@ store.subscribe(() => {
 
 	resultsElement.innerHTML = displayResults.map(({ supplier, product, delta }) => {
 		const fields = []
+		if (product.id) fields.push(product.id)
 		if (product.pile instanceof Array) {
 			fields.push(product.pile.map(value => value + "mm").join(", "))
 		} else {
 			fields.push(product.pile + "mm")
 		}
-		if (product.id) fields.push(product.id)
 		if (product.weight) fields.push(product.weight + "gsm")
 		if (product.uv) fields.push("UV")
 		if (product.pantone) fields.push(product.pantone)
