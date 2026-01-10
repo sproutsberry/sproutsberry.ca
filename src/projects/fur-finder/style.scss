@@ -278,31 +278,32 @@ $compact-width: 800px;
 		}
 	}
 
-	.finder-suppliers {
+	.finder-suppliers #suppliers {
 		display: flex;
-		flex-direction: column;
-		gap: 4px;
+		flex-direction: row;
+		flex-wrap: wrap;
 
-		.finder-suppliers-destination {
-			display: flex;
-			flex-direction: row;
-			gap: 10px;
-		}
+		> div {
+			flex-basis: calc(100%/3);
+			min-width: 250px;
 
-		#suppliers {
-			display: flex;
-			flex-direction: row;
-			flex-wrap: wrap;
-
-			> div {
-				flex-basis: calc(100%/3);
-				min-width: 250px;
-
-				&.note .name {
-					text-decoration: underline 1px dotted;
-					text-underline-offset: 3px;
-				}
+			&.note .name {
+				text-decoration: underline 1px dotted;
+				text-underline-offset: 3px;
 			}
+		}
+	}
+
+	.finder-destination {
+		display: flex;
+		flex-direction: row;
+		justify-content: end;
+		align-items: center;
+		gap: 8px;
+
+		label {
+			font-size: 16px;
+			opacity: 70%;
 		}
 	}
 
