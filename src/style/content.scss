@@ -1,4 +1,4 @@
-main.display-article {
+.article-section {
 	.metadata {
 		margin-bottom: 30px;
 		display: flex;
@@ -23,16 +23,6 @@ main.display-article {
 		}
 	}
 
-	a {
-		color: var(--color-primary);
-		font-weight: bold;
-		text-decoration: underline dotted;
-
-		&:hover {
-			text-decoration: underline;
-		}
-	}
-
 	hr {
 		margin: 32px 0;
 		max-width: 100%;
@@ -44,24 +34,34 @@ main.display-article {
 	h2 { font-size: 28px; font-weight: 600 }
 	h3 { font-size: 23px; font-weight: 500 }
 	h4 { font-size: inherit; font-weight: 400 }
-
-	fieldset {
-		border: 1px solid var(--color-content);
-	}
-
-	input[type="text"], input[type="number"], select {
-		box-sizing: border-box;
-		padding: 3px 5px;
-		vertical-align: 2px;
-		background: var(--color-background);
-		border: 1px solid var(--color-content);
-		color: var(--color-content);
-
-		&:focus-visible {
-			border: 1px solid var(--color-primary);
-			outline: 1px solid var(--color-primary);
-		}
-	}
-
-	.lucide { vertical-align: -20% }
 }
+
+a {
+	color: var(--color-primary);
+	font-weight: bold;
+	text-decoration: underline dotted;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+input[type="text"], input[type="number"], select {
+	box-sizing: border-box;
+	padding: 3px 5px;
+	vertical-align: 2px;
+	background: var(--color-background);
+	border: 1px solid var(--color-content);
+	color: var(--color-content);
+
+	&:focus-visible {
+		border: 1px solid var(--color-primary);
+		outline: 1px solid var(--color-primary);
+	}
+}
+
+fieldset {
+	border: 1px solid var(--color-content);
+}
+
+.lucide { vertical-align: -5px }
