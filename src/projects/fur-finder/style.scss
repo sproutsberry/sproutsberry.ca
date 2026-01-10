@@ -158,6 +158,7 @@ $compact-width: 800px;
 
 		input {
 			text-align: center;
+			padding: 0;
 
 			&.large { width: 80px }
 			&.medium { width: 50px }
@@ -282,9 +283,9 @@ $compact-width: 800px;
 		gap: 4px;
 
 		.finder-suppliers-destination {
-			span {
-				opacity: 80%;
-			}
+			display: flex;
+			flex-direction: row;
+			gap: 10px;
 		}
 
 		#suppliers {
