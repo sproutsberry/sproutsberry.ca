@@ -46,7 +46,7 @@ a {
 	}
 }
 
-input[type="text"], input[type="number"], select {
+input:not([type="range"]), select {
 	box-sizing: border-box;
 	padding: 3px 5px;
 	vertical-align: 2px;
