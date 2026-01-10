@@ -294,16 +294,35 @@ $compact-width: 800px;
 		}
 	}
 
-	.finder-destination {
+	.finder-extra {
 		display: flex;
 		flex-direction: row;
-		justify-content: end;
+		justify-content: space-between;
 		align-items: center;
-		gap: 8px;
+		font-size: 18px;
 
-		label {
-			font-size: 16px;
-			opacity: 70%;
+		#copy {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			gap: 8px;
+			text-decoration: none;
+
+			svg {
+				width: 20px;
+			}
+		}
+
+		.finder-extra-destination {
+			display: flex;
+			flex-direction: row;
+			justify-content: end;
+			align-items: center;
+			gap: 8px;
+
+			label {
+				opacity: 70%;
+			}
 		}
 	}
 

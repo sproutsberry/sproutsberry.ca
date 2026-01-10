@@ -1,5 +1,5 @@
 export default {
-	id: "mofumofu-2333",
+	id: "2333",
 	name: "2333@MOFUMOFU",
 	country: "CN",
 	url: "https://www.mofumofu.shop/",

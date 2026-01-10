@@ -56,6 +56,51 @@ function checkRange(value, range) {
 
 // State
 
+function getStateFromParams(params) {
+	const state = {}
+
+	for (const [ key, value ] of params) {
+		switch (key) {
+			case "color":
+				const parsed = parse("#" + value)
+				state.hsv = space[parsed.space].hsv(parsed.values)
+				break
+			case "pile":
+			case "weight":
+				const [ min, max ] = value.split(",").map(value => {
+					value = parseInt(value)
+					return Number.isNaN(value) ? null : value
+				})
+				state[key] = { min, max }
+				break
+			case "suppliers":
+				state.suppliers = {
+					...Object.fromEntries(data.map(supplier => [ supplier.id, false ])),
+					...Object.fromEntries(value.split(",").filter(id => data.find(supplier => supplier.id === id)).map(id => [ id, true ])),
+				}
+				break
+		}
+	}
+
+	return state
+}
+
+function getParamsFromState(state) {
+	const params = new URLSearchParams()
+	params.append("color", toHex(space.hsv.rgb(state.hsv)).slice(1))
+
+	if (state.pile.min !== null || state.pile.max !== null)
+		params.append("pile", [ state.pile.min, state.pile.max ].map(value => value !== null ? value : "").join(","))
+
+	if (state.weight.min !== null || state.weight.max !== null)
+		params.append("weight", [ state.weight.min, state.weight.max ].map(value => value !== null ? value : "").join(","))
+
+	if (Object.values(state.suppliers).includes(false))
+		params.append("suppliers", Object.keys(state.suppliers).filter(id => state.suppliers[id]).join(","))
+
+	return params
+}
+
 const slice = createSlice({
 	name: "options",
 	initialState: {
@@ -63,6 +108,7 @@ const slice = createSlice({
 		pile: { min: null, max: null },
 		weight: { min: null, max: null },
 		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, !supplier.disabled ])),
+		...getStateFromParams(new URLSearchParams(window.location.search)),
 	},
 	reducers: {
 		refresh() {},
@@ -260,8 +306,17 @@ registerInput(
 	{ id: "weight", action: slice.actions.setWeightRange },
 ].forEach(({ id, action }) => {
 	const element = document.getElementById(id)
+	const minElement = document.getElementById(`${id}-min`)
+	const maxElement = document.getElementById(`${id}-max`)
+	const clearElement = document.getElementById(`${id}-clear`)
+
 	store.subscribe(() => {
 		const range = store.getState()[id]
+
+		const activeElement = document.activeElement
+		if (activeElement !== minElement && range.min !== null) minElement.value = range.min
+		if (activeElement !== maxElement && range.max !== null) maxElement.value = range.max
+
 		if (range.min !== null || range.max !== null) {
 			element.classList.add("active")
 		} else {
@@ -270,7 +325,7 @@ registerInput(
 	})
 
 	registerInput(
-		document.getElementById(`${id}-min`),
+		minElement,
 		state => state[id].min ?? "",
 		value => {
 			return action({ min: value !== "" ? parseInt(value) : null })
@@ -278,14 +333,14 @@ registerInput(
 	)
 
 	registerInput(
-		document.getElementById(`${id}-max`),
+		maxElement,
 		state => state[id].max ?? "",
 		value => {
 			return action({ max: value !== "" ? parseInt(value) : null })
 		}
 	)
 
-	document.getElementById(`${id}-clear`).addEventListener("click", event => {
+	clearElement.addEventListener("click", event => {
 		event.preventDefault()
 		store.dispatch(action({ min: null, max: null }))
 	})
@@ -332,6 +387,16 @@ store.subscribe(() => {
 		const checkboxElement = document.getElementById(id)
 		checkboxElement.checked = suppliers[id]
 	}
+})
+
+// Copy
+
+const copyElement = document.getElementById("copy")
+copyElement.addEventListener("click", event => {
+	event.preventDefault()
+	const { origin, pathname } = window.location
+	const params = getParamsFromState(store.getState())
+	navigator.clipboard.writeText(origin + pathname + "?" + params.toString())
 })
 
 // Init

@@ -65,16 +65,22 @@ date: git Last Modified
 			<legend>Suppliers</legend>
 			<div id="suppliers"></div>
 		</fieldset>
-		<div class="finder-destination">
-			<label for="destination">I'm ordering from</label>
-			<select id="destination">
-				<option value=""></option>
-				<option value="canada">Canada</option>
-				<option value="unitedStates">United States</option>
-				<option value="unitedKingdom">United Kingdom</option>
-				<option value="europeanUnion">European Union</option>
-				<option value="australia">Australia</option>
-			</select>
+		<div class="finder-extra">
+			<a id="copy" href="#">
+				<img src="{{ "link" |> icon("lucide") }}" inline>
+				Copy link
+			</a>
+			<div class="finder-extra-destination">
+				<label for="destination">I'm ordering from</label>
+				<select id="destination">
+					<option value=""></option>
+					<option value="canada">Canada</option>
+					<option value="unitedStates">United States</option>
+					<option value="unitedKingdom">United Kingdom</option>
+					<option value="europeanUnion">European Union</option>
+					<option value="australia">Australia</option>
+				</select>
+			</div>
 		</div>
 		<div class="finder-notices">
 			<p>
