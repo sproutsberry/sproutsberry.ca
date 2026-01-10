@@ -4,6 +4,20 @@ import parse from "npm:color-parse"
 import data from "./data"
 
 const RESULT_COUNT = 4
+const DESTINATION_COUNTRIES = {
+	canada: [ "CA", "CN" ],
+	unitedStates: [ "US" ],
+	unitedKingdom: [ "UK", "CN" ],
+	europeanUnion: [ // https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Country_codes
+		// Members
+		"BE", "BG", "CZ", "DK", "DE", "EE", "IE", "EL", "ES", "FR", "HR", "IT", "CY", "LV", "LT", "LU", "HU", "MT", "NL", "AT", "PL", "PT", "RO", "SI", "SK", "FI", "SE",
+		// EFTA
+		"IS", "LI", "NO", "CH",
+		// As far as I'm aware, ordering from China is pretty normal
+		"CN",
+	],
+	australia: [ "AU", "NZ", "CN" ],
+}
 
 // Helpers
 
@@ -277,6 +291,21 @@ registerInput(
 	})
 })
 
+const destinationElement = document.getElementById("destination")
+destinationElement.addEventListener("change", () => {
+	const destination = destinationElement.value
+
+	let suppliers
+	if (destination) {
+		const countries = DESTINATION_COUNTRIES[destination]
+		suppliers = Object.fromEntries(data.map(supplier => [ supplier.id, countries.includes(supplier.country) ]))
+	} else {
+		suppliers = Object.fromEntries(data.map(supplier => [ supplier.id, true ]))
+	}
+
+	store.dispatch(slice.actions.setSuppliers(suppliers))
+})
+
 const suppliersElement = document.getElementById("suppliers")
 suppliersElement.innerHTML = data.map(({ id, name, country, note }) => {
 	return `
@@ -290,12 +319,20 @@ suppliersElement.innerHTML = data.map(({ id, name, country, note }) => {
 	`
 }).join("")
 for (const { id, disabled } of data) {
-	const inputElement = document.getElementById(id)
-	inputElement.checked = !disabled
-	inputElement.addEventListener("change", () => {
-		store.dispatch(slice.actions.setSuppliers({ [id]: inputElement.checked }))
+	const checkboxElement = document.getElementById(id)
+	checkboxElement.checked = !disabled
+	checkboxElement.addEventListener("change", () => {
+		destinationElement.value = ""
+		store.dispatch(slice.actions.setSuppliers({ [id]: checkboxElement.checked }))
 	})
 }
+store.subscribe(() => {
+	const { suppliers } = store.getState()
+	for (const id in suppliers) {
+		const checkboxElement = document.getElementById(id)
+		checkboxElement.checked = suppliers[id]
+	}
+})
 
 // Init
 

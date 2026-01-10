@@ -158,8 +158,6 @@ $compact-width: 800px;
 
 		input {
 			text-align: center;
-			box-sizing: border-box;
-			height: 24px;
 
 			&.large { width: 80px }
 			&.medium { width: 50px }
@@ -228,7 +226,7 @@ $compact-width: 800px;
 				font-size: 16px;
 				line-height: 1;
 				
-				opacity: 70%;
+				opacity: 60%;
 				&.active {
 					opacity: 100%;
 
@@ -278,19 +276,30 @@ $compact-width: 800px;
 		}
 	}
 
-	.finder-suppliers #suppliers {
+	.finder-suppliers {
 		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
+		flex-direction: column;
+		gap: 4px;
 
-		> div {
-			flex-basis: calc(100%/3);
-			flex-grow: 1;
-			min-width: 250px;
+		.finder-suppliers-destination {
+			span {
+				opacity: 80%;
+			}
+		}
 
-			&.note .name {
-				text-decoration: underline 1px dotted;
-				text-underline-offset: 3px;
+		#suppliers {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+
+			> div {
+				flex-basis: calc(100%/3);
+				min-width: 250px;
+
+				&.note .name {
+					text-decoration: underline 1px dotted;
+					text-underline-offset: 3px;
+				}
 			}
 		}
 	}
