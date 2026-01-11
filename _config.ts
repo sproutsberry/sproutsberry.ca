@@ -10,9 +10,9 @@ import resolveUrlsPlugin from "lume/plugins/resolve_urls.ts"
 import lightningCSSPlugin from "lume/plugins/lightningcss.ts"
 import minifyHTMLPlugin from "lume/plugins/minify_html.ts"
 
-import { Recipe } from "npm:@tmlmt/cooklang-parser"
-import * as caseAnything from "jsr:@mesqueeb/case-anything"
-import outdent from "jsr:@cspotcode/outdent"
+import { Recipe } from "cooklang-parser"
+import * as caseAnything from "case-anything"
+import outdent from "outdent"
 
 const mode = Deno.env.get("MODE")
 
@@ -35,7 +35,7 @@ site.use(sassPlugin())
 site.use(esbuildPlugin())
 site.use(inlinePlugin())
 site.use(resolveUrlsPlugin())
-if (mode.toLowerCase() === "prod") {
+if (mode && mode.toLowerCase() === "prod") {
 	site.use(lightningCSSPlugin())
 	site.use(minifyHTMLPlugin({
 		options: { minify_js: true, minify_css: true },

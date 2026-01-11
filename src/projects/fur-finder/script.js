@@ -1,7 +1,8 @@
-import { createSlice, configureStore } from "npm:@reduxjs/toolkit"
-import space from "npm:color-space"
-import parse from "npm:color-parse"
-import data from "./data"
+// deno-lint-ignore-file no-import-prefix
+import { createSlice, configureStore } from "npm:@reduxjs/toolkit@2.11.2"
+import space from "npm:color-space@2.3.2"
+import parse from "npm:color-parse@2.0.2"
+import data from "./data/index.ts"
 
 const RESULT_COUNT = 4
 const DESTINATION_COUNTRIES = {
@@ -61,24 +62,27 @@ function getStateFromParams(params) {
 
 	for (const [ key, value ] of params) {
 		switch (key) {
-			case "color":
+			case "color": {
 				const parsed = parse("#" + value)
 				state.hsv = space[parsed.space].hsv(parsed.values)
 				break
+			}
 			case "pile":
-			case "weight":
+			case "weight": {
 				const [ min, max ] = value.split(",").map(value => {
 					value = parseInt(value)
 					return Number.isNaN(value) ? null : value
 				})
 				state[key] = { min, max }
 				break
-			case "suppliers":
+			}
+			case "suppliers": {
 				state.suppliers = {
 					...Object.fromEntries(data.map(supplier => [ supplier.id, false ])),
 					...Object.fromEntries(value.split(",").filter(id => data.find(supplier => supplier.id === id)).map(id => [ id, true ])),
 				}
 				break
+			}
 		}
 	}
 

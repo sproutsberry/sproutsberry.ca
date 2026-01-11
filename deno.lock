@@ -1,9 +1,9 @@
 {
   "version": "5",
   "specifiers": {
-    "jsr:@cspotcode/outdent@*": "0.8.0",
+    "jsr:@cspotcode/outdent@0.8": "0.8.0",
     "jsr:@deno/loader@0.3.10": "0.3.10",
-    "jsr:@mesqueeb/case-anything@*": "3.1.0",
+    "jsr:@mesqueeb/case-anything@^3.1.0": "3.1.0",
     "jsr:@minify-html/deno@0.18.1": "0.18.1",
     "jsr:@std/cli@1.0.25": "1.0.25",
     "jsr:@std/cli@^1.0.25": "1.0.25",
@@ -19,7 +19,6 @@
     "jsr:@std/html@^1.0.5": "1.0.5",
     "jsr:@std/http@1.0.23": "1.0.23",
     "jsr:@std/internal@^1.0.12": "1.0.12",
-    "jsr:@std/json@^1.0.2": "1.0.2",
     "jsr:@std/jsonc@1.0.2": "1.0.2",
     "jsr:@std/media-types@1.1.0": "1.1.0",
     "jsr:@std/media-types@^1.1.0": "1.1.0",
@@ -33,7 +32,7 @@
     "jsr:@std/yaml@1.0.10": "1.0.10",
     "jsr:@std/yaml@^1.0.5": "1.0.10",
     "npm:@resvg/resvg-wasm@2.6.2": "2.6.2",
-    "npm:@tmlmt/cooklang-parser@*": "2.1.6",
+    "npm:@tmlmt/cooklang-parser@^2.1.7": "2.1.7",
     "npm:date-fns@4.1.0": "4.1.0",
     "npm:esbuild@0.27.2": "0.27.2",
     "npm:ico-endec@0.1.6": "0.1.6",
@@ -109,14 +108,8 @@
     "@std/internal@1.0.12": {
       "integrity": "972a634fd5bc34b242024402972cd5143eac68d8dffaca5eaa4dba30ce17b027"
     },
-    "@std/json@1.0.2": {
-      "integrity": "d9e5497801c15fb679f55a2c01c7794ad7a5dfda4dd1bebab5e409cb5e0d34d4"
-    },
     "@std/jsonc@1.0.2": {
-      "integrity": "909605dae3af22bd75b1cbda8d64a32cf1fd2cf6efa3f9e224aba6d22c0f44c7",
-      "dependencies": [
-        "jsr:@std/json"
-      ]
+      "integrity": "909605dae3af22bd75b1cbda8d64a32cf1fd2cf6efa3f9e224aba6d22c0f44c7"
     },
     "@std/media-types@1.1.0": {
       "integrity": "c9d093f0c05c3512932b330e3cc1fe1d627b301db33a4c2c2185c02471d6eaa4"
@@ -531,8 +524,8 @@
     "@resvg/resvg-wasm@2.6.2": {
       "integrity": "sha512-FqALmHI8D4o6lk/LRWDnhw95z5eO+eAa6ORjVg09YRR7BkcM6oPHU9uyC0gtQG5vpFLvgpeU4+zEAz2H8APHNw=="
     },
-    "@tmlmt/cooklang-parser@2.1.6": {
-      "integrity": "sha512-JJq5zk+n2RCXSU6MVRT/RjeH+Wr3NUj+dbuXf61VdlJhbBLlG2ITc4cWhrq2b1v+qSkVQSBltwCrze48j7/88Q==",
+    "@tmlmt/cooklang-parser@2.1.7": {
+      "integrity": "sha512-5kuHHv8vE4iNZvSd+iPZ1M4DsSIRKF7JlB2Yb4hqVQ1ELDC3ZZvDHCVYTSBq6isqE+yW0QggzuKD+eQaC9HNlA==",
       "dependencies": [
         "big.js"
       ]
@@ -855,7 +848,6 @@
     "https://cdn.jsdelivr.net/gh/c4spar/deno-cliffy@0.25.7/table/row.ts": "5f519ba7488d2ef76cbbf50527f10f7957bfd668ce5b9169abbc44ec88302645",
     "https://cdn.jsdelivr.net/gh/c4spar/deno-cliffy@0.25.7/table/table.ts": "ec204c9d08bb3ff1939c5ac7412a4c9ed7d00925d4fc92aff9bfe07bd269258d",
     "https://cdn.jsdelivr.net/gh/c4spar/deno-cliffy@0.25.7/table/utils.ts": "187bb7dcbcfb16199a5d906113f584740901dfca1007400cba0df7dcd341bc29",
-    "https://cdn.jsdelivr.net/gh/lumeland/bar@0.1.14/types.ts": "38f3714e1432c174009495333972f85fb306eb6313112ac8830fda9f1f47e87f",
     "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/cli.ts": "b29c474656e3cca371befdb08440123b7d07049b5b8f920a40aa90a1ac93572b",
     "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/cli/build.ts": "679533e8804250f17594c316fabce3c1fd15650210d924dd78c0140640114182",
     "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/cli/build_worker.ts": "5bc6c95bf3a041d6b483ccc27e3118309e3391449898f2c4562f0f5db821e9b1",
@@ -970,7 +962,6 @@
     "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/plugins/url.ts": "15f2e80b6fcbf86f8795a3676b8d533bab003ac016ff127e58165a6ac3bffc1a",
     "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/plugins/vento.ts": "56314afa125ebe85304f247dad6d18c6bcc7c882c77bb5ced1ca16430379e9e1",
     "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/plugins/yaml.ts": "d0ebf37c38648172c6b95c502753a3edf60278ab4f6a063f3ca00f31e0dd90cc",
-    "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/types.ts": "5f580502f366b9b25106eb72d49b30d9af7715c8a304fe6e21f382d3c2a4cc38",
     "https://cdn.jsdelivr.net/gh/ventojs/vento@2.3.0/core/environment.ts": "140076e560d4d6e3ab8ecfee28fd10909d9c0f680138129a908a61076b52f768",
     "https://cdn.jsdelivr.net/gh/ventojs/vento@2.3.0/core/errors.ts": "8606b682b465d598a394feea135dd2f84033b5ef2a61a23d116ccb782a0a547a",
     "https://cdn.jsdelivr.net/gh/ventojs/vento@2.3.0/core/js.ts": "83084240150d7e8b83e43ec8fcf78564a8ba8599c3d517976efbb11b208903b2",
@@ -1008,5 +999,12 @@
     "https://deno.land/std@0.170.0/path/posix.ts": "b859684bc4d80edfd4cad0a82371b50c716330bed51143d6dcdbe59e6278b30c",
     "https://deno.land/std@0.170.0/path/separator.ts": "fe1816cb765a8068afb3e8f13ad272351c85cbc739af56dacfc7d93d710fe0f9",
     "https://deno.land/std@0.170.0/path/win32.ts": "7cebd2bda6657371adc00061a1d23fdd87bcdf64b4843bb148b0b24c11b40f69"
+  },
+  "workspace": {
+    "dependencies": [
+      "jsr:@cspotcode/outdent@0.8",
+      "jsr:@mesqueeb/case-anything@^3.1.0",
+      "npm:@tmlmt/cooklang-parser@^2.1.7"
+    ]
   }
 }
