@@ -89,8 +89,9 @@ date: git Last Modified
 
 # Recipes
 
-- [Thee Burger Dude](https://theeburgerdude.com/) - Vegan recipes for things that would typically contain animal products
-- [Adam Ragusea](https://www.youtube.com/@aragusea) - Recipes for home cooking that don't suck to cook at home. I started cooking because of this guy!
+- ⭐ [Live Eat Learn](https://www.liveeatlearn.com/) - Unique, trendy, and well-made vegetarian and vegan recipes
+- ⭐ [Adam Ragusea](https://www.youtube.com/@aragusea) - Recipes that a middle-aged class-conscious journalist guy makes at home on a regular basis. I started cooking with these!
+- [Thee Burger Dude](https://theeburgerdude.com/) - Vegan recipes for American diner-style food that would typically be meat-focused
 
 ---
 

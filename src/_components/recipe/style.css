@@ -5,32 +5,45 @@
 
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
+	gap: 24px;
 
 	ul, ol { margin: 16px 0 0 }
 	ul {
 		list-style-type: none;
 		padding: 0;
 	}
+	hr { margin: 0 }
 
-	.recipe-title {
-		color: var(--color-primary);
-		font-size: 40px;
-		margin: 0;
-	}
-
-	.recipe-description {
-		font-size: 24px;
-		margin: 0;
-	}
-
-	.recipe-metadata {
+	.recipe-header {
 		display: flex;
-		flex-direction: row;
-		gap: 16px;
-		font-size: 20px;
-		font-weight: bold;
-		margin: 2px 0;
+		flex-direction: column;
+		gap: 12px;
+
+		.recipe-title {
+			color: var(--color-primary);
+			font-size: 40px;
+			margin: 0;
+		}
+
+		.recipe-description {
+			font-size: 24px;
+			margin: 0;
+		}
+
+		.recipe-metadata {
+			display: flex;
+			flex-direction: row;
+			gap: 16px;
+			font-size: 20px;
+			font-weight: bold;
+			margin: 2px 0;
+
+			span {
+				display: flex;
+				flex-direction: row;
+				gap: 10px;
+			}
+		}
 	}
 
 	section {
@@ -56,5 +69,7 @@
 			font-weight: normal;
 			opacity: 65%;
 		}
+
+		.lucide { width: 20px }
 	}
 }

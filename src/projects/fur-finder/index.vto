@@ -36,9 +36,9 @@ date: git Last Modified
 				</div>
 				<div class="field-set">
 					<div class="fields">
-						<input id="red" class="small" type="number" placeholder="red" min="0" max="255">
-						<input id="green" class="small" type="number" placeholder="green" min="0" max="255">
-						<input id="blue" class="small" type="number" placeholder="blue" min="0" max="255">
+						<input id="red" class="small" type="number" placeholder="r" min="0" max="255">
+						<input id="green" class="small" type="number" placeholder="g" min="0" max="255">
+						<input id="blue" class="small" type="number" placeholder="b" min="0" max="255">
 					</div>
 					<div class="divider"></div>
 					<span class="label">RGB</span>
@@ -66,10 +66,7 @@ date: git Last Modified
 			<div id="suppliers"></div>
 		</fieldset>
 		<div class="finder-extra">
-			<a id="copy" href="#">
-				<img src="{{ "link" |> icon("lucide") }}" inline>
-				Copy link
-			</a>
+			{{ comp.button({ id: "copy", text: "Copy link", icon: "link" }) }}
 			<div class="finder-extra-destination">
 				<label for="destination">I'm ordering from</label>
 				<select id="destination">

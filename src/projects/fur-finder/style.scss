@@ -301,18 +301,6 @@ $compact-width: 800px;
 		align-items: center;
 		font-size: 18px;
 
-		#copy {
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-			gap: 8px;
-			text-decoration: none;
-
-			svg {
-				width: 20px;
-			}
-		}
-
 		.finder-extra-destination {
 			display: flex;
 			flex-direction: row;
@@ -322,6 +310,11 @@ $compact-width: 800px;
 
 			label {
 				opacity: 70%;
+			}
+
+			select {
+				height: 32px; // to match button
+				padding: 0 10px;
 			}
 		}
 	}

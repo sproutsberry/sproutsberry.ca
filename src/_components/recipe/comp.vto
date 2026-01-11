@@ -49,21 +49,23 @@
 
 {{ function renderRecipe(recipe) }}
 	<section class="recipe recipe-callout" aria-label="recipe">
-		<h1 class="recipe-title">{{ recipe.metadata.title }}</h1>
-		<p class="recipe-description">{{ recipe.metadata.description }}</p>
-		<div class="recipe-metadata" role="list" aria-label="quick facts">
-			{{ if recipe.metadata.servings -}}
-				<span role="listitem">
-					<img src="{{ "hand-platter" |> icon("lucide") }}" inline>
-					{{ recipe.metadata.servings }} servings
-				</span>
-			{{- /if }}
-			{{ if recipe.metadata.time -}}
-				<span role="listitem">
-					<img src="{{ "alarm-clock" |> icon("lucide") }}" inline>
-					{{ recipe.metadata.time }}
-				</span>
-			{{- /if }}
+		<div class="recipe-header">
+			<h1 class="recipe-title">{{ recipe.metadata.title }}</h1>
+			<p class="recipe-description">{{ recipe.metadata.description }}</p>
+			<div class="recipe-metadata" role="list" aria-label="quick facts">
+				{{ if recipe.metadata.servings -}}
+					<span role="listitem">
+						<img src="{{ "hand-platter" |> icon("lucide") }}" inline>
+						{{ recipe.metadata.servings }} servings
+					</span>
+				{{- /if }}
+				{{ if recipe.metadata.time -}}
+					<span role="listitem">
+						<img src="{{ "alarm-clock" |> icon("lucide") }}" inline>
+						{{ recipe.metadata.time }}
+					</span>
+				{{- /if }}
+			</div>
 		</div>
 		{{ renderList("Ingredients", "ingredients", recipe.ingredients) }}
 		{{ renderList("Cookware", "cookware", recipe.cookware) }}
