@@ -15,6 +15,7 @@ import * as caseAnything from "case-anything"
 import outdent from "outdent"
 
 const mode = Deno.env.get("MODE")
+const minify = mode ? mode.toLowerCase() === "prod" : false
 
 const site = lume({
 	src: "./src",
@@ -32,10 +33,10 @@ site.use(faviconPlugin({ input: "assets/favicon.svg" }))
 site.use(iconsPlugin())
 site.use(datePlugin())
 site.use(sassPlugin())
-site.use(esbuildPlugin())
+site.use(esbuildPlugin({ options: { minify } }))
 site.use(inlinePlugin())
 site.use(resolveUrlsPlugin())
-if (mode && mode.toLowerCase() === "prod") {
+if (minify) {
 	site.use(lightningCSSPlugin())
 	site.use(minifyHTMLPlugin({
 		options: { minify_js: true, minify_css: true },
@@ -51,7 +52,7 @@ site.add("style/style.scss", "style.css")
 site.copy("assets")
 site.copy("xmit.toml")
 
-site.add("projects/fur-finder/script.js")
+site.add("projects/fur-finder/script.ts")
 site.add("projects/fur-finder/style.scss")
 
 export default site

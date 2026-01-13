@@ -1,4 +1,9 @@
-<a class="button" id="{{ id }}" href="{{ url ?? "#" }}">
+<a
+	class="button"
+	role="button"
+	{{ if id }} id="{{ id }}" {{ /if }}
+	{{ if url }} href="{{ url }}" {{ /if }}
+>
 	{{ if icon }} <img src="{{ icon |> icon("lucide") }}" inline> {{ /if }}
 	<span>{{ text }}</span>
 </a>

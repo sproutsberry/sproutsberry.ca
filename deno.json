@@ -51,7 +51,8 @@
   "lint": {
     "rules": {
       "exclude": [
-        "no-window"
+        "no-window",
+        "no-explicit-any"
       ]
     }
   },
