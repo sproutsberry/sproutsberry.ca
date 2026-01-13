@@ -18,47 +18,35 @@ date: git Last Modified
 		<div class="finder-fields">
 			<div id="current-color"></div>
 			<div class="finder-fields-color">
-				<div class="field-set">
-					<div class="fields">
-						<input id="hex" class="large" type="text" placeholder="hex">
+				{{ for { name, size, fields } of [
+					{ name: "Hex", size: "large", fields: [ "hex" ] },
+					{ name: "HSV", size: "small", fields: [ "hue", "saturation", "value" ] },
+					{ name: "RGB", size: "small", fields: [ "red", "green", "blue" ] },
+				] }}
+					<div class="field-set">
+						<div class="fields">
+							{{ for field of fields }}
+								<input id="{{ field }}" class="{{ size }}" type="text">
+							{{ /for }}
+						</div>
+						<div class="divider"></div>
+						<span class="label">{{ name }}</span>
 					</div>
-					<div class="divider"></div>
-					<span class="label">Hex</span>
-				</div>
-				<div class="field-set">
-					<div class="fields">
-						<input id="hue" class="small" type="number" placeholder="hue" min="0" max="360">
-						<input id="saturation" class="small" type="number" placeholder="sat" min="0" max="100">
-						<input id="value" class="small" type="number" placeholder="val" min="0" max="100">
-					</div>
-					<div class="divider"></div>
-					<span class="label">HSV</span>
-				</div>
-				<div class="field-set">
-					<div class="fields">
-						<input id="red" class="small" type="number" placeholder="r" min="0" max="255">
-						<input id="green" class="small" type="number" placeholder="g" min="0" max="255">
-						<input id="blue" class="small" type="number" placeholder="b" min="0" max="255">
-					</div>
-					<div class="divider"></div>
-					<span class="label">RGB</span>
-				</div>
+				{{ /for }}
 			</div>
 			<div class="finder-fields-filter">
-				<div id="pile" class="filter">
-					<a id="pile-clear" class="clear" href="#"><img src="{{ "x" |> icon("lucide") }}" inline></a>
-					<span class="label">Pile <span class="unit">mm</span></span>
-					<input id="pile-min" class="small" type="number" placeholder="min">
-					<span class="to">-</span>
-					<input id="pile-max" class="small" type="number" placeholder="max">
-				</div>
-				<div id="weight" class="filter">
-					<a id="weight-clear" class="clear" href="#"><img src="{{ "x" |> icon("lucide") }}" inline></a>
-					<span class="label">Weight <span class="unit">gsm</span></span>
-					<input id="weight-min" class="medium" type="number" placeholder="min">
-					<span class="to">-</span>
-					<input id="weight-max" class="medium" type="number" placeholder="max">
-				</div>
+				{{ for { id, size, name, unit } of [
+					{ id: "pile", name: "Pile", unit: "mm", size: "small" },
+					{ id: "weight", name: "Weight", unit: "gsm", size: "medium" },
+				] }}
+					<div id="{{ id }}" class="filter">
+						<a id="{{ id }}-clear" class="clear" href="#"><img src="{{ "x" |> icon("lucide") }}" inline></a>
+						<span class="label">{{ name }} <span class="unit">{{ unit }}</span></span>
+						<input id="{{ id }}-min" class="{{ size }}" type="number" placeholder="min">
+						<span class="to">-</span>
+						<input id="{{ id }}-max" class="{{ size }}" type="number" placeholder="max">
+					</div>
+				{{ /for }}
 			</div>
 		</div>
 		<fieldset class="finder-suppliers">
