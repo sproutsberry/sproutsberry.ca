@@ -1,6 +1,6 @@
 ---
 layout: base.vto
-layoutDisplay: list
+display: list
 tagIcons:
   JavaScript: code
   TypeScript: code
@@ -9,11 +9,11 @@ tagIcons:
   Prototype: wrench
 ---
 {{ async function renderItem(url, name, description, tags) }}
-	<a class="list-item" href="{{ url }}">
-		<div class="list-item-text">
+	<a class="section section-link" href="{{ url }}">
+		<div class="section-link-text">
 			<h1>{{ name }}</h1>
 			<p>{{ description |> md }}</p>
-			<div class="list-item-text-tags" role="list">
+			<div class="section-link-text-tags" role="list">
 				{{ for tag of tags }}
 					<span role="listitem">
 						{{ if tagIcons[tag] }}
@@ -28,9 +28,9 @@ tagIcons:
 {{ /function }}
 
 {{ function renderSeparator(text) }}
-	<div class="list-separator" role="separator" aria-label="{{ text }}">
+	<div class="separator" role="separator" aria-label="{{ text }}">
 		<h1>{{ text }}</h1>
-		<div class="section-separator-line"></div>
+		<div class="separator-line"></div>
 	</div>
 {{ /function }}
 
