@@ -199,6 +199,7 @@ header {
 		top: calc(50% - 100px / 2);
 		width: auto;
 		height: 100px;
+		z-index: 1;
 
 		@media screen and (max-width: $width) { right: 30px }
 		@media screen and (max-width: 600px) { display: none }
