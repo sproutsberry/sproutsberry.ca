@@ -3,131 +3,239 @@ export default {
 	name: "MOFUMOFU",
 	country: "CN",
 	url: "https://www.mofumofu.shop/",
-	data: {
-		name: "Milkshake",
-		pile: 40, // estimate
-		url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric",
-		children: [
-			// Card 1
-			{ name: "Baby Pink 婴儿粉", hex: "#e4d9d3", url: "?variant=46171155890493" },
-			{ name: "Light Pink 浅粉", hex: "#e3bbbc", url: "?variant=46171155792189" },
-			{ name: "Orchid Pink 中粉", hex: "#f0b7ca", url: "?variant=46171155923261" },
-			{ name: "Hot Pink 深粉", hex: "#f6a9cd", url: "?variant=46171155857725" },
-			{ name: "Champagne Pink 虾粉", hex: "#e8ccc0", url: "?variant=46171156349245" },
-			{ name: "Cherry Pink 樱粉", hex: "#f7a9b7", url: "?variant=46171155824957" },
-			{ name: "Solid Pink 脏粉", hex: "#f8adb1", url: "?variant=49926857457981" },
-			// MISSING: Dirty Pink #b47a6f
-			{ name: "Light Honey Yellow 浅蜂蜜", hex: "#efeccb", url: "?variant=46171155988797" },
-			{ name: "Honey Yellow 蜂蜜", hex: "#f5dd95", url: "?variant=46171154645309" },
-			{ name: "Butter Yellow 黄油", hex: "#f1bf46", url: "?variant=46171156021565" },
-			{ name: "Orange Yellow 橘黄", hex: "#ed9406", url: "?variant=46171156087101" },
-			{ name: "Grapefruit Red 西柚", hex: "#fb846c", url: "?variant=46171156054333" },
-			{ name: "Fire Red 鲜红", hex: "#e9001d", url: "?variant=49313000980797" },
-			// MISSING: Tangerine Red #ec4e1e
-			// MISSING: Ganoderma Red #a14433
-			// Card 2
-			{ name: "Lychee Red 亚红", hex: "#ef8a80", url: "?variant=46171153793341" },
-			{ name: "Red 红色", hex: "#e74a3b", url: "?variant=46171153826109" },
-			{ name: "Bright Red 大红", hex: "#dc354f", url: "?variant=49313000849725" },
-			{ name: "Jujube Red 枣红", hex: "#a60c2e", url: "?variant=46171153858877" },
-			{ name: "Pale Yellow 浅黄", hex: "#e3d785", url: "?variant=46171155398973" },
-			{ name: "Chick Yellow 小鸡黄", hex: "#eee15e", url: "?variant=46171155431741" },
-			{ name: "Mango Yellow 芒果黄", hex: "#f5af02", url: "?variant=46171154514237" },
-			{ name: "Tiger Yellow 虎黄", hex: "#e5a52a", url: "?variant=46171154579773" },
-			// DUPLICATE: Honey Yellow
-			{ name: "Milk Orange 奶桔", hex: "#f7b159", url: "?variant=46171154022717" },
-			{ name: "Orange 橙色", hex: "#fb8e0f", url: "?variant=46171154088253" },
-			{ name: "Tangerine 橘色", hex: "#f56618", url: "?variant=46171154153789" },
-			{ name: "Warm Orange 暖橙", hex: "#eebf91", url: "?variant=46171154219325" },
-			{ name: "Purple 紫色", hex: "#b65ea8", url: "?variant=46171153957181" },
-			{ name: "Orange Red 橙红", hex: "#e83809", url: "?variant=49926857490749" },
-			// Card 3
-			{ name: "Water Blue 水兰", hex: "#b4dbe2", url: "?variant=46171154874685" },
-			{ name: "Light Sky Blue 浅天蓝", hex: "#bedde2", url: "?variant=49313000489277" },
-			{ name: "Medium Sky Blue 中天蓝", hex: "#b3d8e8", url: "?variant=49313000522045" },
-			{ name: "Sky Blue 天蓝", hex: "#a3c8e2", url: "?variant=46171154907453" },
-			{ name: "Celeste Blue 海蓝", hex: "#82cad9", url: "?variant=46171155333437" },
-			{ name: "Azure Blue 赤狐蓝", hex: "#57a5cb", url: "?variant=46171154940221" },
-			// MISSING: Sapphire Blue #58bfea
-			{ name: "Cobalt Blue 钴蓝", hex: "#2d90d3", url: "?variant=46171154972989" },
-			{ name: "Limpid Blue 湛蓝", hex: "#6eb4fa", url: "?variant=49313000554813" },
-			{ name: "Starry Blue 星空蓝", hex: "#0a57cb", url: "?variant=46171155366205" },
-			{ name: "Dark Blue 藏青", hex: "#0e1e40", url: "?variant=46171155300669" },
-			// MISSING: Deep Blue #07192f
-			// MISSING: Light Blue Grey #d4e5ef
-			// MISSING: Peacock Blue #11d3f9
-			// MISSING: Dark Grey Purple #2b293f
-			// Card 4
-			{ name: "Light Purple 淡紫", hex: "#c2c3e2", url: "?variant=46171156119869" },
-			{ name: "Taro Purple 芋泥紫", hex: "#d5bbde", url: "?variant=49313001013565" },
-			{ name: "Lavender 薰衣草", hex: "#998bc9", url: "?variant=46171156152637" },
-			{ name: "Periwinkle 浅蓝紫", hex: "#bfc0f6", url: "?variant=46171156414781" },
-			{ name: "Cornflower Blue 蓝紫", hex: "#7278d6", url: "?variant=46171156382013" },
-			{ name: "Pearly Purple 紫水仙", hex: "#a962a4", url: "?variant=46171156218173" },
-			{ name: "Grape Purple 葡萄紫", hex: "#511a77", url: "?variant=46171156283709" },
-			{ name: "Violet 紫罗兰", hex: "#441944", url: "?variant=46171156316477" },
-			{ name: "Deep Purple 深紫", hex: "#491e3a", url: "?variant=49313001144637" },
-			{ name: "Light Grey Purple 浅灰紫", hex: "#8b6c7e", url: "?variant=49313001111869" },
-			{ name: "Grey Purple 深灰紫", hex: "#473c64", url: "?variant=49313001079101" },
-			// Card 5
-			{ name: "Light Green 浅绿", hex: "#c3e376", url: "?variant=46171155530045" },
-			{ name: "Bud Green 芽青", hex: "#add75b", url: "?variant=46171155562813" },
-			{ name: "Wine Green 酒绿", hex: "#87e354", url: "?variant=46171155595581" },
-			{ name: "Pine Green 松青", hex: "#1ba460", url: "?variant=49313001210173" },
-			{ name: "Autumn Green 秋香绿", hex: "#c2ce22", url: "?variant=46171154350397" },
-			{ name: "Mustard Green 芥绿", hex: "#96932a", url: "?variant=49313001275709" },
-			{ name: "Moss Green 苔青", hex: "#6c7019", url: "?variant=49313001242941" },
-			{ name: "Forest Green 森绿", hex: "#275530", url: "?variant=49313001177405" },
-			{ name: "Lake Blue 湖蓝", hex: "#76e5f8", url: "?variant=46171155661117" },
-			{ name: "Light Blue 浅蓝", hex: "#8ad4f9", url: "?variant=46171155693885" },
-			{ name: "Shipyard Blue 船坞蓝", hex: "#60a1fd", url: "?variant=46171155726653" },
-			{ name: "Dark Lake Blue 深湖蓝", hex: "#009df1", url: "?variant=46171155759421" },
-			{ name: "Blue Grey 蓝灰", hex: "#637fa4", url: "?variant=49313000882493" },
-			// MISSING: Pure Sky Blue #5db9fc
-			{ name: "Deep Space Blue 深空蓝", hex: "#153a7e", url: "?variant=49313000915261" },
-			{ name: "Navy Blue 深蓝", hex: "#1f2845", url: "?variant=49313001046333" },
-			// Card 6
-			{ name: "Snow White 漂白", hex: "#e7e8ed", url: "?variant=46171155267901" },
-			{ name: "Ivory White 本白", hex: "#ecede8", url: "?variant=46170499023165" },
-			{ name: "Light Steel Grey 浅铁灰", hex: "#c9c2ba", url: "?variant=49313000718653" },
-			{ name: "Steel Grey 铁灰", hex: "#bcb6a8", url: "?variant=49313000685885" },
-			{ name: "Silver Grey 银灰", hex: "#e0e0e2", url: "?variant=46171155071293" },
-			{ name: "White Grey 白灰", hex: "#ebeae5", url: "?variant=46171155104061" },
-			{ name: "Light Grey 浅灰", hex: "#cfcfc5", url: "?variant=46171155136829" },
-			{ name: "Medium Grey 中灰", hex: "#b3b3a9", url: "?variant=46171155169597" },
-			{ name: "Dark Grey 深灰", hex: "#7a7975", url: "?variant=49313000456509" },
-			{ name: "Charcoal Grey 炭灰", hex: "#878380", url: "?variant=46171155202365" },
-			{ name: "Charcoal Black 炭黑", hex: "#231d1d", url: "?variant=46171155235133" },
-			{ name: "Black 黑色", hex: "#0b0b0b", url: "?variant=46170510033213" },
-			// MISSING: New Light Grey #dad9d5
-			// Card 7
-			{ name: "Mint Green 湖绿", hex: "#c3f0e9", url: "?variant=46171154710845" },
-			{ name: "Aruba 海绿", hex: "#93edf5", url: "?variant=46171154776381" },
-			{ name: "Turquoise 松石绿", hex: "#52d6e3", url: "?variant=46171154809149" },
-			{ name: "Teal Green 水鸭绿", hex: "#0c6175", url: "?variant=46171154841917" },
-			{ name: "Light Grass Green 浅草绿", hex: "#b5f897", url: "?variant=49313000816957" },
-			{ name: "Grass Green 草绿", hex: "#77bd41", url: "?variant=49313000390973" },
-			{ name: "Dark Green 深绿", hex: "#77bd41", url: "?variant=49313000423741" },
-			// MISSING: Peacock Green #09b5d9
-			{ name: "Beige Yellow 米黄", hex: "#f0f0d6", url: "?variant=49313000653117" },
-			{ name: "Khaki 卡其", hex: "#e6be80", url: "?variant=46171155464509" },
-			{ name: "Camel 驼色", hex: "#cba578", url: "?variant=49313000587581" },
-			{ name: "Coffee 咖啡", hex: "#3a2522", url: "?variant=49313000620349" },
-			{ name: "Autumn Brown 秋风褐", hex: "#fa620e", url: "?variant=46171154350397" },
-			{ name: "Tan 黄褐", hex: "#c95c1b", url: "?variant=49313000784189" },
-			{ name: "Brown 棕色", hex: "#8d470c", url: "?variant=46171154415933" },
-			{ name: "Reddish Brown 红棕", hex: "#612f14", url: "?variant=49313000751421" },
-			// Card 8
-			// DUPLICATE: Ivory White
-			// DUPLICATE: Snow White
-			{ name: "Apricot White 杏白", hex: "#cbbca5", url: "?variant=49313000948029" },
-			// DUPLICATE: Black
-			{ name: "Cold Light Grey 冷浅灰", hex: "#afb0aa", url: "?variant=49926857523517" },
-			{ name: "Cold Medium Grey 冷中灰", hex: "#818286", url: "?variant=49926857556285" },
-			{ name: "Cold Dark Grey 冷深灰", hex: "#5d5b5c", url: "?variant=49926857589053" },
-			{ name: "Cold Charcoal Grey 冷炭灰", hex: "#2a2b2d", url: "?variant=49607501578557" },
-			// MISSING: Light Taupe
-			{ name: "Buck Grey 鹿灰", hex: "#a08f75", url: "?variant=46171155497277" },
-		],
-	},
+	data: [
+		{
+			name: "Milkshake",
+			pile: 40, // estimate
+			url: "https://www.mofumofu.shop/products/milk-shake-long-fur-fabric",
+			children: [
+				// Card 1
+				{ name: "Baby Pink", hex: "#e4d9d3", url: "?variant=46171155890493" },
+				{ name: "Light Pink", hex: "#e3bbbc", url: "?variant=46171155792189" },
+				{ name: "Orchid Pink", hex: "#f0b7ca", url: "?variant=46171155923261" },
+				{ name: "Hot Pink", hex: "#f6a9cd", url: "?variant=46171155857725" },
+				{ name: "Champagne Pink", hex: "#e8ccc0", url: "?variant=46171156349245" },
+				{ name: "Cherry Pink", hex: "#f7a9b7", url: "?variant=46171155824957" },
+				{ name: "Solid Pink", hex: "#f8adb1", url: "?variant=49926857457981" },
+				// MISSING: Dirty Pink #b47a6f
+				{ name: "Light Honey Yellow", hex: "#efeccb", url: "?variant=46171155988797" },
+				{ name: "Honey Yellow", hex: "#f5dd95", url: "?variant=46171154645309" },
+				{ name: "Butter Yellow", hex: "#f1bf46", url: "?variant=46171156021565" },
+				{ name: "Orange Yellow", hex: "#ed9406", url: "?variant=46171156087101" },
+				{ name: "Grapefruit Red", hex: "#fb846c", url: "?variant=46171156054333" },
+				{ name: "Fire Red", hex: "#e9001d", url: "?variant=49313000980797" },
+				// MISSING: Tangerine Red #ec4e1e
+				// MISSING: Ganoderma Red #a14433
+				// Card 2
+				{ name: "Lychee Red", hex: "#ef8a80", url: "?variant=46171153793341" },
+				{ name: "Red", hex: "#e74a3b", url: "?variant=46171153826109" },
+				{ name: "Bright Red", hex: "#dc354f", url: "?variant=49313000849725" },
+				{ name: "Jujube Red", hex: "#a60c2e", url: "?variant=46171153858877" },
+				{ name: "Pale Yellow", hex: "#e3d785", url: "?variant=46171155398973" },
+				{ name: "Chick Yellow", hex: "#eee15e", url: "?variant=46171155431741" },
+				{ name: "Mango Yellow", hex: "#f5af02", url: "?variant=46171154514237" },
+				{ name: "Tiger Yellow", hex: "#e5a52a", url: "?variant=46171154579773" },
+				// DUPLICATE: Honey Yellow
+				{ name: "Milk Orange", hex: "#f7b159", url: "?variant=46171154022717" },
+				{ name: "Orange", hex: "#fb8e0f", url: "?variant=46171154088253" },
+				{ name: "Tangerine", hex: "#f56618", url: "?variant=46171154153789" },
+				{ name: "Warm Orange", hex: "#eebf91", url: "?variant=46171154219325" },
+				{ name: "Purple", hex: "#b65ea8", url: "?variant=46171153957181" },
+				{ name: "Orange Red", hex: "#e83809", url: "?variant=49926857490749" },
+				// Card 3
+				{ name: "Water Blue", hex: "#b4dbe2", url: "?variant=46171154874685" },
+				{ name: "Light Sky Blue", hex: "#bedde2", url: "?variant=49313000489277" },
+				{ name: "Medium Sky Blue", hex: "#b3d8e8", url: "?variant=49313000522045" },
+				{ name: "Sky Blue", hex: "#a3c8e2", url: "?variant=46171154907453" },
+				{ name: "Celeste Blue", hex: "#82cad9", url: "?variant=46171155333437" },
+				{ name: "Azure Blue", hex: "#57a5cb", url: "?variant=46171154940221" },
+				// MISSING: Sapphire Blue #58bfea
+				{ name: "Cobalt Blue", hex: "#2d90d3", url: "?variant=46171154972989" },
+				{ name: "Limpid Blue", hex: "#6eb4fa", url: "?variant=49313000554813" },
+				{ name: "Starry Blue", hex: "#0a57cb", url: "?variant=46171155366205" },
+				{ name: "Dark Blue", hex: "#0e1e40", url: "?variant=46171155300669" },
+				// MISSING: Deep Blue #07192f
+				// MISSING: Light Blue Grey #d4e5ef
+				// MISSING: Peacock Blue #11d3f9
+				// MISSING: Dark Grey Purple #2b293f
+				// Card 4
+				{ name: "Light Purple", hex: "#c2c3e2", url: "?variant=46171156119869" },
+				{ name: "Taro Purple", hex: "#d5bbde", url: "?variant=49313001013565" },
+				{ name: "Lavender", hex: "#998bc9", url: "?variant=46171156152637" },
+				{ name: "Periwinkle", hex: "#bfc0f6", url: "?variant=46171156414781" },
+				{ name: "Cornflower Blue", hex: "#7278d6", url: "?variant=46171156382013" },
+				{ name: "Pearly Purple", hex: "#a962a4", url: "?variant=46171156218173" },
+				{ name: "Grape Purple", hex: "#511a77", url: "?variant=46171156283709" },
+				{ name: "Violet", hex: "#441944", url: "?variant=46171156316477" },
+				{ name: "Deep Purple", hex: "#491e3a", url: "?variant=49313001144637" },
+				{ name: "Light Grey Purple", hex: "#8b6c7e", url: "?variant=49313001111869" },
+				{ name: "Grey Purple", hex: "#473c64", url: "?variant=49313001079101" },
+				// Card 5
+				{ name: "Light Green", hex: "#c3e376", url: "?variant=46171155530045" },
+				{ name: "Bud Green", hex: "#add75b", url: "?variant=46171155562813" },
+				{ name: "Wine Green", hex: "#87e354", url: "?variant=46171155595581" },
+				{ name: "Pine Green", hex: "#1ba460", url: "?variant=49313001210173" },
+				{ name: "Autumn Green", hex: "#c2ce22", url: "?variant=46171154350397" },
+				{ name: "Mustard Green", hex: "#96932a", url: "?variant=49313001275709" },
+				{ name: "Moss Green", hex: "#6c7019", url: "?variant=49313001242941" },
+				{ name: "Forest Green", hex: "#275530", url: "?variant=49313001177405" },
+				{ name: "Lake Blue", hex: "#76e5f8", url: "?variant=46171155661117" },
+				{ name: "Light Blue", hex: "#8ad4f9", url: "?variant=46171155693885" },
+				{ name: "Shipyard Blue", hex: "#60a1fd", url: "?variant=46171155726653" },
+				{ name: "Dark Lake Blue", hex: "#009df1", url: "?variant=46171155759421" },
+				{ name: "Blue Grey", hex: "#637fa4", url: "?variant=49313000882493" },
+				// MISSING: Pure Sky Blue #5db9fc
+				{ name: "Deep Space Blue", hex: "#153a7e", url: "?variant=49313000915261" },
+				{ name: "Navy Blue", hex: "#1f2845", url: "?variant=49313001046333" },
+				// Card 6
+				{ name: "Snow White", hex: "#e7e8ed", url: "?variant=46171155267901" },
+				{ name: "Ivory White", hex: "#ecede8", url: "?variant=46170499023165" },
+				{ name: "Light Steel Grey", hex: "#c9c2ba", url: "?variant=49313000718653" },
+				{ name: "Steel Grey", hex: "#bcb6a8", url: "?variant=49313000685885" },
+				{ name: "Silver Grey", hex: "#e0e0e2", url: "?variant=46171155071293" },
+				{ name: "White Grey", hex: "#ebeae5", url: "?variant=46171155104061" },
+				{ name: "Light Grey", hex: "#cfcfc5", url: "?variant=46171155136829" },
+				{ name: "Medium Grey", hex: "#b3b3a9", url: "?variant=46171155169597" },
+				{ name: "Dark Grey", hex: "#7a7975", url: "?variant=49313000456509" },
+				{ name: "Charcoal Grey", hex: "#878380", url: "?variant=46171155202365" },
+				{ name: "Charcoal Black", hex: "#231d1d", url: "?variant=46171155235133" },
+				{ name: "Black", hex: "#0b0b0b", url: "?variant=46170510033213" },
+				// MISSING: New Light Grey #dad9d5
+				// Card 7
+				{ name: "Mint Green", hex: "#c3f0e9", url: "?variant=46171154710845" },
+				{ name: "Aruba", hex: "#93edf5", url: "?variant=46171154776381" },
+				{ name: "Turquoise", hex: "#52d6e3", url: "?variant=46171154809149" },
+				{ name: "Teal Green", hex: "#0c6175", url: "?variant=46171154841917" },
+				{ name: "Light Grass Green", hex: "#b5f897", url: "?variant=49313000816957" },
+				{ name: "Grass Green", hex: "#77bd41", url: "?variant=49313000390973" },
+				{ name: "Dark Green", hex: "#77bd41", url: "?variant=49313000423741" },
+				// MISSING: Peacock Green #09b5d9
+				{ name: "Beige Yellow", hex: "#f0f0d6", url: "?variant=49313000653117" },
+				{ name: "Khaki", hex: "#e6be80", url: "?variant=46171155464509" },
+				{ name: "Camel", hex: "#cba578", url: "?variant=49313000587581" },
+				{ name: "Coffee", hex: "#3a2522", url: "?variant=49313000620349" },
+				{ name: "Autumn Brown", hex: "#fa620e", url: "?variant=46171154350397" },
+				{ name: "Tan", hex: "#c95c1b", url: "?variant=49313000784189" },
+				{ name: "Brown", hex: "#8d470c", url: "?variant=46171154415933" },
+				{ name: "Reddish Brown", hex: "#612f14", url: "?variant=49313000751421" },
+				// Card 8
+				// DUPLICATE: Ivory White
+				// DUPLICATE: Snow White
+				{ name: "Apricot White", hex: "#cbbca5", url: "?variant=49313000948029" },
+				// DUPLICATE: Black
+				{ name: "Cold Light Grey", hex: "#afb0aa", url: "?variant=49926857523517" },
+				{ name: "Cold Medium Grey", hex: "#818286", url: "?variant=49926857556285" },
+				{ name: "Cold Dark Grey", hex: "#5d5b5c", url: "?variant=49926857589053" },
+				{ name: "Cold Charcoal Grey", hex: "#2a2b2d", url: "?variant=49607501578557" },
+				// MISSING: Light Taupe
+				{ name: "Buck Grey", hex: "#a08f75", url: "?variant=46171155497277" },
+			],
+		},
+		{
+			name: "2333",
+			pile: 35,
+			weight: 1000,
+			stretch: true,
+			url: "https://www.mofumofu.shop/products/2333-stretch-fur-fabric",
+			children: [
+				// https://archive.is/HYR68
+				
+				// Card 1
+				{ name: "Bright White", hex: "#f5ede2", url: "?variant=48902620315965" },
+				{ name: "Off White", hex: "#f6e9d9", pantone: "663 C", url: "?variant=46147377037629" },
+				{ name: "Moon White", hex: "#d8d6bf", pantone: "642 C", url: "?variant=46147376283965" },
+				{ name: "Silver Grey", hex: "#e2cec7", pantone: "434 C", url: "?variant=46147377004861" },
+				{ name: "Light Grey", hex: "#e8cfc8", pantone: "2358 C", url: "?variant=46147376972093" },
+				{ name: "Ice Pink", hex: "#f5bfb5", pantone: "3568 C", url: "?variant=46147376775485" },
+				{ name: "Carbon Grey", hex: "#4b4243", url: "?variant=46147376906557" },
+				{ name: "Silver Mice Grey", hex: "#b0aa9e", pantone: "423 C", url: "?variant=46147376939325" },
+				{ name: "Red", hex: "#de1e13", pantone: "192 C", url: "?variant=46147375464765" },
+				{ name: "Black", hex: "#0c0c0c", pantone: "6 C", url: "?variant=46147376841021" },
+				{ name: "Carbon Black", hex: "#47443d", pantone: "4287 C", url: "?variant=46147376873789" },
+				{ name: "Jujube Red", hex: "#d64238", pantone: "221 C", url: "?variant=46147375399229" },
+				
+				// Card 2
+				{ name: "Peach Purée", hex: "#fac3af", url: "?variant=48224444612925" },
+				{ name: "Sakura Pink", hex: "#f8baaf", pantone: "698 C", url: "?variant=46147376742717" },
+				{ name: "Mi Yellow", hex: "#eecea5", pantone: "6197 C", url: "?variant=46147375956285" },
+				{ name: "Goose Yellow", hex: "#eeeca6aec266", pantone: "461 C", url: "?variant=46147375923517" },
+				{ name: "Grapefruit Red", hex: "#f75347", pantone: "2029 C", url: "?variant=46147375530301" },
+				{ name: "Apricot Red", hex: "#ed5e3e", pantone: "7416 C", url: "?variant=46147375563069" },
+				{ name: "Creamy Orange", hex: "#edab54", pantone: "459 C", url: "?variant=46147375759677" },
+				{ name: "3A Yellow", hex: "#f9c357", pantone: "1365 C", url: "?variant=46147375694141" },
+				{ name: "Carmine Red", hex: "#f35b56", pantone: "1785 C", url: "?variant=46147375497533" },
+				{ name: "Deep Pink", hex: "#f15e64", pantone: "1775 C", url: "?variant=46147376808253" },
+				{ name: "Warm Orange", hex: "#f8aa7a", pantone: "1555 C", url: "?variant=46147375661373" },
+				{ name: "Cheese Yellow", hex: "#f2aa58", pantone: "7507 C", url: "?variant=46147375857981" },
+				{ name: "Red Wine", hex: "#b2445f", url: "?variant=49690423001405" },
+				{ name: "Eggplant Red", hex: "#992031", pantone: "1807 C", url: "?variant=46147375431997" },
+				{ name: "Orange Red", hex: "#f53713", pantone: "166 C", url: "?variant=46147375595837" },
+				{ name: "Tangerine Yellow", hex: "#fd6b18", pantone: "151 C", url: "?variant=46147375628605" },
+
+				// Card 3
+				{ name: "Chicken Yellow", hex: "#f0c65f", pantone: "602 C", url: "?variant=46147375890749" },
+				{ name: "Milk Tea", hex: "#dd9f6a", pantone: "2311 C", url: "?variant=46147375792445" },
+				{ name: "Lake Green", hex: "#b4d4b9", pantone: "2975 C", url: "?variant=46147376087357" },
+				{ name: "Green Feather Green", hex: "#c0d967", pantone: "2282 C", url: "?variant=46147375989053" },
+				{ name: "Khaki", hex: "#e6af6e", pantone: "4685 C", url: "?variant=46147375825213" },
+				{ name: "Yellow Brown", hex: "#bc6020", pantone: "2319 C", url: "?variant=46147375300925" },
+				{ name: "Bean Green", hex: "#a4d38b", pantone: "2246 C", url: "?variant=46147376054589" },
+				{ name: "Fluorescent Green", hex: "#ddde55", pantone: "2297 C", url: "?variant=46147376021821" },
+				{ name: "Camel", hex: "#dd9952", pantone: "729 C", url: "?variant=46147374088509" },
+				{ name: "Reddish Brown", hex: "#a93f1c", pantone: "175 C", url: "?variant=46147375366461" },
+				{ name: "Dark Lake Green", hex: "#54c9a7", pantone: "3252 C", url: "?variant=46147376120125" },
+				{ name: "Grass Green", hex: "#c3d256", pantone: "7490 C", url: "?variant=46147376152893" },
+				{ name: "Medium Yellow", hex: "#eca44e", pantone: "1235 C", url: "?variant=46147375726909" },
+				{ name: "Otter Brown", hex: "#925d3b", pantone: "476 C", url: "?variant=46147375333693" },
+				{ name: "Dark Cyan", hex: "#3ba9a1", pantone: "2235 C", url: "?variant=46147376218429" },
+				{ name: "Mori Green", hex: "#306b54", pantone: "3302 C", url: "?variant=46147376185661" },
+
+				// Card 4
+				{ name: "Canal Blue", hex: "#b2e0ed", pantone: "291 C", url: "?variant=48224444547389" },
+				{ name: "Aquamarine", hex: "#a7bdcb", pantone: "2707 C", url: "?variant=46147376316733" },
+				{ name: "Water Blue", hex: "#82cadd", pantone: "636 C", url: "?variant=48224444580157" },
+				{ name: "Lavender", hex: "#c7b1e4", pantone: "2099 C", url: "?variant=46147376709949" },
+				{ name: "Sky Blue", hex: "#a3bedc", pantone: "660 C", url: "?variant=46147376513341" },
+				{ name: "Sea Blue", hex: "#7698c7", pantone: "2718 C", url: "?variant=46147376447805" },
+				{ name: "Blue Grey", hex: "#9aa5b7", pantone: "2373 C", url: "?variant=46147376382269" },
+				{ name: "Very Peri", hex: "#8877cb", pantone: "17-3938 TCX", url: "?variant=46685895295293" },
+				{ name: "Lake Blue", hex: "#89c3d0", pantone: "306 C", url: "?variant=46147376251197" },
+				{ name: "Cobalt Blue", hex: "#46a1d9", pantone: "7691 C", url: "?variant=46147376546109" },
+				{ name: "Starry Sky Blue", hex: "#549ce4", pantone: "2728 C", url: "?variant=46147376480573" },
+				{ name: "Deep Lilac", hex: "#9877aa", pantone: "2076 C", url: "?variant=46147376677181" },
+				{ name: "Phthalo Blue", hex: "#496071", pantone: "540 C", url: "?variant=46147376578877" },
+				{ name: "Navy Blue", hex: "#374e6d", pantone: "654 C", url: "?variant=46147376611645" },
+				{ name: "Dark Grey Blue", hex: "#89919b", pantone: "4129 C", url: "?variant=46147376415037" },
+				{ name: "Deep Purple", hex: "#7e5071", pantone: "2627 C", url: "?variant=46147376644413" },
+
+				// Uncategorized
+				{ name: "Bright Pink", hex: "#d54c6e", url: "?variant=51089937924413" },
+				{ name: "Baby Pink", hex: "#e2c8b0", url: "?variant=51089937432893" },
+				{ name: "Bright Orange", hex: "#f4744f", url: "?variant=51089937662269" },
+				{ name: "Neon Orange", hex: "#ee781f", url: "?variant=51089937596733" },
+				{ name: "Bright Yellow", hex: "#e2d31d", url: "?variant=51089937957181" },
+				{ name: "Zombie Green", hex: "#8d977c", url: "?variant=49236090552637" },
+				{ name: "Taro Purple", hex: "#afa1c1", url: "?variant=51089937531197" },
+				{ name: "Bright Purple", hex: "#854779", url: "?variant=51089937563965" },
+				{ name: "Spring Bud", hex: "#c4db62", url: "?variant=51089937629501" },
+				{ name: "Medium Grey", hex: "#696b62", url: "?variant=51089937695037" },
+				{ name: "Taupe", hex: "#62564e", url: "?variant=51089937727805" },
+				{ name: "Blue Raspberry", hex: "#8ac5d2", url: "?variant=51089937760573" },
+				{ name: "Chinese Yellow", hex: "#e6d73f", url: "?variant=51089937793341" },
+				{ name: "Chestnut Brown", hex: "#6b665a", url: "?variant=51089937826109" },
+				{ name: "Apple Green ", hex: "#b4ce54", url: "?variant=51089937858877" },
+				{ name: "Night Blue", hex: "#313b4d", url: "?variant=51089937891645" },
+				{ name: "Wine Green", hex: "#80a94b", url: "?variant=51089937989949" },
+				{ name: "Bright Green", hex: "#60b149", url: "?variant=51089938022717" },
+				{ name: "Light Mori Green", hex: "#36534e", url: "?variant=51089938055485" },
+				{ name: "Ink Blue", hex: "#394e62", url: "?variant=51089938088253" },
+				{ name: "Neon Yellow", hex: "#f98528", url: "?variant=51089938121021" },
+				{ name: "Grape Purple", hex: "#402660", url: "?variant=51089938153789" },
+				// Plum Red is the exact same picture as Bright Pink 
+				//{ name: "Plum Red", hex: "#d54c6e", url: "?variant=51089937498429" },
+				// Deer Grey has no picture
+				//{ name: "Deer Grey", hex: "#000000", url: "?variant=51089937465661" },
+			],
+		}
+	],
 }

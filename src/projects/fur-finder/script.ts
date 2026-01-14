@@ -263,6 +263,7 @@ store.subscribe(() => {
 		}
 		if (product.weight) fields.push(product.weight + "gsm")
 		if (product.uv) fields.push("UV")
+		if (product.stretch) fields.push("Stretch")
 		if (product.pantone) fields.push(product.pantone)
 
 		return `

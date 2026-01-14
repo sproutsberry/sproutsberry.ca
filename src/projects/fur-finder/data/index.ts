@@ -2,7 +2,6 @@ import canfur from "./canfur.ts"
 import howl from "./howl.ts"
 import fursuitSupplies from "./fursuit-supplies.ts"
 import mofumofu from "./mofumofu.ts"
-import mofumofu2333 from "./mofumofu-2333.ts"
 import moonfur from "./moonfur.ts"
 import miemiefur from "./miemiefur.ts"
 
@@ -14,6 +13,7 @@ export type Product = {
 	id?: string,
 	weight?: number,
 	uv?: boolean,
+	stretch?: boolean,
 	pantone?: string,
 }
 
@@ -65,7 +65,6 @@ const suppliers: Supplier[] = [
 	howl,
 	fursuitSupplies,
 	mofumofu,
-	mofumofu2333,
 	moonfur,
 	miemiefur,
 ]
