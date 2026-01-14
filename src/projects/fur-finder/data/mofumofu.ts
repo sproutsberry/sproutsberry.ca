@@ -135,7 +135,6 @@ export default {
 			name: "2333",
 			pile: 35,
 			weight: 1000,
-			stretch: true,
 			url: "https://www.mofumofu.shop/products/2333-stretch-fur-fabric",
 			children: [
 				// https://archive.is/HYR68
