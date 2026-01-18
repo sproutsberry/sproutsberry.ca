@@ -410,3 +410,5 @@ copyElement.addEventListener("click", event => {
 // Init
 
 store.dispatch(slice.actions.refresh())
+document.getElementById("finder")!.style.display = ""
+document.getElementById("finder-loading")!.remove()

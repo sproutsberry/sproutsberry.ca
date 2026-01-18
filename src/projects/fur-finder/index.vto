@@ -7,7 +7,19 @@ date: git Last Modified
 ---
 <section class="section section-text">
 	<h1>{{ title }}</h1>
-	<div class="finder">
+	<div id="finder-loading">
+		<p>
+			<img src="{{ "loader" |> icon("lucide") }}" inline>
+			Loading...
+		</p>
+		<h2>Not loading?</h2>
+		<ul>
+			<li>Update your browser to its latest version. Browsers based on <b>Chrome</b> or <b>Firefox</b> should be compatible.</li>
+			<li>Make sure JavaScript is enabled.</li>
+			<li>Refresh the page with <code>CTRL+SHIFT+R</code></li>
+		</ul>
+	</div>
+	<div id="finder" style="display: none">
 		<div class="finder-main">
 			<div id="picker">
 				<div id="map-saturation-value"><div class="handle"></div></div>
