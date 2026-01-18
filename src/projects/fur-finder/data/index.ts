@@ -6,6 +6,7 @@ import mofumofu from "./mofumofu.ts"
 import moonfur from "./moonfur.ts"
 import miemiefur from "./miemiefur.ts"
 
+export type ProductFlag = "uv" | "stretch" | "tinsel"
 export type Product = {
 	hex: string,
 	name: string,
@@ -13,11 +14,9 @@ export type Product = {
 	pile: number | number[],
 	id?: string,
 	weight?: number,
-	uv?: boolean,
-	stretch?: boolean,
+	flags?: ProductFlag[],
 	pantone?: string,
 }
-
 type ProductTree = Partial<Product> & { children?: ProductTree[] }
 
 type Joiner<T> = (parent: T, child: T) => T
@@ -26,6 +25,7 @@ type Joiners<O> = { [P in keyof O]?: Joiner<O[P]> }
 const joiners = {
 	name(parent, child) { return child + " " + parent },
 	url(parent, child) { return parent + child },
+	flags(parent, child) { return [ ...parent, ...child ] },
 } as Joiners<Required<ProductTree>>
 
 function recurseTree(data: ProductTree): Product[] {

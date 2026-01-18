@@ -1,7 +1,13 @@
 // deno-lint-ignore-file no-import-prefix
 import { createSlice, configureStore, Action } from "npm:@reduxjs/toolkit@2.11.2"
 import convert, { RGB, HSV, LAB } from "npm:color-convert@3.1.3"
-import data, { Supplier, Product } from "./data/index.ts"
+import data, { Supplier, Product, ProductFlag } from "./data/index.ts"
+
+const PRODUCT_FLAG_NAMES = {
+	uv: "UV",
+	stretch: "Stretch",
+	tinsel: "Tinsel",
+} as { [flag in ProductFlag]: string }
 
 // Helpers
 
@@ -262,9 +268,8 @@ store.subscribe(() => {
 			fields.push(product.pile + "mm")
 		}
 		if (product.weight) fields.push(product.weight + "gsm")
-		if (product.uv) fields.push("UV")
-		if (product.stretch) fields.push("Stretch")
 		if (product.pantone) fields.push(product.pantone)
+		if (product.flags) product.flags.forEach(flag => fields.push(PRODUCT_FLAG_NAMES[flag]))
 
 		return `
 			<div class="result" style="--color: ${product.hex}">

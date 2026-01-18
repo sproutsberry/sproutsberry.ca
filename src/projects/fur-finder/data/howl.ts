@@ -66,9 +66,14 @@ export default {
 					{ name: "Coral", hex: "#ffaa93", url: "/coral-luxury-teddy-faux-fur" },
 					{ name: "Lychee", hex: "#ee7c6c", url: "/lychee-luxury-teddy-faux-fur" },
 					{ name: "Merlot", hex: "#452123", url: "/burgundy-red-bunny-faux-fur" },
-					{ name: "UV Spring Green", hex: "#a1c034", uv: true, url: "/uv-spring-green-luxury-teddy-faux-fur" },
-					{ name: "UV Lemon", hex: "#d7d530", uv: true, url: "/uv-lemon-luxury-teddy-faux-fur" },
-					{ name: "UV Cherry Red", hex: "#cc031d", uv: true, url: "/uv-cherry-red-luxury-teddy-faux-fur" },
+					{
+						flags: [ "uv" ],
+						children: [
+							{ name: "UV Spring Green", hex: "#a1c034", url: "/uv-spring-green-luxury-teddy-faux-fur" },
+							{ name: "UV Lemon", hex: "#d7d530", url: "/uv-lemon-luxury-teddy-faux-fur" },
+							{ name: "UV Cherry Red", hex: "#cc031d", url: "/uv-cherry-red-luxury-teddy-faux-fur" },
+						],
+					},
 				],
 			},
 			{

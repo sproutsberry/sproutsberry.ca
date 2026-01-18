@@ -184,7 +184,7 @@ export default {
 				name: "UV Shag",
 				pile: 50,
 				weight: 1200,
-				uv: true,
+				flags: [ "uv" ],
 				url: "/collections/uv-reactive-solid-shaggy-faux-fur-fabric-2-pile-length/products/",
 				children: [
 					{ name: "Neon Yellow", hex: "#efdd0b", url: "uv-reactive-solid-shaggy-faux-fur-fabric-neon-yellow-sold-by-the-yard-ecoshag-sup-tm-sup" },
@@ -296,7 +296,7 @@ export default {
 				name: "Stretch",
 				pile: 25,
 				weight: 1200,
-				stretch: true,
+				flags: [ "stretch" ],
 				url: "/collections/stretch-faux-fur/products/stretch-faux-fur-fabric",
 				children: [
 					{ name: "Black", hex: "#0c0c0c", url: "?variant=50032121250099" },
