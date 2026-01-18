@@ -1,5 +1,5 @@
 /*
-	const results = []
+	var results = []
 	document.querySelectorAll(".main-products .product-layout .name a").forEach(item => {
 		results.push(`{ name: "${item.innerText}", hex: "#", url: "${item.href}" },`)
 	})

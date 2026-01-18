@@ -1,6 +1,7 @@
 import canfur from "./canfur.ts"
 import howl from "./howl.ts"
 import fursuitSupplies from "./fursuit-supplies.ts"
+import bigz from "./bigz.ts"
 import mofumofu from "./mofumofu.ts"
 import moonfur from "./moonfur.ts"
 import miemiefur from "./miemiefur.ts"
@@ -64,6 +65,7 @@ const suppliers: Supplier[] = [
 	canfur,
 	howl,
 	fursuitSupplies,
+	bigz,
 	mofumofu,
 	moonfur,
 	miemiefur,

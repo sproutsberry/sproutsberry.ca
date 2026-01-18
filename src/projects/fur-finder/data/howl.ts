@@ -1,5 +1,5 @@
 /*
-	const results = []
+	var results = []
 	document.querySelectorAll("li[data-hook='product-list-grid-item']").forEach(item => {
 		const link = item.querySelector("a[data-hook='product-item-container']")
 		const name = item.querySelector("p[data-hook='product-item-name']")
