@@ -1,12 +1,12 @@
 import canfur from "./canfur.ts"
 import howl from "./howl.ts"
 import fursuitSupplies from "./fursuit-supplies.ts"
-import bigz from "./bigz.ts"
+import bigZ from "./big-z.ts"
 import mofumofu from "./mofumofu.ts"
 import moonfur from "./moonfur.ts"
 import miemiefur from "./miemiefur.ts"
 
-export type ProductFlag = "uv" | "stretch" | "tinsel"
+export type ProductFlag = "uv" | "stretch" | "tinsel" | string
 export type Product = {
 	hex: string,
 	name: string,
@@ -65,7 +65,7 @@ const suppliers: Supplier[] = [
 	canfur,
 	howl,
 	fursuitSupplies,
-	bigz,
+	bigZ,
 	mofumofu,
 	moonfur,
 	miemiefur,
