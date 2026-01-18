@@ -3,6 +3,7 @@ export default {
 	name: "CanFur",
 	country: "CA",
 	url: "https://www.canfur.ca",
+	default: true,
 	data: {
 		url: "https://www.canfur.ca/product-page",
 		children: [

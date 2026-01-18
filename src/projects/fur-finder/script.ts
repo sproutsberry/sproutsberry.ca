@@ -115,7 +115,7 @@ const slice = createSlice({
 		hsv: [ 0, 50, 50 ],
 		pile: { min: null, max: null },
 		weight: { min: null, max: null },
-		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, !supplier.disabled ])),
+		suppliers: Object.fromEntries(data.map(supplier => [ supplier.id, supplier.default ])),
 		...getStateFromParams(new URLSearchParams(window.location.search)),
 	} as State,
 	reducers: {
@@ -386,12 +386,12 @@ suppliersElement.innerHTML = data.map(({ id, name, country, note }) => {
 		</div>
 	`
 }).join("")
-for (const { id, disabled } of data) {
-	const checkboxElement = document.getElementById(id)! as HTMLInputElement
-	checkboxElement.checked = !disabled
+for (const supplier of data) {
+	const checkboxElement = document.getElementById(supplier.id)! as HTMLInputElement
+	checkboxElement.checked = supplier.default
 	checkboxElement.addEventListener("change", () => {
 		destinationElement.value = ""
-		store.dispatch(slice.actions.setSuppliers({ [id]: checkboxElement.checked }))
+		store.dispatch(slice.actions.setSuppliers({ [supplier.id]: checkboxElement.checked }))
 	})
 }
 store.subscribe(() => {

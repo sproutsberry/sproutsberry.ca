@@ -13,6 +13,7 @@ export default {
 	name: "Howl Fabric",
 	country: "US",
 	url: "https://www.howlfabrics.com",
+	default: true,
 	data: {
 		url: "https://www.howlfabrics.com/product-page",
 		children: [

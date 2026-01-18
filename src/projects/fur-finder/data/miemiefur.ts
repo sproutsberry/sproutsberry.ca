@@ -3,6 +3,7 @@ export default {
 	name: "Miemiefur",
 	country: "CN",
 	url: "https://www.aliexpress.com/store/1104035662", // https://miemiefur.com
+	default: true,
 	data: [
 		{
 			// Whites/Blacks

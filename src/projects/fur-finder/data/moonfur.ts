@@ -3,6 +3,7 @@ export default {
 	name: "Moonfur",
 	country: "CN",
 	url: "https://www.moonfur.shop/", // https://www.aliexpress.com/store/1105208061
+	default: true,
 	data: {
 		pile: 40,
 		weight: 1100,

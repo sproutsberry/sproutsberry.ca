@@ -3,6 +3,7 @@ export default {
 	name: "MOFUMOFU",
 	country: "CN",
 	url: "https://www.mofumofu.shop/",
+	default: true,
 	data: [
 		{
 			name: "Milkshake",

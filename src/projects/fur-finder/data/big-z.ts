@@ -22,7 +22,7 @@ export default {
 	country: "US",
 	url: "https://bigzfabric.com",
 	note: "Solid only, no closeouts",
-	disabled: true,
+	default: false,
 	data: {
 		url: "https://bigzfabric.com",
 		children: [

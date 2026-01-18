@@ -12,6 +12,7 @@ export default {
 	country: "US",
 	url: "https://fursuitsupplies.com/faux-fur?fa4=Reorderable",
 	note: "Only reorderable furs",
+	default: true,
 	data: {
 		url: "https://fursuitsupplies.com/faux-fur",
 		children: [

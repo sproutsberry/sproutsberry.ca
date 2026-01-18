@@ -57,7 +57,7 @@ export type Supplier = {
 	country: string,
 	url: string,
 	note?: string,
-	disabled?: boolean,
+	default: boolean,
 	data: ProductTree | ProductTree[],
 }
 
