@@ -1,4 +1,5 @@
 import lume from "lume/mod.ts"
+import robotsPlugin from "lume/plugins/robots.ts"
 import googleFontsPlugin from "lume/plugins/google_fonts.ts"
 import faviconPlugin from "lume/plugins/favicon.ts"
 import iconsPlugin from "lume/plugins/icons.ts"
@@ -23,6 +24,9 @@ const site = lume({
 	jsFile: "bundle.js",
 })
 
+site.use(robotsPlugin({
+	disallow: [ "GPTBot", "ClaudeBot" ],
+}))
 site.use(googleFontsPlugin({
 	fonts: {
 		display: "https://fonts.google.com/share?selection.family=Schoolbell",
