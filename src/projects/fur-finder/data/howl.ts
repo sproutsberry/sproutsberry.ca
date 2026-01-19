@@ -68,8 +68,8 @@ export default {
 					{ name: "Lychee", hex: "#ee7c6c", url: "/lychee-luxury-teddy-faux-fur" },
 					{ name: "Merlot", hex: "#452123", url: "/burgundy-red-bunny-faux-fur" },
 					{
-						flags: [ "uv" ],
 						name: "UV",
+						flags: [ "uv" ],
 						children: [
 							{ name: "Spring Green", hex: "#a1c034", url: "/uv-spring-green-luxury-teddy-faux-fur" },
 							{ name: "Lemon", hex: "#d7d530", url: "/uv-lemon-luxury-teddy-faux-fur" },
@@ -146,11 +146,17 @@ export default {
 					{ name: "Terracotta", hex: "#921d09", url: "/terracotta-luxury-shag-faux-fur" },
 					{ name: "Buttercup", hex: "#d5ad6f", url: "/buttercup-luxury-shag-faux-fur" },
 					{ name: "Yellow", hex: "#ce9803", url: "/yellow-luxury-shag-faux-fur" },
-					{ name: "UV Hot Pink", hex: "#de3fa1", uv: true, url: "/hot-pink-luxury-shag-faux-fur" },
-					{ name: "UV Spring Green", hex: "#a1c034", uv: true, url: "/uv-spring-green-luxury-shag-faux-fur" },
-					{ name: "UV Cherry Red", hex: "#cc031d", uv: true, url: "/uv-cherry-red-luxury-shag-faux-fur" },
-					{ name: "UV Fluoro Orange", hex: "#eb6d1e", uv: true, url: "/uv-fluro-orange-luxury-shag-faux-fur" },
-					{ name: "UV Fluoro Yellow", hex: "#bae360", uv: true, url: "/uv-fluro-yellow-luxury-shag-faux-fur" },
+					{
+						name: "UV",
+						flags: [ "uv" ],
+						children: [
+							{ name: "Hot Pink", hex: "#de3fa1", url: "/hot-pink-luxury-shag-faux-fur" },
+							{ name: "Spring Green", hex: "#a1c034", url: "/uv-spring-green-luxury-shag-faux-fur" },
+							{ name: "Cherry Red", hex: "#cc031d", url: "/uv-cherry-red-luxury-shag-faux-fur" },
+							{ name: "Fluoro Orange", hex: "#eb6d1e", url: "/uv-fluro-orange-luxury-shag-faux-fur" },
+							{ name: "Fluoro Yellow", hex: "#bae360", url: "/uv-fluro-yellow-luxury-shag-faux-fur" },
+						],
+					},
 				],
 			},
 			{
