@@ -21,27 +21,18 @@ date: git Last Modified
 
 ## Distros
 
-### Desktop
+- ⭐🖥️ [Universal Blue](https://universal-blue.org/) *(Fedora)* - Atomic (rpm-ostree) container-first immutable distros distributed through GHCR. I use [Bazzite](https://bazzite.gg/) on all my systems!
+- 🌐 [openmediavault](https://www.openmediavault.org/) *(Debian)* - NAS-focused distro and web configuration UI, ideal for home servers and other light usage
+- 🪶[debian-on-amlogic](https://github.com/devmfc/debian-on-amlogic) *(Debian)* - Debian builds for Amlogic TV boxes with useful scripts to install to NAND flash
+- 🌧️🪶 [DietPi](https://dietpi.com/) *(Debian)* - Very well supported extremely light distro for anemic devices (**experience is too focused on new users, feels bloated**)
 
-- ⭐ [Universal Blue](https://universal-blue.org/) *(Fedora)* - Atomic (rpm-ostree) container-first immutable distros distributed through GHCR. I use [Bazzite](https://bazzite.gg/) on all my systems!
+## Software
 
-### Server
-
-- [openmediavault](https://www.openmediavault.org/) *(Debian)* - NAS-focused distro and web configuration UI, ideal for home servers and other light usage
-
-### SBC, TV box, etc.
-
-- [debian-on-amlogic](https://github.com/devmfc/debian-on-amlogic) *(Debian)* - Debian builds for Amlogic TV boxes with useful scripts to install to NAND flash
-- 🌧️ [DietPi](https://dietpi.com/) *(Debian)* - Very well supported extremely light distro for anemic devices (**experience is too focused on new users, feels bloated**)
-
-## Wine
-
-- [AffinityOnLinux](https://github.com/seapear/AffinityOnLinux) - Affinity v2/v3
-- 🌧️ [Autodesk Fusion 360 for Linux](https://github.com/cryinkfly/Autodesk-Fusion-360-for-Linux) - Fusion 360 (**not compatible with immutable OS**, but a good starting point)
+- [coppwr](https://github.com/dimtpap/coppwr) - Advanced low level node graph UI for PipeWire
 
 ---
 
-# Software
+# Apps
 
 - [MusicBrainz Picard](https://picard.musicbrainz.org/) - Extensive tool for standardizing your music library's tags and keeping them up to date with MusicBrainz
 - [Lutris](https://lutris.net/) - Game manager and Wine wrapper/GUI
@@ -91,11 +82,17 @@ date: git Last Modified
 
 - ⭐ [Live Eat Learn](https://www.liveeatlearn.com/) - Unique, trendy, and well-made vegetarian and vegan recipes
 - ⭐ [Adam Ragusea](https://www.youtube.com/@aragusea) - Recipes that a middle-aged class-conscious journalist guy makes at home on a regular basis. I started cooking with these!
+- [Protein Indeficient Vegan](https://proteindeficientvegan.com/) - Simple protein-focused vegan recipe collection of (presumably) a single person
 - [Thee Burger Dude](https://theeburgerdude.com/) - Vegan recipes for American diner-style food that would typically be meat-focused
 
 ---
 
 # DIY
+
+## 3D Printing
+
+- [RefMaker](https://refmaker.app/) - Scaling/fitting tool for 3D-printed helmets and other headwear
+- [MeshyPixel](https://www.meshypixel.com/) - SVG converter, mesh splitter, and some other useful tools
 
 ## Crafts
 
@@ -104,6 +101,10 @@ date: git Last Modified
 - ⭐ [Matrices](https://www.matrices.net/tutorials.htm) - Incredibly descriptive, in-depth tutorials for fursuit making and other preliminary topics
 - [fursuitmak.ing](https://fursuitmak.ing/) - Fursuit making tutorials and resources, with a focus on modern techniques such as 3D printing. Seems a little abandoned, but still a nice resource
 - [FursuitMaterials](https://fursuitmaterials.com/) - Mega list of vendors for fursuit-related supplies
+
+#### Patterns & Models
+
+- [ZabaCostumes](https://www.thingiverse.com/ZabaCostumes) - Many (over 100!) great free fursuit head base models for 3D printing
 
 ### Plush Making
 
@@ -121,10 +122,7 @@ date: git Last Modified
 - [Tech Tangents](https://www.youtube.com/@TechTangents)
 - [Tech Ingredients](https://www.youtube.com/@TechIngredients)
 - [James Lambert](https://www.youtube.com/@james.lambert) - N64 game developer with commentary on relevant N64 related topics
-
-## History
-
-- [Our Own Devices](https://www.youtube.com/@CanadianMacGyver) - Explanations of vintage tech and commonalities that doesn't typically get much coverage
+- [Benn Jordan](https://www.youtube.com/@BennJordan) - The Flashbulb's YouTube channel. Incredibly insightful videos on tech, privacy, politics, and everything in between
 
 ## Education
 
