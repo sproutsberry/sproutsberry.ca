@@ -27,7 +27,9 @@
 	<body>
 		<div class="content">
 			<header>
-				<h1 class="header-title"><span class="primary">sprouts'</span> <span class="secondary">website!</span></h1>
+				<a role="heading" class="header-title" href="/">
+					<span class="primary">sprouts'</span> <span class="secondary">website!</span>
+				</a>
 				<nav aria-label="header">
 					{{ for headerItem of header }}
 						{{ set exactMatch = url === headerItem.path }}

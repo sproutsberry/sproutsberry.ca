@@ -83,6 +83,7 @@ input:not([type="range"]):not([type="checkbox"]), select {
 	--tick-size: 6px;
 
 	pointer-events: none;
+	user-select: none;
 	z-index: 100;
 	position: absolute;
 	max-width: 400px;

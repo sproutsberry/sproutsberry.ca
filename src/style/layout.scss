@@ -146,13 +146,14 @@ header {
 	position: relative;
 
 	.header-title {
+		width: auto;
+		margin: 0;
+
 		font-family: var(--font-display);
 		font-size: 48px;
 		font-weight: 700;
 		text-shadow: 5px 5px var(--color-background-accent);
-
-		width: auto;
-		margin: 0;
+		text-decoration: none;
 
 		.primary {
 			color: var(--color-primary);
