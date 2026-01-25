@@ -377,11 +377,12 @@ destinationElement.addEventListener("change", () => {
 const suppliersElement = document.getElementById("suppliers")!
 suppliersElement.innerHTML = data.map(({ id, name, country, note }) => {
 	return `
-		<div class="${ note ? "note" : "" }" title="${note ?? ""}">
+		<div class="${ note ? "note" : "" }">
 			<input type="checkbox" id="${id}">
 			<label for="${id}">
 				<span class="name">${name}</span>
 				${flagEmoji(country)}
+				${note ? `<span class="info top">${note}</span>` : ""}
 			</label>
 		</div>
 	`

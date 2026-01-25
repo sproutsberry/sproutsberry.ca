@@ -286,7 +286,8 @@ $compact-width: 800px;
 		> div {
 			flex-basis: calc(100%/3);
 			min-width: 250px;
-
+			
+			label { position: relative }
 			&.note .name {
 				text-decoration: underline 1px dotted;
 				text-underline-offset: 3px;
