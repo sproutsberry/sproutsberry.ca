@@ -22,6 +22,8 @@ const site = lume({
 	src: "./src",
 	cssFile: "bundle.css",
 	jsFile: "bundle.js",
+}, {
+	vento: { autoTrim: false, options: {} },
 })
 
 site.use(robotsPlugin({

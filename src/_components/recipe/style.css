@@ -1,17 +1,13 @@
 .recipe {
-	border: 2px dotted var(--color-primary);
-	border-radius: 24px;
-	padding: 24px;
-
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: 24px;
 
+	border: 2px dotted var(--color-primary);
+	padding: 24px;
+
 	ul, ol { margin: 16px 0 0 }
-	ul {
-		list-style-type: none;
-		padding: 0;
-	}
 	hr { margin: 0 }
 
 	.recipe-header {
@@ -53,6 +49,13 @@
 	}
 
 	.recipe-list {
+		ul {
+			&.checkbox {
+				list-style-type: none;
+				padding-left: 14px;
+			}
+		}
+		
 		.optional {
 			font-style: italic;
 			opacity: 65%;
@@ -71,5 +74,14 @@
 		}
 
 		.lucide { width: 20px }
+	}
+
+	.recipe-copy {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+
+		opacity: 30%;
+		&:hover { opacity: unset }
 	}
 }

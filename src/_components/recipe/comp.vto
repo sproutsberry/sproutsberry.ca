@@ -1,117 +1,139 @@
-{{ function renderFixedValue(value) }}
-	{{ if value.type === "decimal" }}
-		{{- value.value -}}
-	{{ else if value.type === "fraction" }}
-		{{- value.num }}/{{ value.den -}}
-	{{ else if value.type === "text" }}
-		{{- value.value -}}
-	{{ /if }}
-{{ /function }}
-{{ function renderValue(value) }}
-	{{ if value.type === "fixed" }}
-		{{- renderFixedValue(value.value) -}}
-	{{ else if value.type === "range" }}
-		{{- renderFixedValue(value.min) }} to {{ renderFixedValue(value.max) -}}
-	{{ /if }}
-{{ /function }}
+---
+noSpaceUnits:
+- l
+- ml
+- tsp
+- tbsp
+---
 
-{{ function renderQuantity(quantity) }}
-	{{- renderValue(quantity.value || quantity.quantity) -}} {{ if quantity.unit }} {{- quantity.unit -}} {{ /if }}
-{{ /function }}
+{{- function renderFixedValue(value) -}}
+	{{- if value.type === "decimal" -}}
+		{{ value.value }}
+	{{- else if value.type === "fraction" -}}
+		{{ value.num }}/{{ value.den }}
+	{{- else if value.type === "text" -}}
+		{{ value.value }}
+	{{- /if -}}
+{{- /function -}}
+{{- function renderValue(value) -}}
+	{{- if value.type === "fixed" -}}
+		{{ renderFixedValue(value.value) }}
+	{{- else if value.type === "range" -}}
+		{{ renderFixedValue(value.min) }}-{{ renderFixedValue(value.max) }}
+	{{- /if -}}
+{{- /function -}}
 
-{{ function renderItem(item, quantity) }}
-	{{ if quantity }} {{ renderQuantity(quantity) }} {{ /if }} {{ item.name |> capitalCase }}
-{{ /function }}
-{{ function renderTimer(timer) }}
+{{- function renderQuantity(quantity) -}}
+	{{- renderValue(quantity.value || quantity.quantity) -}}
+	{{ if quantity.unit -}}
+		{{- if !noSpaceUnits.includes(quantity.unit.toLowerCase()) }} {{ /if -}}
+		{{- quantity.unit -}}
+	{{- /if }}
+{{- /function -}}
+
+{{- function renderItem(item, quantity) -}}
+	{{- if quantity -}} {{ renderQuantity(quantity) }} {{ /if -}} {{ item.name |> capitalCase }}
+{{- /function -}}
+{{- function renderTimer(timer) -}}
 	{{ renderValue(timer.duration) }} {{ timer.unit }}
-{{ /function }}
+{{- /function -}}
 
-{{ function renderList(name, type, list) }}
+{{- function renderList(name, type, list, checkbox) -}}
 	<section class="recipe-list recipe-{{ type }}">
 		<h2>{{ name }}</h2>
-		<ul>
-			{{ for item of list }}
-				{{ set hidden = item.flags.includes("hidden") }}
-				{{ set optional = item.flags.includes("optional") }}
-				{{ if !hidden }}
+		<ul class="{{ if checkbox -}} checkbox {{- /if }}">
+			{{- for item of list -}}
+				{{- set hidden = item.flags.includes("hidden") -}}
+				{{- set optional = item.flags.includes("optional") -}}
+				{{- if !hidden -}}
 					<li>
-						<input type="checkbox">
-						<span class="{{ if optional }} optional {{ /if }}">
+						{{ if checkbox -}} <input type="checkbox"> {{- /if }}
+						<span class="{{ if optional -}} optional {{- /if }}">
 							{{ renderItem(item, item.quantity ? item : undefined) }}
-							{{ if optional }} — optional {{ /if }}
+							{{ if optional -}} — optional {{- /if }}
 						</span>
 					</li>
-				{{ /if }}
-			{{ /for }}
+				{{- /if -}}
+			{{- /for -}}
 		</ul>
 	</section>
-{{ /function }}
+{{- /function -}}
 
-{{ function renderRecipe(recipe) }}
-	<section class="recipe recipe-callout" aria-label="recipe">
-		<div class="recipe-header">
-			<h1 class="recipe-title">{{ recipe.metadata.title }}</h1>
-			<p class="recipe-description">{{ recipe.metadata.description }}</p>
-			<div class="recipe-metadata" role="list" aria-label="quick facts">
-				{{ if recipe.metadata.servings -}}
-					<span role="listitem">
-						<img src="{{ "hand-platter" |> icon("lucide") }}" inline>
-						{{ recipe.metadata.servings }} servings
-					</span>
-				{{- /if }}
-				{{ if recipe.metadata.time -}}
-					<span role="listitem">
-						<img src="{{ "alarm-clock" |> icon("lucide") }}" inline>
-						{{ recipe.metadata.time }}
-					</span>
-				{{- /if }}
-			</div>
+{{- set cooklang = content |> outdent -}}
+{{- set recipe = cooklang |> parseRecipe -}}
+
+<section class="recipe recipe-callout" aria-label="recipe">
+	<section class="recipe-header">
+		<h1 class="recipe-title">{{ recipe.metadata.title }}</h1>
+		<p class="recipe-description">{{ recipe.metadata.description }}</p>
+		<div class="recipe-metadata" role="list" aria-label="quick facts">
+			{{ if recipe.metadata.servings -}}
+				<span role="listitem">
+					<img src="{{ "hand-platter" |> icon("lucide") }}" inline>
+					{{ recipe.metadata.servings }} servings
+				</span>
+			{{- /if }}
+			{{ if recipe.metadata.time -}}
+				<span role="listitem">
+					<img src="{{ "alarm-clock" |> icon("lucide") }}" inline>
+					{{ recipe.metadata.time }}
+				</span>
+			{{- /if }}
 		</div>
-		{{ renderList("Ingredients", "ingredients", recipe.ingredients) }}
-		{{ renderList("Cookware", "cookware", recipe.cookware) }}
-		<section class="recipe-content">
-			<h2>Steps</h2>
-			{{ for section of recipe.sections }}
-				{{ if section.name !== "" }}
-					<h3>{{ section.name }}</h2>
-				{{ /if }}
-				<ol>
-					{{ for part of section.content }}
-						<li class="{{ part.type }}">
-							{{ if part.type === "note" }}
-								{{ part.note |> renderContent("md") |> safe }}
-							{{ else if part.type === "step" }}
-								{{ for item of part.items }}
-									{{ if item.type === "text" }}
-										{{ item.value }}
-									{{ else if item.type === "ingredient" }}
-										{{ set ingredient = recipe.ingredients[item.index] }}
-										{{ set quantity = ingredient.quantityParts?.[item.quantityPartIndex] ?? (ingredient.quanity ? ingredient : undefined) }}
-										<span class="ingredient">
-											{{ renderItem(ingredient, quantity) }}
-										</span>
-									{{ else if item.type === "cookware" }}
-										{{ set cookware = recipe.cookware[item.index] }}
-										{{ set quantity = cookware.quantityParts?.[item.quantityPartIndex] ?? (cookware.quanity ? cookware : undefined) }}
-										<span class="cookware">
-											{{ renderItem(cookware, quantity) }}
-										</span>
-									{{ else if item.type === "timer" }}
-										{{ set timer = recipe.timers[item.index] }}
-										<span class="timer">
-											<img src="{{ "alarm-clock" |> icon("lucide") }}" inline>
-											{{ renderTimer(timer) }}
-										</span>
-									{{ /if }}
-								{{ /for }}
-							{{ /if }}
-						</li>
-					{{ /for }}
-				</ol>
-			{{ /for }}
-		</section>
 	</section>
-{{ /function }}
-
-{{ set recipe = content |> outdent |> parseRecipe }}
-{{ renderRecipe(recipe) }}
+	{{ if recipe.ingredients.length > 0 -}} {{ renderList("Ingredients", "ingredients", recipe.ingredients, true) }} {{- /if }}
+	{{ if recipe.cookware.length > 0 -}} {{ renderList("Cookware", "cookware", recipe.cookware, false) }} {{- /if }}
+	<section class="recipe-content">
+		<h2>Steps</h2>
+		{{- for section of recipe.sections }}
+			{{ if section.name !== "" -}}
+				<h3>{{ section.name }}</h2>
+			{{- /if }}
+			<ol>
+				{{- for part of section.content }}
+					<li class="{{ part.type }}">
+						{{- if part.type === "note" -}}
+							{{ part.note |> md |> safe }}
+						{{- else if part.type === "step" -}}
+							{{- for item of part.items -}}
+								{{- if item.type === "text" -}}
+									{{ item.value }}
+								{{- else if item.type === "ingredient" -}}
+									{{- set ingredient = recipe.ingredients[item.index] -}}
+									{{- set quantity = ingredient.quantityParts?.[item.quantityPartIndex] ?? (ingredient.quanity ? ingredient : undefined) -}}
+									<span class="ingredient">
+										{{- renderItem(ingredient, quantity) -}}
+									</span>
+								{{- else if item.type === "cookware" -}}
+									{{- set cookware = recipe.cookware[item.index] -}}
+									{{- set quantity = cookware.quantityParts?.[item.quantityPartIndex] ?? (cookware.quanity ? cookware : undefined) -}}
+									<span class="cookware">
+										{{- renderItem(cookware, quantity) -}}
+									</span>
+								{{- else if item.type === "timer" -}}
+									{{- set timer = recipe.timers[item.index] -}}
+									<span class="timer">
+										<img src="{{ "alarm-clock" |> icon("lucide") }}" inline> {{ renderTimer(timer) -}}
+									</span>
+								{{- /if -}}
+							{{- /for -}}
+						{{- /if -}}
+					</li>
+				{{ /for -}}
+			</ol>
+		{{ /for -}}
+	</section>
+	<a rel="button" aria-label="Copy Cooklang" class="recipe-copy" style="display:none">
+		<img src="{{ "clipboard-copy" |> icon("lucide") }}" inline>
+		<span class="info left">Copy Cooklang</span>
+		<script>
+			(cooklang => {
+				const link = document.currentScript.parentNode
+				link.style = ""
+				link.addEventListener("click", event => {
+					navigator.clipboard.writeText(cooklang)
+				})
+			})(`{{ cooklang.replace("`", "\\`") }}`)
+		</script>
+	</a>
+</section>
