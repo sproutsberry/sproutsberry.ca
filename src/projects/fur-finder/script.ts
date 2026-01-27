@@ -66,7 +66,7 @@ function getStateFromParams(params: URLSearchParams): Partial<State> {
 	for (const [ key, value ] of params) {
 		switch (key) {
 			case "color": {
-				state.hsv = convert.hex.hsv(value)
+				state.hsv = convert.hex.hsv.raw(value)
 				break
 			}
 			case "pile":
@@ -205,7 +205,7 @@ const computedCache: CacheSupplier[] = data.map(supplier => {
 		products: supplier.products.map(product => {
 			return {
 				product,
-				lab: convert.hex.lab(product.hex),
+				lab: convert.hex.lab.raw(product.hex),
 			}
 		}),
 	}
@@ -214,7 +214,7 @@ const computedCache: CacheSupplier[] = data.map(supplier => {
 type Result = { supplier: Supplier, product: Product, delta: number }
 function getResults(state: State, count: number): Result[] {
 	const { hsv, pile, weight, suppliers } = state
-	const lab = convert.hsv.lab(hsv)
+	const lab = convert.hsv.lab.raw(hsv)
 
 	const filterResults: Result[] = []
 	for (const { supplier, products } of computedCache) {
@@ -318,7 +318,7 @@ store.subscribe(() => {
 createStoreInput(
 	document.getElementById("hex")! as HTMLInputElement,
 	state => "#" + convert.hsv.hex(state.hsv),
-	value => slice.actions.setHSV(convert.hex.hsv(value))
+	value => slice.actions.setHSV(convert.hex.hsv.raw(value))
 )
 
 const hsvElements = [ "hue", "saturation", "value" ].map(id => document.getElementById(id)! as HTMLInputElement)
@@ -340,10 +340,10 @@ for (const index in rgbElements) {
 	const element = rgbElements[index]
 	createStoreInput(
 		element,
-		state => Math.round(convert.hsv.rgb(state.hsv)[index]),
+		state => convert.hsv.rgb(state.hsv)[index],
 		() => {
 			const rgb = rgbElements.map(element => clamp(parseInt(element.value), 0, 255)) as RGB
-			if (!rgb.includes(NaN)) return slice.actions.setHSV(convert.rgb.hsv(rgb))
+			if (!rgb.includes(NaN)) return slice.actions.setHSV(convert.rgb.hsv.raw(rgb))
 		}
 	)
 }
