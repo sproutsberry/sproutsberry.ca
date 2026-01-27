@@ -15,11 +15,12 @@ function clamp(value: number, min: number, max: number): number {
 	return Math.min(Math.max(value, min), max)
 }
 
-function labDelta(a: LAB, b: LAB): number {
-	const dL = a[0] - b[0]
-	const da = a[1] - b[1]
-	const db = a[2] - b[2]
-	return Math.sqrt(dL*dL + da*da + db*db)
+function squaredEuclideanDistance(a: LAB, b: LAB) {
+	return (
+		((a[0] - b[0]) ** 2) +
+		((a[1] - b[1]) ** 2) +
+		((a[2] - b[2]) ** 2)
+	)
 }
 
 function flagEmoji(countryCode: string) {
@@ -211,7 +212,7 @@ const computedCache: CacheSupplier[] = data.map(supplier => {
 	}
 })
 
-type Result = { supplier: Supplier, product: Product, delta: number }
+type Result = { supplier: Supplier, product: Product, distance: number }
 function getResults(state: State, count: number): Result[] {
 	const { hsv, pile, weight, suppliers } = state
 	const lab = convert.hsv.lab.raw(hsv)
@@ -229,7 +230,7 @@ function getResults(state: State, count: number): Result[] {
 
 			filterResults.push({
 				supplier, product,
-				delta: labDelta(lab, productLab),
+				distance: squaredEuclideanDistance(lab, productLab),
 			})
 		}
 	}
@@ -241,7 +242,7 @@ function getResults(state: State, count: number): Result[] {
 
 		for (let index = 0; index < filterResults.length; index++) {
 			const result = filterResults[index]
-			if (!bestResult || result.delta < bestResult.delta) {
+			if (!bestResult || result.distance < bestResult.distance) {
 				bestResult = result
 				bestResultIndex = index
 			}
@@ -254,12 +255,16 @@ function getResults(state: State, count: number): Result[] {
 	return sortResults
 }
 
-const maxLabDelta = labDelta([ 0, -40, -40 ], [ 100, 40, 40 ])
+const maxLABDistance = squaredEuclideanDistance(
+	// https://github.com/Qix-/color-convert#color-space-scales
+	[ 0, -86, -108 ],
+	[ 100, 98, 94 ]
+)
 const resultsElement = document.getElementById("results")!
 store.subscribe(() => {
 	const results = getResults(store.getState(), 4)
 
-	resultsElement.innerHTML = results.map(({ supplier, product, delta }) => {
+	resultsElement.innerHTML = results.map(({ supplier, product, distance }) => {
 		const fields = []
 		if (product.id) fields.push(product.id)
 		if (product.pile instanceof Array) {
@@ -270,6 +275,8 @@ store.subscribe(() => {
 		if (product.weight) fields.push(product.weight + "gsm")
 		if (product.pantone) fields.push(product.pantone)
 		if (product.flags) product.flags.forEach(flag => fields.push(PRODUCT_FLAG_NAMES[flag]))
+		
+		const match = 1 - Math.sqrt(distance) / Math.sqrt(maxLABDistance)
 
 		return `
 			<div class="result" style="--color: ${product.hex}">
@@ -280,7 +287,7 @@ store.subscribe(() => {
 				<div class="result-data">
 					${fields.map(text => `<span class="field">${text}</span>`).join(`<span class="separator">•</span>`)}
 				</div>
-				<span class="result-match">${((1-delta/maxLabDelta)*100).toFixed(1)}%</span>
+				<span class="result-match">${(match*100).toFixed(1)}%</span>
 			</div>
 		`
 	}).join("")
