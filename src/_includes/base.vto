@@ -31,18 +31,16 @@
 					<span class="primary">sprouts'</span> <span class="secondary">website!</span>
 				</a>
 				<nav aria-label="header">
-					{{ for headerItem of header }}
-						{{ set exactMatch = url === headerItem.path }}
-						{{ set partialMatch = url.startsWith(headerItem.path) }}
-						{{ set match = exactMatch || (!headerItem.exact && partialMatch) }}
+					{{ for item of header }}
+						{{ set exactMatch = url === item.path }}
+						{{ set partialMatch = url.startsWith(item.path) }}
+						{{ set match = exactMatch || (!item.exact && partialMatch) }}
 						<a
-							href="{{ headerItem.path }}"
-							{{ if match }}
-								class="active"
-								aria-current="page"
-							{{ /if }}
+							href="{{ item.path }}"
+							class="{{ if match }}active{{ /if }} {{ if item.special }}special{{ /if }}"
+							{{ if match }}aria-current="page"{{ /if }}
 						>
-							{{ headerItem.name }}
+							{{ item.name }}
 						</a>
 					{{ /for }}
 				</nav>

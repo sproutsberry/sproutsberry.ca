@@ -186,7 +186,6 @@ header {
 
 		a {
 			color: inherit;
-			opacity: 75%;
 			text-decoration: none;
 			font-size: 24px;
 			font-weight: 500;
@@ -200,6 +199,10 @@ header {
 				opacity: 100%;
 				font-weight: 700;
 				text-decoration: underline 1px wavy;
+			}
+
+			&.special:not(.active) {
+				opacity: 50%;
 			}
 		}
 	}
