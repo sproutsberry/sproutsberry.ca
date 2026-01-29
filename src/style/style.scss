@@ -2,21 +2,21 @@
 @use "./layout.scss";
 
 @mixin light-theme {
-	--color-content: black;
+	--color-foreground: black;
 	--color-background: #fdfdfd;
-	--color-background-accent: #e0e0e0;
 }
 
 @mixin dark-theme {
-	--color-content: white;
+	--color-foreground: white;
 	--color-background: #1a1a1a;
-	--color-background-accent: #0a0a0a;
 }
 
 :root {
 	--color-primary: #e24b4e;
 	--color-secondary: #4e9e52;
 	@include light-theme;
+
+	--color-border: color-mix(in srgb, var(--color-foreground) 10%, var(--color-background));
 
 	--font-display: display, sans-serif;
 	--font-text: text, sans-serif;
@@ -32,5 +32,5 @@ body {
 	line-height: 1.3;
     font-size: 20px;
     font-family: var(--font-text);
-	color: var(--color-content);
+	color: var(--color-foreground);
 }

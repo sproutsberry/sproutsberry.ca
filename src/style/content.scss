@@ -44,11 +44,11 @@ hr {
 	margin: 32px 0;
 	max-width: 100%;
 	opacity: 30%;
-	border-color: var(--color-background-accent);
+	border-color: var(--color-border);
 }
 
 fieldset {
-	border: 1px solid var(--color-content);
+	border: 1px solid var(--color-foreground);
 }
 
 code {
@@ -63,14 +63,14 @@ input, select {
 	font-family: var(--font-text);
 	font-size: 16px;
 	font-weight: normal;
-	color: var(--color-content);
+	color: var(--color-foreground);
 }
 
 input:not([type="range"]):not([type="checkbox"]), select {
 	box-sizing: border-box;
 	padding: 4px 8px;
 	background: none;
-	border: 1px solid var(--color-content);
+	border: 1px solid var(--color-foreground);
 
 	&:focus-visible {
 		border: 1px solid var(--color-primary);
@@ -88,9 +88,9 @@ input:not([type="range"]):not([type="checkbox"]), select {
 	position: absolute;
 	max-width: 400px;
 
-	color: var(--color-content);
+	color: var(--color-foreground);
 	background: var(--color-background);
-	border: 1px solid var(--color-content);
+	border: 1px solid var(--color-foreground);
 	box-sizing: border-box;
 	padding: 5px 10px;
 	font-size: 18px;
@@ -109,7 +109,7 @@ input:not([type="range"]):not([type="checkbox"]), select {
 		width: 0;
 		height: 0;
 		border: var(--tick-size) solid transparent;
-		--tick-color: var(--color-content);
+		--tick-color: var(--color-foreground);
 	}
 	&::after {
 		width: 0;

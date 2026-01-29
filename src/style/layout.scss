@@ -17,7 +17,7 @@ body {
 	// yoinked from https://github.com/bansal/pattern.css
 	$size: 1px;
 	$spacing: 4;
-	$color-pattern: var(--color-background-accent);
+	$color-pattern: var(--color-border);
 	$color-background: var(--color-background);
 	background-image: radial-gradient($color-pattern #{$size}, transparent #{$size}), radial-gradient($color-pattern #{$size}, $color-background #{$size});
 	background-size: calc(#{$spacing} * 2 * #{$size}) calc(#{$spacing} * 2 * #{$size});
@@ -53,8 +53,8 @@ body {
 
 		> .section {
 			background: var(--color-background);
-			box-shadow: 5px 5px var(--color-background-accent);
-			border: 1px solid var(--color-background-accent);
+			box-shadow: 5px 5px var(--color-border);
+			border: 1px solid var(--color-border);
 
 			&.section-text {
 				padding: 30px;
@@ -74,7 +74,7 @@ body {
 
 				&:hover {
 					transform: translate(3px, 3px);
-					box-shadow: 2px 2px var(--color-background-accent);
+					box-shadow: 2px 2px var(--color-border);
 				}
 
 				.section-link-text {
@@ -100,8 +100,8 @@ body {
 						right: 0;
 						top: 0;
 						padding: 3px 6px;
-						background: color-mix(in srgb, var(--color-content) 5%, transparent);
-						color: color-mix(in srgb, var(--color-content) 50%, transparent);
+						background: color-mix(in srgb, var(--color-foreground) 5%, transparent);
+						color: color-mix(in srgb, var(--color-foreground) 50%, transparent);
 						font-size: 14px;
 					}
 
@@ -141,7 +141,7 @@ body {
 
 			.separator-line {
 				flex-grow: 1;
-				background: var(--color-content);
+				background: var(--color-foreground);
 				height: 1px;
 			}
 		}
@@ -163,7 +163,7 @@ header {
 		font-family: var(--font-display);
 		font-size: 48px;
 		font-weight: 700;
-		text-shadow: 5px 5px var(--color-background-accent);
+		text-shadow: 5px 5px var(--color-border);
 		text-decoration: none;
 
 		.primary {
