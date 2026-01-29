@@ -1,14 +1,6 @@
 ---
 layout: base.vto
 display: list
-tagIcons:
-  JavaScript: code
-  TypeScript: code
-  Web: earth
-  Plugin: plug
-  Prototype: wrench
-  Vegetarian: leaf
-  Vegan: sprout
 ---
 {{- function renderItem(item) -}}
 	<a class="section section-link" href="{{ item.url }}">
@@ -20,9 +12,8 @@ tagIcons:
 				<div class="section-link-text-tags" role="list">
 					{{- for tag of item.tags }}
 						<span role="listitem">
-							{{ if tagIcons[tag] -}}
-								<img src="{{ tagIcons[tag] |> icon("lucide") }}" inline>
-							{{- /if }}
+							{{ set tagIcon = tagIcons[tag.toLowerCase()] }}
+							{{ if tagIcon }}<img src="{{ tagIcon |> icon("lucide") }}" inline>{{ /if }}
 							{{ tag }}
 						</span>
 					{{ /for -}}
