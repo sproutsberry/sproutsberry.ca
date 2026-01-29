@@ -7,40 +7,48 @@ tagIcons:
   Web: earth
   Plugin: plug
   Prototype: wrench
+  Vegetarian: leaf
+  Vegan: sprout
 ---
-{{ async function renderItem(url, name, description, tags) }}
-	<a class="section section-link" href="{{ url }}">
+{{- function renderItem(item) -}}
+	<a class="section section-link" href="{{ item.url }}">
 		<div class="section-link-text">
-			<h1>{{ name }}</h1>
-			<p>{{ description |> md }}</p>
-			<div class="section-link-text-tags" role="list">
-				{{ for tag of tags }}
-					<span role="listitem">
-						{{ if tagIcons[tag] }}
-							<img src="{{ tagIcons[tag] |> icon("lucide") }}" inline>
-						{{ /if }}
-						{{ tag }}
-					</span>
-				{{ /for -}}
-			</div>
+			<h1>{{ item.title }}</h1>
+			{{ if item.description }}<p>{{ item.description |> md }}</p>{{ /if }}
+			{{ if item.date }}<date class="section-link-text-date">{{ item.date |> date("HUMAN_DATE") }}</date>{{ /if }}
+			{{ if item.tags && item.tags.length > 0 -}}
+				<div class="section-link-text-tags" role="list">
+					{{- for tag of item.tags }}
+						<span role="listitem">
+							{{ if tagIcons[tag] -}}
+								<img src="{{ tagIcons[tag] |> icon("lucide") }}" inline>
+							{{- /if }}
+							{{ tag }}
+						</span>
+					{{ /for -}}
+				</div>
+			{{- /if }}
 		</div>
 	</a>
 {{ /function }}
 
-{{ function renderSeparator(text) }}
+{{- function renderSeparator(text) -}}
 	<div class="separator" role="separator" aria-label="{{ text }}">
 		<h1>{{ text }}</h1>
 		<div class="separator-line"></div>
 	</div>
 {{ /function }}
 
-{{ if list.type === "data" }}
+{{ if list.type === "data" -}}
 	{{ for group of list.data }}
 		{{ renderSeparator(group.name) }}
 		{{ for item of group.items }}
-			{{ await renderItem(item.url, item.name, item.description, item.tags) }}
+			{{ renderItem(item) }}
 		{{ /for }}
 	{{ /for }}
-{{ else if list.type === "collection" }}
-	{{# TODO #}}
-{{ /if }}
+{{- else if list.type === "search" -}}
+	{{- set items = search.pages(list.query, list.sort).filter(page => page.url !== url) -}}
+	{{- for item of items -}}
+		{{ renderItem(item) }}
+	{{- /for -}}
+{{- /if }}

@@ -78,9 +78,10 @@ body {
 				}
 
 				.section-link-text {
-					flex-grow: 1;
+					position: relative;
 					display: flex;
 					flex-direction: column;
+					flex-grow: 1;
 
 					h1 {
 						margin: 0;
@@ -94,13 +95,23 @@ body {
 						opacity: 60%;
 					}
 
+					.section-link-text-date {
+						position: absolute;
+						right: 0;
+						top: 0;
+						padding: 3px 6px;
+						background: color-mix(in srgb, var(--color-content) 5%, transparent);
+						color: color-mix(in srgb, var(--color-content) 50%, transparent);
+						font-size: 14px;
+					}
+
 					.section-link-text-tags {
-						opacity: 40%;
-						font-size: 18px;
-						margin-top: 11px;
 						display: flex;
 						flex-direction: row;
 						gap: 20px;
+						opacity: 40%;
+						font-size: 18px;
+						margin-top: 11px;
 
 						svg {
 							width: 20px;
