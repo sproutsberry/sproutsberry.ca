@@ -5,9 +5,9 @@ display: list
 {{- function renderItem(item) -}}
 	<a class="section section-link" href="{{ item.url }}">
 		<div class="section-link-text">
+			{{ if item.date }}<date class="section-link-text-date">{{ item.date |> date("HUMAN_DATE") }}</date>{{ /if }}
 			<h1>{{ item.title }}</h1>
 			{{ if item.description }}<p>{{ item.description |> md }}</p>{{ /if }}
-			{{ if item.date }}<date class="section-link-text-date">{{ item.date |> date("HUMAN_DATE") }}</date>{{ /if }}
 			{{ if item.tags && item.tags.length > 0 -}}
 				<div class="section-link-text-tags" role="list">
 					{{- for tag of item.tags }}

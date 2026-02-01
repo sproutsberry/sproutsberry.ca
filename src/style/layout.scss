@@ -69,19 +69,19 @@ body {
 				text-decoration: inherit;
 				font-weight: inherit;
 
-				display: flex;
-				flex-direction: row;
-
 				&:hover {
 					transform: translate(3px, 3px);
 					box-shadow: 2px 2px var(--color-border);
 				}
 
 				.section-link-text {
-					position: relative;
-					display: flex;
-					flex-direction: column;
-					flex-grow: 1;
+					.section-link-text-date {
+						float: right;
+						padding: 3px 6px;
+						background: color-mix(in srgb, var(--color-foreground) 5%, transparent);
+						color: color-mix(in srgb, var(--color-foreground) 50%, transparent);
+						font-size: 14px;
+					}
 
 					h1 {
 						margin: 0;
@@ -90,19 +90,9 @@ body {
 
 					p {
 						margin: 0;
-						margin-top: 6px;
+						margin-top: 8px;
 						font-size: 20px;
 						opacity: 60%;
-					}
-
-					.section-link-text-date {
-						position: absolute;
-						right: 0;
-						top: 0;
-						padding: 3px 6px;
-						background: color-mix(in srgb, var(--color-foreground) 5%, transparent);
-						color: color-mix(in srgb, var(--color-foreground) 50%, transparent);
-						font-size: 14px;
 					}
 
 					.section-link-text-tags {
@@ -111,7 +101,7 @@ body {
 						gap: 20px;
 						opacity: 40%;
 						font-size: 18px;
-						margin-top: 11px;
+						margin-top: 12px;
 
 						svg {
 							width: 20px;
