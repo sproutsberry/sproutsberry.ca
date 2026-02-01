@@ -4,6 +4,8 @@ noSpaceUnits:
 - ml
 - tsp
 - tbsp
+linkUnits:
+  ge: https://en.wikipedia.org/wiki/Ge_(unit)
 ---
 
 {{- function renderFixedValue(value) -}}
@@ -26,13 +28,17 @@ noSpaceUnits:
 {{- function renderQuantity(quantity) -}}
 	{{- renderValue(quantity.value || quantity.quantity) -}}
 	{{ if quantity.unit -}}
-		{{- if !noSpaceUnits.includes(quantity.unit.toLowerCase()) }} {{ /if -}}
-		{{- quantity.unit -}}
+		{{- if !noSpaceUnits.includes(quantity.unit) }} {{ /if -}}
+		{{- if linkUnits[quantity.unit] -}}
+			<a href="{{linkUnits[quantity.unit]}}">{{- quantity.unit -}}</a>
+		{{- else -}}
+			{{- quantity.unit -}}
+		{{- /if -}}
 	{{- /if }}
 {{- /function -}}
 
 {{- function renderItem(item, quantity) -}}
-	{{- if quantity -}} {{ renderQuantity(quantity) }} {{ /if -}} {{ item.name |> capitalCase }}
+	{{- if quantity -}} {{ renderQuantity(quantity) }} {{ /if -}} {{ item.name }}
 {{- /function -}}
 {{- function renderTimer(timer) -}}
 	{{ renderValue(timer.duration) }} {{ timer.unit }}
