@@ -1,11 +1,14 @@
 ---
-noSpaceUnits:
+abbreviatedUnits:
 - l
 - ml
 - tsp
 - tbsp
+- g
+- kg
+- mg
 linkUnits:
-  ge: https://en.wikipedia.org/wiki/Ge_(unit)
+  go: https://en.wikipedia.org/wiki/Ge_(unit)#Volume
 ---
 
 {{- function renderFixedValue(value) -}}
@@ -28,7 +31,7 @@ linkUnits:
 {{- function renderQuantity(quantity) -}}
 	{{- renderValue(quantity.value || quantity.quantity) -}}
 	{{ if quantity.unit -}}
-		{{- if !noSpaceUnits.includes(quantity.unit) }} {{ /if -}}
+		{{- if !abbreviatedUnits.includes(quantity.unit) }} {{ /if -}}
 		{{- if linkUnits[quantity.unit] -}}
 			<a href="{{linkUnits[quantity.unit]}}">{{- quantity.unit -}}</a>
 		{{- else -}}
