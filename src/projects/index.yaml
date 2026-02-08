@@ -17,9 +17,9 @@ list:
       title: vencord-subsonic-rpc
       description: Quick and dirty fork of my **vencord-jellyfin-rpc** that works with any Subsonic-compatible media server
       tags:
+      - Deprecated
       - Plugin
       - TypeScript
-      - Prototype
     - url: https://codeberg.org/sprouts/vencord-jellyfin-rpc
       title: vencord-jellyfin-rpc
       description: Plugin for Vencord that displays your Jellyfin status directly on your Discord profile

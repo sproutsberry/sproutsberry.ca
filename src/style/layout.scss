@@ -99,17 +99,20 @@ body {
 						display: flex;
 						flex-direction: row;
 						gap: 20px;
-						opacity: 40%;
 						font-size: 18px;
 						margin-top: 14px;
 
-						svg {
-							width: 20px;
-							margin-right: 4px;
+						span {
+							color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
 							
-							// Hacky way to get icons to look right
-							&.lucide { vertical-align: -25% }
-							&.simpleicons { vertical-align: -18% }
+							svg {
+								width: 20px;
+								margin-right: 4px;
+								
+								// Hacky way to get icons to look right
+								&.lucide { vertical-align: -25% }
+								&.simpleicons { vertical-align: -18% }
+							}
 						}
 					}
 				}

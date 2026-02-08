@@ -11,9 +11,9 @@ display: list
 			{{ if item.tags && item.tags.length > 0 -}}
 				<div class="section-link-text-tags" role="list">
 					{{- for tag of item.tags }}
-						<span role="listitem">
-							{{ set tagIcon = tagIcons[tag.toLowerCase()] }}
-							{{ if tagIcon }}<img src="{{ tagIcon |> icon("lucide") }}" inline>{{ /if }}
+						{{ set data = tagData[tag.toLowerCase()] }}
+						<span role="listitem" {{ if data.color }}style="color: {{ data.color }}"{{ /if }}>
+							{{ if data.icon }}<img src="{{ data.icon |> icon("lucide") }}" inline>{{ /if }}
 							{{ tag }}
 						</span>
 					{{ /for -}}
