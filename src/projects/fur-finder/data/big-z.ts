@@ -309,6 +309,38 @@ export default {
 					{ name: "Brown", hex: "#2e2516", url: "?variant=51027266634035" },
 				],
 			},
+			// https://bigzfabric.com/pages/fur-for-furries-by-furries
+			{
+				// Replacing Short Shag
+				name: "Teddy",
+				pile: 25,
+				url: "/products/short-shag-teddy-faux-fur",
+				children: [
+					{ name: "White", hex: "#e1e0e5", url: "?variant=53081303253299" },
+					{ name: "Red", hex: "#cb1400", url: "?variant=53081303286067" },
+					{ name: "Cocoa", hex: "#574a3a", url: "?variant=53081303318835" },
+					{ name: "Navy Blue", hex: "#32454e", url: "?variant=53081303351603" },
+					{ name: "Grape", hex: "#76137b", url: "?variant=53081303384371" },
+					{ name: "Charcoal", hex: "#282c2f", url: "?variant=53081303417139" },
+				],
+			},
+			{
+				name: "Flokati",
+				pile: 80,
+				url: "/products/lions-mane-flokati-long-pile-faux-fur",
+				children: [
+					{ name: "White", hex: "#e9e4da", url: "?variant=53081164972339" },
+					{ name: "Black", hex: "#0a0b08", url: "?variant=53081165005107" },
+					{ name: "Ivory", hex: "#dbe2b7", url: "?variant=53081165037875" },
+					{ name: "Blonde", hex: "#eac189", url: "?variant=53081165070643" },
+					{ name: "Charcoal", hex: "#4b5753", url: "?variant=53081165103411" },
+					{ name: "Light Brown", hex: "#4c2d1c", url: "?variant=53081165136179" },
+					{ name: "Platinum", hex: "#c2c4c8", url: "?variant=53081165168947" },
+					{ name: "Navy Blue", hex: "#232d40", url: "?variant=53081165201715" },
+					{ name: "Saddle", hex: "#a06623", url: "?variant=53081165234483" },
+					{ name: "Cafe", hex: "#72421b", url: "?variant=53081165267251" },
+				],
+			},
 		],
 	},
 }
