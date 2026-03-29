@@ -92,15 +92,16 @@ date: git Last Modified
 ## 3D Printing
 
 - [RefMaker](https://refmaker.app/) - Scaling/fitting tool for 3D-printed helmets and other headwear
-- [MeshyPixel](https://www.meshypixel.com/) - SVG converter, mesh splitter, and some other useful tools
+- [PlainMesh](https://www.plainmesh.com/) - Various mesh generation tools
 
-## Crafts
+## Sewing
 
 ### Fursuit Making
 
 - ⭐ [Matrices](https://www.matrices.net/tutorials.htm) - Incredibly descriptive, in-depth tutorials for fursuit making and other preliminary topics
 - [fursuitmak.ing](https://fursuitmak.ing/) - Fursuit making tutorials and resources, with a focus on modern techniques such as 3D printing. Seems a little abandoned, but still a nice resource
 - [FursuitMaterials](https://fursuitmaterials.com/) - Mega list of vendors for fursuit-related supplies
+- [TeacupLion on YouTube](https://youtube.com/playlist?list=PLHTLkR-10neQnIKq5dSj3qTFwfhyh7n_2) - Tutorials for niche fursuit techniques
 
 #### Patterns & Models
 
@@ -110,6 +111,10 @@ date: git Last Modified
 
 - [Plushify](https://plushify.net/) - Automated tool for rough prototyping of plushies from 3D models
 - [Diffeomorphism](https://www.deviantart.com/diffeomorphism/gallery/47561066/patterns-and-tutorials) - Tutorials and introductions to plush making and forms from scratch
+
+#### Patterns & Models
+
+- 💲[Choly Knight](https://cholyknight.com/) - Large collection of free and paid plushie patterns
 
 ---
 
