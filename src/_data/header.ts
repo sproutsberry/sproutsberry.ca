@@ -6,6 +6,5 @@ type Item = {
 
 export default [
 	{ name: "projects", path: "/projects" },
-	{ name: "recipes", path: "/recipes" },
 	{ name: "garden", path: "/garden", special: true },
 ] as Item[]
