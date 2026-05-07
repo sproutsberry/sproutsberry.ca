@@ -5,6 +5,7 @@ to = "$0/"
 [[redirects]]
 from = "^/projects/fur-finder"
 to = "/tools/fur-picker"
+permanent = true
 
 [[headers]]
 name = "cache-control"
