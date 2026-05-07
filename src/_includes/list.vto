@@ -2,7 +2,7 @@
 layout: base.vto
 display: list
 ---
-{{- function renderItem(item) -}}
+{{- function renderLink(item) -}}
 	<a class="section section-link" href="{{ item.url }}">
 		<div class="section-link-text">
 			{{ if item.date }}<date class="section-link-text-date">{{ item.date |> date("HUMAN_DATE") }}</date>{{ /if }}
@@ -30,16 +30,23 @@ display: list
 	</div>
 {{ /function }}
 
-{{ if list.type === "data" -}}
-	{{ for group of list.data }}
-		{{ renderSeparator(group.name) }}
-		{{ for item of group.items }}
-			{{ renderItem(item) }}
+{{- function renderData(data) -}}
+	{{- if data.type === "page" -}}
+		{{- set page = search.page("url^=" + data.url) -}}
+		{{ renderLink(page) }}
+	{{- else if data.type === "list" -}}
+		{{ if data.name }}{{ renderSeparator(data.name) }}{{ /if }}
+		{{ for item of data.data }}
+			{{ renderData(item) }}
 		{{ /for }}
-	{{ /for }}
-{{- else if list.type === "search" -}}
-	{{- set items = search.pages(list.query, list.sort).filter(page => page.url !== url) -}}
-	{{- for item of items -}}
-		{{ renderItem(item) }}
-	{{- /for -}}
-{{- /if }}
+	{{- else if data.type === "search" -}}
+		{{- set pages = search.pages(data.query, data.sort).filter(page => page.url !== url) -}}
+		{{- for page of pages -}}
+			{{ renderLink(page) }}
+		{{- /for -}}
+	{{- else -}}
+		{{ renderLink(data) }}
+	{{- /if }}
+{{- /function -}}
+
+{{- renderData(content) -}}

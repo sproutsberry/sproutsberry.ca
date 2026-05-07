@@ -1,18 +1,16 @@
 layout: list.vto
 title: projects
-list:
-  type: data
+content:
+  type: list
   data:
-  - name: 2026
-    items:
-    - url: ./fur-finder
-      title: Fur Finder
-      description: Color picker for faux fur vendors with Lab matching, advanced filters, and color entry
-      tags:
-      - Web
-      - TypeScript
-  - name: 2025
-    items:
+  - type: list
+    name: 2026
+    data:
+    - type: page
+      url: /tools/fur-picker
+  - type: list
+    name: 2025
+    data:
     - url: https://codeberg.org/sprouts/vencord-subsonic-rpc
       title: vencord-subsonic-rpc
       description: Quick and dirty fork of my **vencord-jellyfin-rpc** that works with any Subsonic-compatible media server

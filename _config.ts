@@ -58,7 +58,7 @@ site.add("style/style.scss", "style.css")
 site.copy("assets")
 site.copy("xmit.toml")
 
-site.add("projects/fur-finder/script.ts")
-site.add("projects/fur-finder/style.scss")
+site.add("tools/fur-picker/script.ts")
+site.add("tools/fur-picker/style.scss")
 
 export default site

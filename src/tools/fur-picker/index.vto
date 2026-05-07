@@ -1,12 +1,19 @@
 ---
 layout: base.vto
 display: article
-title: Fur Finder
-description: A feature-rich color picker for faux fur vendors
+title: Fur Picker
+description: Color picker for faux fur vendors with Lab matching, advanced filters, and color entry
 date: git Last Modified
+tags:
+- Web
+- TypeScript
 ---
 <section class="section section-text">
-	<h1>{{ title }}</h1>
+	<section class="metadata" aria-label="metadata">
+		<h1 class="metadata-title">{{ title }}</h1>
+		<p class="metadata-description">{{ description }}</p>
+	</section>
+
 	<div id="finder-loading">
 		<p>
 			<img src="{{ "loader" |> icon("lucide") }}" inline>

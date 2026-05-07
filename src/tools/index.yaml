@@ -1,0 +1,7 @@
+layout: list.vto
+title: projects
+content:
+  type: list
+  data:
+  - type: page
+    url: /tools/fur-picker

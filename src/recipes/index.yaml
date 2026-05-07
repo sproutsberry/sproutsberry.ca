@@ -1,6 +1,0 @@
-layout: list.vto
-title: recipes
-list:
-  type: search
-  query: url^=/recipes/
-  sort: date=desc

@@ -9,6 +9,7 @@ export default {
 	plugin: { icon: "plug" },
 
 	// Food
+	recipe: { icon: "scroll-text" },
 	meal: { icon: "hamburger" },
 	snack: { icon: "apple" },
 	dessert: { icon: "cake-slice" },

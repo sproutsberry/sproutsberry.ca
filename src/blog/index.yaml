@@ -1,0 +1,13 @@
+layout: list.vto
+title: recipes
+content:
+  type: list
+  data:
+  - type: page
+    url: /blog/garden
+  - type: list
+    name: Recipes
+    data:
+    - type: search
+      query: Recipe
+      sort: date=desc
