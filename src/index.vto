@@ -13,31 +13,39 @@ socials:
 - name: Printables
   icon: printables
   url: https://www.printables.com/@sprouts_3865185
-style: |
-  header .header-berry {
-    right: 20px;
-    top: 30px;
-    height: 185px;
-  }
-
-  .social-links {
-    display: flex;
-    flex-direction: row;
-    gap: 12px;
-
-    > a {
-      fill: var(--color-foreground);
-      opacity: 50%;
-  
-      &:hover {
-        fill: var(--color-primary);
-        opacity: 100%;
-      }
-  
-      svg { width: 28px }
-    }
-  }
 ---
+<style>
+	.social-links {
+		display: flex;
+		flex-direction: row;
+		gap: 12px;
+
+		> a {
+			fill: var(--color-foreground);
+			opacity: 50%;
+
+			&:hover {
+				fill: var(--color-primary);
+				opacity: 100%;
+			}
+
+			svg { width: 28px }
+		}
+	}
+
+	.character {
+		position: absolute;
+		right: 20px;
+		bottom: 100%;
+		width: auto;
+		height: 180px;
+		z-index: 1;
+
+		@media screen and (max-width: $width) { right: 30px }
+		@media screen and (max-width: 600px) { display: none }
+	}
+</style>
+
 {{ set text }}
 # welcome to my site!
 
@@ -58,4 +66,6 @@ not sure where to start? check out my [garden](/blog/garden)!
 			</a>
 		{{ /for }}
 	</div>
+
+	<img class="character" alt="my character" title="art by uglyinpinkk" src="/assets/character.png">
 </section>

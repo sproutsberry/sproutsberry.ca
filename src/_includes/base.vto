@@ -21,7 +21,6 @@
 		<meta property="og:type" content="website" />
 
 		<link rel="canonical" href="{{ metaURL }}">
-		{{ if style }} <style>{{ style }}</style> {{ /if }}
 	</head>
 
 	<body>
@@ -44,23 +43,6 @@
 						</a>
 					{{ /for }}
 				</nav>
-				<a href="#" id="change-theme" aria-label="change theme">
-					<img class="header-berry" alt="berry" src="/assets/berry.svg">
-				</a>
-				<script type="module">
-					const html = document.documentElement
-					function setTheme(theme) {
-						html.classList.remove("light")
-						html.classList.remove("dark")
-						html.classList.add(theme)
-						localStorage.setItem("theme", theme)
-					}
-					setTheme(localStorage.getItem("theme"))
-					document.getElementById("change-theme").addEventListener("click", event => {
-						event.preventDefault()
-						setTheme(html.classList.contains("dark") ? "light" : "dark")
-					})
-				</script>
 			</header>
 
 			<main class="display-{{ display }}">
@@ -69,9 +51,31 @@
 
 			<footer>
 				<span class="credit">built with <a href="https://lume.land/">lume</a> & served with <a href="https://xmit.co/">xmit</a></span>
-				<a class="source" href="{{ site.source |> urlResolve("." + page.src.entry.path) }}">
-					<img src="{{ "code-xml" |> icon("lucide") }}" inline>
-				</a>
+				<div class="icons">
+					<a href="{{ site.source |> urlResolve("." + page.src.entry.path) }}" title="source code for this page">
+						<img src="{{ "code-xml" |> icon("lucide") }}" inline>
+					</a>
+
+					<a id="theme-toggle" href="#" title="toggle theme">
+						<img id="theme-toggle-light" src="{{ "moon" |> icon("lucide") }}" inline>
+						<img id="theme-toggle-dark" src="{{ "sun" |> icon("lucide") }}" inline>
+						
+						<script type="module">
+							const html = document.documentElement
+							function setTheme(theme) {
+								html.classList.remove("light")
+								html.classList.remove("dark")
+								html.classList.add(theme)
+								localStorage.setItem("theme", theme)
+							}
+							setTheme(localStorage.getItem("theme"))
+							document.getElementById("theme-toggle").addEventListener("click", event => {
+								event.preventDefault()
+								setTheme(html.classList.contains("dark") ? "light" : "dark")
+							})
+						</script>
+					</a>
+				</div>
 			</footer>
 		</div>
 	</body>

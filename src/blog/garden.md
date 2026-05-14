@@ -119,6 +119,18 @@ date: git Last Modified
 
 ---
 
+# Substances
+
+## Psychoactive
+
+- ⭐ [TrippyWiki](https://trippywiki.com/) - Detailed information on psychoactive substances and safe use
+
+## Health
+
+- ⭐ [SuppleWiki](https://supplewiki.com/) - Evidence-backed information on OTC suppliments
+
+---
+
 # YouTube
 
 ## Tech
