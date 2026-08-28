@@ -27,7 +27,7 @@ const site = lume({
 })
 
 site.use(robotsPlugin({
-	disallow: [ "GPTBot", "ClaudeBot" ],
+	disallow: [ "GPTBot" ], // GPT is cringe
 }))
 site.use(googleFontsPlugin({
 	fonts: {
@@ -56,6 +56,7 @@ site.filter("outdent", outdent.string)
 
 site.add("style/style.scss", "style.css")
 site.copy("assets")
+site.add([ ".jpg" ])
 site.copy("xmit.toml")
 
 site.add("tools/fur-picker/script.ts")
