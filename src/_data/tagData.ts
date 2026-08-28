@@ -2,6 +2,13 @@ export default {
 	prototype: { icon: "wrench" },
 	deprecated: { icon: "clock-alert", color: "var(--color-primary)" },
 
+	// Types
+	article: { icon: "newspaper", hidden: true },
+	recipe: { icon: "scroll-text", hidden: true },
+
+	// Article
+	review: { icon: "message-circle" },
+
 	// Code
 	javascript: { icon: "code" },
 	typescript: { icon: "code" },
@@ -9,7 +16,6 @@ export default {
 	plugin: { icon: "plug" },
 
 	// Food
-	recipe: { icon: "scroll-text" },
 	meal: { icon: "hamburger" },
 	snack: { icon: "apple" },
 	dessert: { icon: "cake-slice" },

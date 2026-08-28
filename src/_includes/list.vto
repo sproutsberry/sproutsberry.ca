@@ -12,10 +12,12 @@ display: list
 				<div class="section-link-text-tags" role="list">
 					{{- for tag of item.tags }}
 						{{ set data = tagData[tag.toLowerCase()] }}
-						<span role="listitem" {{ if data.color }}style="color: {{ data.color }}"{{ /if }}>
-							{{ if data.icon }}<img src="{{ data.icon |> icon("lucide") }}" inline>{{ /if }}
-							{{ tag }}
-						</span>
+						{{ if !data.hidden }}
+							<span role="listitem" {{ if data.color }}style="color: {{ data.color }}"{{ /if }}>
+								{{ if data.icon }}<img src="{{ data.icon |> icon("lucide") }}" inline>{{ /if }}
+								{{ tag }}
+							</span>
+						{{ /if }}
 					{{ /for -}}
 				</div>
 			{{- /if }}

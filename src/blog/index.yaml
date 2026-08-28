@@ -6,6 +6,12 @@ content:
   - type: page
     url: /blog/garden
   - type: list
+    name: Posts
+    data:
+    - type: search
+      query: Article
+      sort: date=desc
+  - type: list
     name: Recipes
     data:
     - type: search

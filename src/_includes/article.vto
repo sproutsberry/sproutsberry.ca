@@ -9,5 +9,9 @@ display: article
 		<time class="metadata-date">{{ date |> date("HUMAN_DATE") }}</time>
 	</section>
 
-	{{ content }}
+	{{ if image }}<img class="hero" src="{{ image }}">{{ /if }}
+
+	<article>
+		{{ content }}
+	</article>
 </section>

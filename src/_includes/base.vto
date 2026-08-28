@@ -19,6 +19,7 @@
 		<meta property="og:title" content="{{ title }}" />
 		<meta property="og:description" content="{{ metaDescription }}" />
 		<meta property="og:type" content="website" />
+		{{ if image }}<meta property="og:image" content="{{ metaURL |> urlResolve(image) }}" />{{ /if }}
 
 		<link rel="canonical" href="{{ metaURL }}">
 	</head>
