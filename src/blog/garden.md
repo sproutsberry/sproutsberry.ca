@@ -81,10 +81,9 @@ date: git Last Modified
 # Recipes
 
 - ⭐ [Adam Ragusea](https://www.youtube.com/@aragusea) - Recipes that a middle-aged class-conscious journalist guy makes at home on a regular basis. I started cooking with these!
-- [Protein Indeficient Vegan](https://proteindeficientvegan.com/) - Simple protein-first vegan recipe collection
 - [Thee Burger Dude](https://theeburgerdude.com/) - Vegan recipes for American diner-style food that would typically be meat-focused
 - [ZardyPlants](https://zardyplants.com/)
-- [Live Eat Learn](https://www.liveeatlearn.com/)
+- [Bread Dad](https://breaddad.com) - Simple beginner-friendly recipes for bread machines and other breads
 
 ---
 
