@@ -19,7 +19,8 @@
 		<meta property="og:title" content="{{ title }}" />
 		<meta property="og:description" content="{{ metaDescription }}" />
 		<meta property="og:type" content="website" />
-		{{ if image }}<meta property="og:image" content="{{ metaURL |> urlResolve(image) }}" />{{ /if }}
+		{{ if image }}<meta name="og:image" content="{{ metaURL |> urlResolve(image) }}" />{{ /if }}
+		{{ if imageType === "large" }}<meta name="twitter:card" content="summary_large_image"/>{{ /if }}
 
 		<link rel="canonical" href="{{ metaURL }}">
 	</head>
