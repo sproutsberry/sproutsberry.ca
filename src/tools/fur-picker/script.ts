@@ -42,13 +42,23 @@ function checkRange(value: number | number[], range: Range ) {
 	}
 }
 
-function onRelativeClick(element: HTMLElement, handler: (x: number, y: number) => void) {
-	element.addEventListener("pointerdown", event => {
+function onRelativePointer(element: HTMLElement, handler: (x: number, y: number) => void) {
+	const onEvent = (event: PointerEvent) => {
 		const rect = element.getBoundingClientRect()
 		handler(
 			(event.clientX - rect.left) / rect.width,
 			(event.clientY - rect.top) / rect.height
 		)
+	}
+
+	element.addEventListener("pointerdown", event => {
+		if (event.button === 0) {
+			element.setPointerCapture(event.pointerId)
+			onEvent(event)
+		}
+	})
+	element.addEventListener("pointermove", event => {
+		if (element.hasPointerCapture(event.pointerId)) onEvent(event)
 	})
 }
 
@@ -301,14 +311,14 @@ store.subscribe(() => {
 	pickerElement.style = `--hue: ${hue}; --saturation: ${saturation}; --value: ${value}`
 })
 
-onRelativeClick(document.getElementById("map-saturation-value")!, (x, y) => {
+onRelativePointer(document.getElementById("map-saturation-value")!, (x, y) => {
 	store.dispatch(slice.actions.setHSVPartial({
 		saturation: x*100,
 		value: (1-y)*100,
 	}))
 })
 
-onRelativeClick(document.getElementById("map-hue")!, (_x, y) => {
+onRelativePointer(document.getElementById("map-hue")!, (_x, y) => {
 	store.dispatch(slice.actions.setHSVPartial({
 		hue: y*360,
 	}))

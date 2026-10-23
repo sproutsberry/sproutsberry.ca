@@ -28,6 +28,7 @@ $compact-width: 800px;
 			> * {
 				position: relative;
 				cursor: pointer;
+				touch-action: none;
 				border: 1px solid var(--color-foreground);
 				box-sizing: border-box;
 
