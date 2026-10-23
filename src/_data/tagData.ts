@@ -8,6 +8,7 @@ export default {
 
 	// Article
 	review: { icon: "message-circle" },
+	guide: { icon: "book-open-text" },
 
 	// Code
 	javascript: { icon: "code" },
