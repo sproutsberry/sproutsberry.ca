@@ -46,8 +46,8 @@ function onRelativePointer(element: HTMLElement, handler: (x: number, y: number)
 	const onEvent = (event: PointerEvent) => {
 		const rect = element.getBoundingClientRect()
 		handler(
-			(event.clientX - rect.left) / rect.width,
-			(event.clientY - rect.top) / rect.height
+			clamp((event.clientX - rect.left) / rect.width, 0, 1),
+			clamp((event.clientY - rect.top) / rect.height, 0, 1)
 		)
 	}
 
