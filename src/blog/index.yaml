@@ -1,19 +1,6 @@
 layout: list.vto
 title: blog
 content:
-  type: list
-  data:
-  - type: page
-    url: /blog/garden
-  - type: list
-    name: Posts
-    data:
-    - type: search
-      query: Article
-      sort: date=desc
-  - type: list
-    name: Recipes
-    data:
-    - type: search
-      query: Recipe
-      sort: date=desc
+  type: search
+  query: Article
+  sort: date=desc

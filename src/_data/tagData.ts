@@ -4,9 +4,9 @@ export default {
 
 	// Types
 	article: { icon: "newspaper", hidden: true },
-	recipe: { icon: "scroll-text", hidden: true },
-
+	
 	// Article
+	recipe: { icon: "scroll-text" },
 	review: { icon: "message-circle" },
 	guide: { icon: "book-open-text" },
 
