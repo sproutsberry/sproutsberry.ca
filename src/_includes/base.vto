@@ -70,7 +70,7 @@
 								html.classList.add(theme)
 								localStorage.setItem("theme", theme)
 							}
-							setTheme(localStorage.getItem("theme"))
+							setTheme(localStorage.getItem("theme") ?? "light")
 							document.getElementById("theme-toggle").addEventListener("click", event => {
 								event.preventDefault()
 								setTheme(html.classList.contains("dark") ? "light" : "dark")
