@@ -2,16 +2,17 @@
 layout: base.vto
 display: article
 ---
-<section class="section section-text">
+
+<section class="section section-image">
+	<img src="{{ image }}">
+
 	<section class="metadata" aria-label="metadata">
 		<h1 class="metadata-title">{{ title }}</h1>
 		<p class="metadata-description">{{ description }}</p>
 		<time class="metadata-date">{{ date |> date("HUMAN_DATE") }}</time>
 	</section>
-
-	{{ if image }}<img class="hero" src="{{ image }}">{{ /if }}
-
-	<article>
-		{{ content }}
-	</article>
 </section>
+
+<article class="section section-text">
+	{{ content }}
+</article>

@@ -64,12 +64,20 @@ body {
 			box-shadow: 5px 5px var(--color-border);
 			border: 1px solid var(--color-border);
 			border-radius: 8px;
+			@media screen and (max-width: $width) { border-radius: 0 }
 
 			&.section-text {
 				padding: 30px;
 				
 				> *:first-child { margin-top: 0 }
 				> *:last-child { margin-bottom: 0 }
+			}
+
+			&.section-image {
+				display: flex;
+				overflow: hidden;
+
+				img { width: 100% }
 			}
 
 			&.section-link {
@@ -87,6 +95,7 @@ body {
 					.section-link-text-date {
 						float: right;
 						padding: 3px 6px;
+						border-radius: 2px;
 						background: color-mix(in srgb, var(--color-foreground) 5%, transparent);
 						color: color-mix(in srgb, var(--color-foreground) 50%, transparent);
 						font-size: 14px;

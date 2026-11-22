@@ -1,9 +1,16 @@
-.section-text {
+.section-image {
 	.metadata {
-		margin-bottom: 30px;
+		position: absolute;
+		bottom: 0;
+		padding: 30px;
+		
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
+
+		color: white;
+		background: linear-gradient(transparent, black);
+		border-radius: 8px;
 
 		.metadata-title {
 			font-size: 32px;
@@ -22,12 +29,9 @@
 			opacity: 80%;
 		}
 	}
+}
 
-	.hero {
-		width: 100%;
-		border-radius: 8px;
-	}
-
+.section-text {
 	h1 { font-size: 36px; font-weight: 700 }
 	h2 { font-size: 28px; font-weight: 600 }
 	h3 { font-size: 23px; font-weight: 600 }
