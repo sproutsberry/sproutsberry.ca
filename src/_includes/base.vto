@@ -26,8 +26,8 @@
 	</head>
 
 	<body>
-		<div class="content">
-			<header>
+		<div class="layout">
+			<header class="header">
 				<a role="heading" class="header-title" href="/">
 					<span class="primary">sprouts'</span> <span class="secondary">website!</span>
 				</a>
@@ -47,11 +47,11 @@
 				</nav>
 			</header>
 
-			<main class="display-{{ display }}">
+			<main class="content display-{{ display }}">
 				{{ content }}
 			</main>
 
-			<footer>
+			<footer class="footer">
 				<span class="credit">built with <a href="https://lume.land/">lume</a> & served with <a href="https://xmit.co/">xmit</a></span>
 				<div class="icons">
 					<a href="{{ site.source |> urlResolve("." + page.src.entry.path) }}" title="source code for this page">

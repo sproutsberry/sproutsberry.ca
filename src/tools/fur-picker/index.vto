@@ -9,11 +9,7 @@ tags:
 - TypeScript
 ---
 <section class="section section-text">
-	<section class="metadata" aria-label="metadata">
-		<h1 class="metadata-title">{{ title }}</h1>
-		<p class="metadata-description">{{ description }}</p>
-	</section>
-
+	{{ comp.metadata({ title, description }) }}
 	<div id="finder-loading">
 		<p>
 			<img src="{{ "loader" |> icon("lucide") }}" inline>

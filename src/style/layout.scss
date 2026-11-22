@@ -25,7 +25,7 @@ body {
 	background-position: 0 0, calc(#{$spacing} * #{$size}) calc(#{$spacing} * #{$size});
 }
 
-.content {
+.layout {
 	width: 100%;
     max-width: $width;
 	min-height: 100vh;
@@ -35,7 +35,7 @@ body {
 	flex-direction: column;
 	justify-content: center;
 
-	main {
+	.content {
 		display: flex;
 		flex-direction: column;
 
@@ -72,9 +72,14 @@ body {
 				
 				> *:first-child { margin-top: 0 }
 				> *:last-child { margin-bottom: 0 }
+
+				.metadata {
+					margin-bottom: 30px;
+				}
 			}
 
 			&.section-image {
+				min-height: 250px; // Fallback for image loading
 				display: flex;
 				overflow: hidden;
 
@@ -129,12 +134,12 @@ body {
 	}
 }
 
-header, footer {
+.header, .footer {
 	padding: $padding-full 0;
 	@media screen and (max-width: $width) { padding: $padding-compact }
 }
 
-header {
+.header {
 	position: relative;
 
 	.header-title {
@@ -189,7 +194,7 @@ header {
 	}
 }
 
-footer {
+.footer {
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;

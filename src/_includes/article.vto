@@ -2,13 +2,11 @@
 layout: base.vto
 display: article
 ---
-
-<section class="section section-image">
+<header class="section section-image" aria-label="article information">
 	<img src="{{ image }}">
-
 	{{ await comp.metadata({ title, description, date, tags }) }}
-</section>
+</header>
 
-<article class="section section-text">
+<div class="section section-text">
 	{{ content }}
-</article>
+</div>
