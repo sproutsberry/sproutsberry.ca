@@ -1,6 +1,7 @@
 $width: 960px;
 $padding-compact: 24px;
 $padding-full: 32px;
+$padding-content: 30px;
 
 html, body {
 	padding: 0;
@@ -67,7 +68,7 @@ body {
 			@media screen and (max-width: $width) { border-radius: 0 }
 
 			&.section-text {
-				padding: 30px;
+				padding: $padding-content;
 				
 				> *:first-child { margin-top: 0 }
 				> *:last-child { margin-bottom: 0 }
@@ -78,6 +79,20 @@ body {
 				overflow: hidden;
 
 				img { width: 100% }
+
+				.metadata {
+					position: absolute;
+					bottom: 0;
+					padding: $padding-content;
+					* { color: white }; // hack?
+					--color-foreground: white;
+					background: linear-gradient(transparent, color-mix(black 50%, transparent));
+
+					date {
+						right: $padding-content;
+						bottom: $padding-content;
+					}
+				}
 			}
 
 			&.section-link {
@@ -89,50 +104,6 @@ body {
 				&:hover {
 					transform: translate(3px, 3px);
 					box-shadow: 2px 2px var(--color-border);
-				}
-
-				.section-link-text {
-					.section-link-text-date {
-						float: right;
-						padding: 3px 6px;
-						border-radius: 2px;
-						background: color-mix(in srgb, var(--color-foreground) 5%, transparent);
-						color: color-mix(in srgb, var(--color-foreground) 50%, transparent);
-						font-size: 14px;
-					}
-
-					h1 {
-						margin: 0;
-						font-size: 32px;
-					}
-
-					p {
-						margin: 0;
-						margin-top: 10px;
-						font-size: 20px;
-						opacity: 60%;
-					}
-
-					.section-link-text-tags {
-						display: flex;
-						flex-direction: row;
-						gap: 20px;
-						font-size: 18px;
-						margin-top: 14px;
-
-						span {
-							color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
-							
-							svg {
-								width: 20px;
-								margin-right: 4px;
-								
-								// Hacky way to get icons to look right
-								&.lucide { vertical-align: -25% }
-								&.simpleicons { vertical-align: -18% }
-							}
-						}
-					}
 				}
 			}
 		}

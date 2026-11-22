@@ -1,0 +1,47 @@
+.metadata {
+	position: relative;
+
+	date {
+		position: absolute;
+		right: 0;
+		padding: 3px 6px;
+		border-radius: 4px;
+		background: color-mix(in srgb, var(--color-foreground) 5%, transparent);
+		border: 1px solid color-mix(in srgb, var(--color-foreground) 15%, transparent);
+		color: color-mix(in srgb, var(--color-foreground) 75%, transparent);
+		font-size: 14px;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: 32px;
+	}
+
+	p {
+		margin: 0;
+		margin-top: 10px;
+		font-size: 20px;
+		color: color-mix(in srgb, var(--color-foreground) 60%, transparent);
+	}
+
+	.metadata-tags {
+		display: flex;
+		flex-direction: row;
+		gap: 20px;
+		font-size: 18px;
+		margin-top: 14px;
+
+		span {
+			color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+			
+			svg {
+				width: 20px;
+				margin-right: 4px;
+				
+				/* Hacky way to get icons to look right */
+				&.lucide { vertical-align: -25% }
+				&.simpleicons { vertical-align: -18% }
+			}
+		}
+	}
+}

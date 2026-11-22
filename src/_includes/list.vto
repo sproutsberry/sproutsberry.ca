@@ -2,26 +2,9 @@
 layout: base.vto
 display: list
 ---
-{{- function renderLink(item) -}}
+{{- async function renderLink(item) -}}
 	<a class="section section-link" href="{{ item.url }}">
-		<div class="section-link-text">
-			{{ if item.date }}<date class="section-link-text-date">{{ item.date |> date("HUMAN_DATE") }}</date>{{ /if }}
-			<h1>{{ item.title }}</h1>
-			{{ if item.description }}<p>{{ item.description |> md }}</p>{{ /if }}
-			{{ if item.tags && item.tags.length > 0 -}}
-				<div class="section-link-text-tags" role="list">
-					{{- for tag of item.tags }}
-						{{ set data = tagData[tag.toLowerCase()] }}
-						{{ if !data.hidden }}
-							<span role="listitem" {{ if data.color }}style="color: {{ data.color }}"{{ /if }}>
-								{{ if data.icon }}<img src="{{ data.icon |> icon("lucide") }}" inline>{{ /if }}
-								{{ tag }}
-							</span>
-						{{ /if }}
-					{{ /for -}}
-				</div>
-			{{- /if }}
-		</div>
+		{{ await comp.metadata(item) }}
 	</a>
 {{ /function }}
 
@@ -32,23 +15,23 @@ display: list
 	</div>
 {{ /function }}
 
-{{- function renderData(data) -}}
+{{- async function renderData(data) -}}
 	{{- if data.type === "page" -}}
 		{{- set page = search.page("url^=" + data.url) -}}
-		{{ renderLink(page) }}
+		{{ await renderLink(page) }}
 	{{- else if data.type === "list" -}}
 		{{ if data.name }}{{ renderSeparator(data.name) }}{{ /if }}
 		{{ for item of data.data }}
-			{{ renderData(item) }}
+			{{ await renderData(item) }}
 		{{ /for }}
 	{{- else if data.type === "search" -}}
 		{{- set pages = search.pages(data.query, data.sort).filter(page => page.url !== url) -}}
 		{{- for page of pages -}}
-			{{ renderLink(page) }}
+			{{ await renderLink(page) }}
 		{{- /for -}}
 	{{- else -}}
-		{{ renderLink(data) }}
+		{{ await renderLink(data) }}
 	{{- /if }}
 {{- /function -}}
 
-{{- renderData(content) -}}
+{{- await renderData(content) -}}

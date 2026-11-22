@@ -6,11 +6,7 @@ display: article
 <section class="section section-image">
 	<img src="{{ image }}">
 
-	<section class="metadata" aria-label="metadata">
-		<h1 class="metadata-title">{{ title }}</h1>
-		<p class="metadata-description">{{ description }}</p>
-		<time class="metadata-date">{{ date |> date("HUMAN_DATE") }}</time>
-	</section>
+	{{ await comp.metadata({ title, description, date, tags }) }}
 </section>
 
 <article class="section section-text">

@@ -1,0 +1,20 @@
+
+
+<div class="metadata">
+    {{ if date }}<date>{{ date |> date("HUMAN_DATE") }}</date>{{ /if }}
+    <h1>{{ title }}</h1>
+    {{ if description }}<p>{{ description |> md }}</p>{{ /if }}
+    {{ if tags && tags.length > 0 -}}
+        <div class="metadata-tags" role="list">
+            {{- for tag of tags }}
+                {{ set data = tagData[tag.toLowerCase()] }}
+                {{ if !data.hidden }}
+                    <span role="listitem" {{ if data.color }}style="color: {{ data.color }}"{{ /if }}>
+                        {{ if data.icon }}<img src="{{ data.icon |> icon("lucide") }}" inline>{{ /if }}
+                        {{ tag }}
+                    </span>
+                {{ /if }}
+            {{ /for -}}
+        </div>
+    {{- /if }}
+</div>
