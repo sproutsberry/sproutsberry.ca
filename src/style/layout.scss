@@ -1,7 +1,19 @@
 $width: 960px;
+
 $padding-compact: 24px;
 $padding-full: 32px;
 $padding-content: 30px;
+
+// yoinked from https://github.com/bansal/pattern.css
+@mixin dot-pattern($size, $spacing, $color-pattern, $color-background) {
+	$step: $spacing * $size;
+
+	background-image:
+		radial-gradient($color-pattern $size, transparent $size),
+		radial-gradient($color-pattern $size, $color-background $size);
+	background-size: ($step * 2) ($step * 2);
+	background-position: 0 0, $step $step;
+}
 
 html, body {
 	padding: 0;
@@ -15,14 +27,7 @@ body {
 	align-items: center;
 	justify-content: center;
 
-	// yoinked from https://github.com/bansal/pattern.css
-	$size: 1px;
-	$spacing: 4;
-	$color-pattern: var(--color-border);
-	$color-background: var(--color-background);
-	background-image: radial-gradient($color-pattern #{$size}, transparent #{$size}), radial-gradient($color-pattern #{$size}, $color-background #{$size});
-	background-size: calc(#{$spacing} * 2 * #{$size}) calc(#{$spacing} * 2 * #{$size});
-	background-position: 0 0, calc(#{$spacing} * #{$size}) calc(#{$spacing} * #{$size});
+	@include dot-pattern(1px, 4, var(--color-border), var(--color-background));
 }
 
 .layout {
@@ -89,9 +94,24 @@ body {
 					position: absolute;
 					bottom: 0;
 					padding: $padding-content;
-					* { color: white }; // hack?
+					isolation: isolate;
+					
+					// stupid
+					* { color: white };
 					--color-foreground: white;
-					background: linear-gradient(transparent, color-mix(black 50%, transparent));
+					
+					// stupid stupid hack but it looks so nice...
+					&::after {
+						content: " ";
+						position: absolute;
+						left: 0;
+						top: 0;
+						width: 100%;
+						height: 100%;
+						z-index: -1;
+						mask-image: linear-gradient(transparent, white);
+						@include dot-pattern(1px, 2, black, rgba(0, 0, 0, 50%));
+					}
 
 					date {
 						right: $padding-content;
