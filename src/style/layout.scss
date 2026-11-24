@@ -1,9 +1,5 @@
 $width: 960px;
 
-$padding-compact: 24px;
-$padding-full: 32px;
-$padding-content: 30px;
-
 // yoinked from https://github.com/bansal/pattern.css
 @mixin dot-pattern($size, $spacing, $color-pattern, $color-background) {
 	$step: $spacing * $size;
@@ -27,6 +23,9 @@ body {
 	align-items: center;
 	justify-content: center;
 
+	--padding: 30px;
+	@media screen and (max-width: $width) { --padding: 24px }
+
 	@include dot-pattern(1px, 4, var(--color-border), var(--color-background));
 }
 
@@ -45,23 +44,23 @@ body {
 		flex-direction: column;
 
 		&.display-article {			
-			@media screen and (min-width: $width) {
-				gap: 20px;
-			}
+			gap: 20px;
 
 			@media screen and (max-width: $width) {
-				.section {
+				gap: 0;
+
+				> .section {
 					border-radius: 0;
 					box-shadow: none;
 				}
 			}
+
+			@media screen and (max-width: $width) { border-radius: 0 }
 		}
 
 		&.display-list {
 			gap: 16px;
-			@media screen and (max-width: $width) {
-				padding: 0 $padding-compact;
-			}
+			@media screen and (max-width: $width) { padding: 0 var(--padding) }
 		}
 
 		> .section {
@@ -70,10 +69,9 @@ body {
 			box-shadow: 5px 5px var(--color-border);
 			border: 1px solid var(--color-border);
 			border-radius: 8px;
-			@media screen and (max-width: $width) { border-radius: 0 }
 
 			&.section-text {
-				padding: $padding-content;
+				padding: var(--padding);
 				
 				> *:first-child { margin-top: 0 }
 				> *:last-child { margin-bottom: 0 }
@@ -93,7 +91,7 @@ body {
 				.metadata {
 					position: absolute;
 					bottom: 0;
-					padding: $padding-content;
+					padding: var(--padding);
 					isolation: isolate;
 					
 					// stupid
@@ -115,8 +113,8 @@ body {
 
 					date {
 						position: absolute;
-						right: $padding-content;
-						bottom: $padding-content;
+						right: var(--padding);
+						bottom: var(--padding);
 					}
 				}
 			}
@@ -156,8 +154,8 @@ body {
 }
 
 .header, .footer {
-	padding: $padding-full 0;
-	@media screen and (max-width: $width) { padding: $padding-compact }
+	padding: 30px 0;
+	@media screen and (max-width: $width) { padding: 30px var(--padding) }
 }
 
 .header {
