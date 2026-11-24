@@ -1,0 +1,18 @@
+@mixin dot-pattern($size, $spacing, $color-pattern, $color-background) {
+	$step: $spacing * $size;
+
+	background-image:
+		radial-gradient($color-pattern $size, transparent $size),
+		radial-gradient($color-pattern $size, $color-background $size);
+	background-size: ($step * 2) ($step * 2);
+	background-position: 0 0, $step $step;
+}
+
+@mixin checkerboard-pattern($size, $color-pattern, $color-background) {
+	$step: $size * 2;
+
+	background-image:
+		repeating-conic-gradient($color-pattern 0 25%, $color-background 0 50%);
+	background-size: $step $step;
+	background-position: 0 0;
+}

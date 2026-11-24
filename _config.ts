@@ -46,7 +46,7 @@ if (minify) {
 site.filter("urlResolve", (base, url) => new URL(url, base).href)
 Object.entries(caseAnything).forEach(([ name, toCase ]) => site.filter(name, toCase))
 
-site.add("style/style.scss", "style.css")
+site.add("style/root.scss", "root.css")
 site.copy("assets")
 site.add([ ".jpg" ])
 site.copy("xmit.toml")
