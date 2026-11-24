@@ -1,8 +1,6 @@
 {
   "imports": {
-    "outdent": "jsr:@cspotcode/outdent@^0.8.0",
     "case-anything": "jsr:@mesqueeb/case-anything@^3.1.0",
-    "cooklang-parser": "npm:@tmlmt/cooklang-parser@^2.1.7",
     "lume/": "https://cdn.jsdelivr.net/gh/lumeland/lume@3.1.4/"
   },
   "permissions": {
