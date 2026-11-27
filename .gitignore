@@ -1,3 +1,6 @@
 # Lume
 /_site
 /_cache
+
+# Node
+node_modules

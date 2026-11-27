@@ -1,18 +1,19 @@
-import lume from "lume/mod.ts"
-import googleFontsPlugin from "lume/plugins/google_fonts.ts"
-import faviconPlugin from "lume/plugins/favicon.ts"
-import iconsPlugin from "lume/plugins/icons.ts"
-import datePlugin from "lume/plugins/date.ts"
-import sassPlugin from "lume/plugins/sass.ts"
-import esbuildPlugin from "lume/plugins/esbuild.ts"
-import inlinePlugin from "lume/plugins/inline.ts"
-import resolveUrlsPlugin from "lume/plugins/resolve_urls.ts"
-import lightningCSSPlugin from "lume/plugins/lightningcss.ts"
-import minifyHTMLPlugin from "lume/plugins/minify_html.ts"
+import lume from "@lumeland/lume"
+import googleFontsPlugin from "@lumeland/plugin-google-fonts"
+import faviconPlugin from "@lumeland/plugin-favicon"
+import iconsPlugin from "@lumeland/plugin-icons"
+import datePlugin from "@lumeland/plugin-date"
+import sassPlugin from "@lumeland/plugin-sass"
+import esbuildPlugin from "@lumeland/plugin-esbuild"
+import inlinePlugin from "@lumeland/plugin-inline"
+import resolveUrlsPlugin from "@lumeland/plugin-resolve-urls"
+import lightningCSSPlugin from "@lumeland/plugin-lightningcss"
+import minifyHTMLPlugin from "@lumeland/plugin-minify-html"
+import { env } from "node:process"
 
 import * as caseAnything from "case-anything"
 
-const mode = Deno.env.get("MODE")
+const mode = env.MODE
 const minify = mode ? mode.toLowerCase() === "prod" : false
 
 const site = lume({

@@ -1,6 +1,5 @@
-// deno-lint-ignore-file no-import-prefix
-import { createSlice, configureStore, Action } from "npm:@reduxjs/toolkit@2.11.2"
-import convert, { RGB, HSV, LAB } from "npm:color-convert@3.1.3"
+import { createSlice, configureStore, Action } from "@reduxjs/toolkit"
+import convert, { RGB, HSV, LAB } from "color-convert"
 import data, { Supplier, Product, ProductFlag } from "./data/index.ts"
 
 const PRODUCT_FLAG_NAMES = {

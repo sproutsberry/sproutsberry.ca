@@ -1,0 +1,37 @@
+{
+  "name": "sprouts-website",
+  "private": true,
+  "type": "module",
+  "allowScripts": {
+    "esbuild": false,
+    "fsevents": false,
+    "@parcel/watcher": false
+  },
+  "scripts": {
+    "serve": "MODE=dev lume build -s",
+    "build": "MODE=prod lume build",
+    "publish": "npm run build && xmit sproutsberry.ca _site"
+  },
+  "devDependencies": {
+    "@lumeland/core": "^1.0.5",
+    "@lumeland/lume": "^4.0.3",
+    "@lumeland/plugin-date": "^1.0.0",
+    "@lumeland/plugin-esbuild": "^1.0.0",
+    "@lumeland/plugin-favicon": "^1.0.0",
+    "@lumeland/plugin-google-fonts": "^1.0.0",
+    "@lumeland/plugin-icons": "^1.0.0",
+    "@lumeland/plugin-inline": "^1.0.0",
+    "@lumeland/plugin-lightningcss": "^1.0.0",
+    "@lumeland/plugin-minify-html": "^1.0.0",
+    "@lumeland/plugin-resolve-urls": "^1.0.0",
+    "@lumeland/plugin-sass": "^1.0.1",
+    "@lumeland/ssx": "^0.1.16",
+    "@types/node": "^26.6.11",
+    "@xmit.co/xmit": "^0.5.2-0",
+    "case-anything": "^3.1.7"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.15.0",
+    "color-convert": "^3.1.3"
+  }
+}
