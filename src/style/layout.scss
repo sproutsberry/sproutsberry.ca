@@ -208,7 +208,7 @@ body {
 .footer {
 	display: flex;
 	flex-direction: row;
-	justify-content: space-between;
+	justify-content: end;
 	align-items: center;
 	font-size: 18px;
 	color: color-mix(in srgb, currentColor 40%, transparent);

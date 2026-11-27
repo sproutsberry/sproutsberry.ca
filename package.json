@@ -9,8 +9,7 @@
   },
   "scripts": {
     "serve": "MODE=dev lume build -s",
-    "build": "MODE=prod lume build",
-    "publish": "npm run build && xmit sproutsberry.ca _site"
+    "build": "MODE=prod lume build"
   },
   "devDependencies": {
     "@lumeland/core": "^1.0.5",
