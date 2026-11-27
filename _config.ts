@@ -9,6 +9,7 @@ import inlinePlugin from "@lumeland/plugin-inline"
 import resolveUrlsPlugin from "@lumeland/plugin-resolve-urls"
 import lightningCSSPlugin from "@lumeland/plugin-lightningcss"
 import minifyHTMLPlugin from "@lumeland/plugin-minify-html"
+import feedPlugin from "@lumeland/plugin-feed"
 import { env } from "node:process"
 
 import * as caseAnything from "case-anything"
@@ -24,6 +25,11 @@ const site = lume({
 	vento: { autoTrim: false, options: {} },
 })
 
+site.use(feedPlugin({
+	output: ["/rss.xml"],
+	query: "Article",
+	info: { title: "=site.name" },
+}))
 site.use(googleFontsPlugin({
 	fonts: {
 		display: "https://fonts.google.com/share?selection.family=Schoolbell",
