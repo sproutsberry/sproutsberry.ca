@@ -11,6 +11,7 @@ import lightningCSSPlugin from "@lumeland/plugin-lightningcss"
 import minifyHTMLPlugin from "@lumeland/plugin-minify-html"
 import feedPlugin from "@lumeland/plugin-feed"
 import { env } from "node:process"
+import { url } from "./src/_data/site.ts"
 
 import * as caseAnything from "case-anything"
 
@@ -21,6 +22,7 @@ const site = lume({
 	src: "./src",
 	cssFile: "bundle.css",
 	jsFile: "bundle.js",
+	location: new URL(url),
 }, {
 	vento: { autoTrim: false, options: {} },
 })
