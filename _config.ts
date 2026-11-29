@@ -39,7 +39,12 @@ site.use(googleFontsPlugin({
 	},
 }))
 site.use(faviconPlugin({ input: "assets/favicon.svg" }))
-site.use(iconsPlugin())
+site.use(iconsPlugin({
+	catalogs: [
+		{ id: "lucide", src: "https://cdn.jsdelivr.net/npm/lucide-static@1.72.0/icons/{name}.svg" },
+		{ id: "simpleicons", src: "https://cdn.jsdelivr.net/npm/simple-icons@16.39.0/icons/{name}.svg" },
+	],
+}))
 site.use(datePlugin())
 site.use(sassPlugin())
 site.use(esbuildPlugin({ options: { minify } }))
