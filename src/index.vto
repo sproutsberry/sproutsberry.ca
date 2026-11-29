@@ -4,9 +4,6 @@ description: welcome to my website!
 layout: base.vto
 display: article
 socials:
-- name: Codeberg
-  icon: codeberg
-  url: https://codeberg.org/sprouts
 - name: GitHub
   icon: github
   url: https://github.com/sproutsberry
@@ -31,27 +28,31 @@ socials:
 	}
 
 	.character {
-		position: absolute;
-		right: 20px;
-		bottom: 100%;
+		float: right;
 		width: auto;
-		height: 180px;
+		height: 200px;
+		transform: rotate(180deg) translateY(var(--padding));
+		margin-left: 30px;
 
 		@media screen and (max-width: 600px) { display: none }
 	}
 </style>
 
-{{ set text }}
-## welcome :3
-
-It appears you've stumbled upon my website! I'm a maker, designer, and engineer from Canada. My hobbies often change from month to month: sometimes I'm sewing, coding, modeling, or even just playing Minecraft. Come and join me while I try to make anything and everything that interests me.
-
-I started this little project in early 2026 with the hope of publishing my thoughts, work, and anything people might find helpful to the internet. The entire website is open source: you can click the <img src="{{ "code-xml" |> icon("lucide") }}" inline> icon on the bottom right of any page to get a direct link to its source file.
-{{ /set }}
+<section class="section section-text">
+	<h1>Welcome to my website!</h1>
+	<p>
+		This is where I publish various blogs, guides, and anything else people might find helpful.
+		The entire website is open source: you can click the <img src="{{ "code-xml" |> icon("lucide") }}" inline> icon on the bottom right of any page to get a link to its source file.
+	</p>
+</section>
 
 <section class="section section-text">
-	{{ text |> md }}
-
+	<img class="character" alt="my character" title="art by uglyinpinkk" role="none" src="/assets/character.png">
+	<h1 style="margin-top: 0">About me</h1>
+	<p>
+		I'm a software engineer & designer from Canada.
+		I started writing code all the way back in 2014 as a kid, and nowadays I find myself exploring other avenues of craft, like fursuit making, upholstery, and 3D modeling.
+	</p>
 	<div class="social-links" role="list" aria-label="social links">
 		{{ for social of socials }}
 			<a href="{{ social.url }}" role="listitem" aria-label="{{ social.name }}">
@@ -59,6 +60,4 @@ I started this little project in early 2026 with the hope of publishing my thoug
 			</a>
 		{{ /for }}
 	</div>
-
-	<img class="character" alt="my character" title="art by uglyinpinkk" src="/assets/character.png">
 </section>
