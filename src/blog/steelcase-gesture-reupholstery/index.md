@@ -33,7 +33,7 @@ The old bunched-up batting got a replacement too. I couldn't find upholstery-gra
 
 ## Back
 
-I knew this part was going to be a lot more complex, so I didn't start it until I had finished the seat and was ready to move on. I knew I would have to keep the process in memory, so I waited until I had a few consecutive days to work on this project for fear of forgetting anything.
+I knew this part was going to be a lot more complex, so I didn't start it until I had finished the seat and was ready to move on. I also knew I would have to keep the process in memory, so I waited until I had a few consecutive days to work on this section of the project for fear of forgetting anything.
 
 I followed the [Crandall guide](https://youtu.be/GfzrOG-Oogc) on taking the wrapped back off, which was helpful. While I was disassembling it, I paid careful attention to the assembly order and took many pictures. It was similar to the process of cloning clothes, but somewhat easier as upholstery fabric doesn't have any stretch.
 
