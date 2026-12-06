@@ -9,9 +9,9 @@ tags:
 - Article
 - Sewing
 ---
-In October, I saw a leather Steelcase Gesture on Marketplace for $250, with the listing saying it needed to be reupholstered. Having recently reupholstered the seat of a Steelcase Leap, I figured I had the skills and tools necessary to make it happen. So I went for it.
+In October, I saw a leather Steelcase Gesture on Marketplace for $250, with the listing stating it needed to be reupholstered. Having recently reupholstered the seat of a Steelcase Leap, I figured I had the skills and tools necessary to make it happen. So I went for it.
 
-Once we picked it up and got it home, it became clear it had seen better days: the leather had marks, was crocking (transferring dye), and the cylinder wouldn't stay up. The cylinder was an easy fix, just a Leap cylinder from Amazon, but the upholstery was less so.
+Once we picked it up and got it home, it became clear it had seen better days: the leather had marks, was crocking (transferring dye), and the cylinder wouldn't stay up. The cylinder was an easy fix, just a Leap cylinder from Amazon and a pipe wrench to help yank it out, but the upholstery was less so.
 
 For the fabric, I chose a green weave with light acrylic backing from a local upholstery supply shop. It came to $60 + shipping for about 2 meters, but I think you could get by with 1 if you were really confident. I wouldn't cheap out on this; it's really not that expensive to get stuff that's going to last. I didn't order samples beforehand because I'm impatient, and I almost bought an awful velvety couch fabric because of it. Order samples!
 
