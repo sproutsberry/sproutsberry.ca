@@ -82,6 +82,8 @@ body {
 				img { width: 100% }
 
 				.metadata {
+					width: 100%;
+					box-sizing: border-box;
 					position: absolute;
 					bottom: 0;
 					padding: var(--padding);

@@ -62,7 +62,7 @@ Object.entries(caseAnything).forEach(([ name, toCase ]) => site.filter(name, toC
 
 site.add("style/root.scss", "style.css")
 site.copy("assets")
-site.add([ ".jpg" ])
+site.add([ ".jpg", ".webp" ])
 site.copy("xmit.toml")
 
 site.add("tools/fur-picker/script.ts")

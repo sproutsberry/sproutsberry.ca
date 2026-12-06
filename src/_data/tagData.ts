@@ -25,4 +25,7 @@ export default {
 	dinner: { icon: "hand-platter" },
 	vegetarian: { icon: "leaf" },
 	vegan: { icon: "sprout" },
+
+	// Hobby
+	sewing: { icon: "spool" },
 }

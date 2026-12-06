@@ -1,8 +1,24 @@
 .section-text {
 	h1 { font-size: 36px; font-weight: 700; margin-bottom: 10px }
-	h2 { font-size: 28px; font-weight: 600; margin-bottom: 8px }
-	h3 { font-size: 23px; font-weight: 600; margin-bottom: 6px }
+	h2 { font-size: 28px; font-weight: 600; margin-bottom: 10px }
+	h3 { font-size: 23px; font-weight: 600; margin-bottom: 10px }
 	h4 { font-size: inherit; font-weight: 400; margin-bottom: 6px }
+
+	.signature {
+		display: flex;
+		justify-content: center;
+		margin-top: var(--padding);
+
+		img {
+			height: 128px;
+			margin: 16px;
+		}
+	}
+
+	> p > img {
+		max-width: 100%;
+		border-radius: 8px;
+	}
 }
 
 a {
