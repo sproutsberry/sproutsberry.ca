@@ -1,6 +1,6 @@
 ---
-title: Steelcase Gesture reupholstery & refurbishment
-description: How I did the unthinkable, according to Reddit
+title: Reupholstering the Steelcase Gesture
+description: How I turned an office chair destined for the trash into my daily driver, for a pretty good price.
 layout: article.vto
 image: hero.webp
 imageType: large
