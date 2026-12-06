@@ -33,9 +33,9 @@ The old bunched-up batting got a replacement too. I couldn't find upholstery-gra
 
 ## Back
 
-I knew this part was going to be a lot more complex, so I didn't start it until I had finished the seat and was ready to move on. I followed the [Crandall guide](https://youtu.be/GfzrOG-Oogc) on taking it off, which was helpful.
+I knew this part was going to be a lot more complex, so I didn't start it until I had finished the seat and was ready to move on. I knew I would have to keep the process in memory, so I waited until I had a few consecutive days to work on this project for fear of forgetting anything.
 
-While I was disassembling the back, I paid careful attention to the assembly order and took many pictures. I knew I would have to keep the process in memory, so I waited until I had a few consecutive days to work on this project for fear of forgetting anything. It was similar to the process of cloning clothes, but somewhat easier as upholstery fabric doesn't have any stretch.
+I followed the [Crandall guide](https://youtu.be/GfzrOG-Oogc) on taking the wrapped back off, which was helpful. While I was disassembling it, I paid careful attention to the assembly order and took many pictures. It was similar to the process of cloning clothes, but somewhat easier as upholstery fabric doesn't have any stretch.
 
 My sewing machine was constantly nesting with the Tex 70 upholstery thread, and I narrowed it down to inconsistent bobbin winding. I fixed it by guiding the thread up and down with my finger while winding at the slowest speed. Once that was resolved, sewing everything back up was really straightforward and honestly incredibly satisfying. The compound curve in the middle was hard to clip and even harder to sew, but I somehow nailed it on the first try while trying to focus so hard that I was dripping in sweat.
 
