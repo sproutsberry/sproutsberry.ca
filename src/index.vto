@@ -32,7 +32,7 @@ socials:
 		width: auto;
 		height: 200px;
 		transform: rotate(180deg) translateY(var(--padding));
-		margin-left: 30px;
+		margin-left: var(--padding);
 
 		@media screen and (max-width: 600px) { display: none }
 	}
@@ -52,10 +52,11 @@ socials:
 	<p>
 		I'm a software engineer & designer from Canada.
 		I started writing code all the way back in 2014 as a kid, and nowadays I find myself exploring other avenues of craft, like fursuit making, upholstery, and 3D modeling.
+		I'm fascinated with the work behind otherwise mundane things in my life, and driven to understand each and every thing I interact with.
 	</p>
 	<div class="social-links" role="list" aria-label="social links">
 		{{ for social of socials }}
-			<a href="{{ social.url }}" role="listitem" aria-label="{{ social.name }}">
+			<a href="{{ social.url }}" role="listitem" title="{{ social.name }}" aria-label="{{ social.name }}">
 				<img src="{{ social.icon |> icon("simpleicons") }}" inline>
 			</a>
 		{{ /for }}
